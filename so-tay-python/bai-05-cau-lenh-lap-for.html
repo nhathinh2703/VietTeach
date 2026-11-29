@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sổ tay Bài 05: Câu lệnh lặp for | VietTeach Tin học 10</title>
+  <title>Sổ tay Chuyên đề 05: Vòng lặp xác định for & Hàm range() | VietTeach Tin học 10</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -18,11 +18,13 @@
       background-size: 16px 16px;
       font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #1E293B;
+      font-size: 13.5px;
+      line-height: 1.6;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
     .title-font { font-family: 'Comfortaa', cursive, sans-serif; }
-    .code-font { font-family: 'Consolas', 'Fira Code', monospace; }
+    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; }
 
     .sketch-card {
       background: #FFFFFF;
@@ -41,7 +43,7 @@
       transform: translateX(-50%);
       width: 70px;
       height: 16px;
-      background: rgba(253, 230, 138, 0.7);
+      background: rgba(253, 230, 138, 0.75);
       border-left: 2px dashed rgba(217, 119, 6, 0.4);
       border-right: 2px dashed rgba(217, 119, 6, 0.4);
       box-shadow: 0 1px 2px rgba(0,0,0,0.06);
@@ -49,7 +51,7 @@
     }
 
     .highlighter-yellow {
-      background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.85) 2.4%, rgba(254, 240, 138, 0.6) 98%);
+      background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.9) 2.4%, rgba(254, 240, 138, 0.7) 98%);
       border-radius: 4px; padding: 0 4px;
     }
     .notebook-table th {
@@ -61,7 +63,7 @@
     .notebook-table tr:last-child td { border-bottom: none; }
 
     @media print {
-      body { background-color: #FFFFFF !important; background-image: none !important; padding: 0 !important; }
+      body { background-color: #FFFFFF !important; background-image: none !important; padding: 0 !important; font-size: 12px !important; }
       .no-print { display: none !important; }
       .washi-tape { display: none !important; }
       .print-container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
@@ -73,49 +75,49 @@
 <body class="p-3 md:p-6 min-h-screen flex flex-col items-center">
 
   <!-- TOOLBAR ĐIỀU HƯỚNG & IN -->
-  <div class="no-print w-full max-w-4xl mb-4 flex items-center justify-between bg-white/90 backdrop-blur border-2 border-slate-700 px-4 py-2.5 rounded-2xl shadow-[3px_3px_0px_#334155]">
+  <div class="no-print w-full max-w-4xl mb-4 flex items-center justify-between bg-white/95 backdrop-blur border-2 border-slate-700 px-4 py-2.5 rounded-2xl shadow-[3px_3px_0px_#334155]">
     <div class="flex items-center gap-2">
-      <a href="index.html" class="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-emerald-700 transition">
-        <i class="ph-bold ph-squares-four"></i> Mục lục Sổ tay
+      <a href="index.html" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:text-blue-700 transition">
+        <i class="ph-bold ph-squares-four text-base"></i> Mục lục Sổ tay
       </a>
       <span class="text-slate-300">|</span>
-      <a href="../lessons/lop-10/bai-20-*.html" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition hidden sm:inline">
+      <a href="../lessons/lop-10/bai-20-cau-lenh-lap-for.html" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition hidden sm:inline">
         Tương ứng SGK Bài 20
       </a>
     </div>
     <div class="flex items-center gap-2">
-      <a href="bai-04-cau-lenh-re-nhanh-if.html" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-xs font-bold transition"><i class="ph-bold ph-arrow-left"></i> <span>Bài 04</span></a>
-      <button id="btn-toggle-learned" onclick="toggleLearned()" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold rounded-xl shadow-[2px_2px_0px_#b45309] transition flex items-center gap-1.5 cursor-pointer">
+      <a href="bai-04-cau-lenh-re-nhanh-if.html" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition flex items-center gap-1 border border-slate-300"><i class="ph-bold ph-arrow-left"></i> Chuyên đề 04</a>
+      <button id="btn-toggle-learned" onclick="toggleLearned()" class="px-3.5 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold rounded-xl shadow-[2px_2px_0px_#b45309] transition flex items-center gap-1.5 cursor-pointer">
         <i class="ph-bold ph-star text-sm" id="icon-learned"></i> <span id="text-learned">Đánh dấu đã ôn</span>
       </button>
-      <button onclick="window.print()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-[2px_2px_0px_#065f46] transition flex items-center gap-1.5 cursor-pointer">
-        <i class="ph-bold ph-printer"></i> In A4 / PDF
+      <button onclick="window.print()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-[2px_2px_0px_#065f46] transition flex items-center gap-1.5 cursor-pointer">
+        <i class="ph-bold ph-printer text-sm"></i> In A4 / PDF
       </button>
-      <a href="bai-06-cau-lenh-lap-while.html" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm"><span>Bài 06</span> <i class="ph-bold ph-arrow-right"></i></a>
+      <a href="bai-06-cau-lenh-lap-while.html" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1 shadow-sm"><i class="ph-bold ph-arrow-right"></i> Chuyên đề 06</a>
     </div>
   </div>
 
   <!-- TRANG A4 SỔ TAY -->
-  <main class="print-container w-full max-w-4xl bg-[#FAF6EE] p-5 md:p-7 rounded-3xl border-2 border-slate-800 shadow-[6px_6px_0px_#1e293b] space-y-3.5 relative">
+  <main class="print-container w-full max-w-4xl bg-[#FAF6EE] p-5 md:p-7 rounded-3xl border-2 border-slate-800 shadow-[6px_6px_0px_#1e293b] space-y-4 relative">
     
     <!-- HEADER -->
-    <header class="flex items-center justify-between border-b-2 border-slate-800 pb-3 gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-full bg-blue-600 text-white border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] flex items-center justify-center font-black text-xl title-font flex-shrink-0">
+    <header class="flex items-center justify-between border-b-2 border-slate-800 pb-3.5 gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-13 h-13 rounded-2xl bg-blue-600 text-white border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] flex items-center justify-center font-black text-xl title-font flex-shrink-0">
           05
         </div>
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-300">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-full border border-blue-300">
               Cấu trúc điều khiển
             </span>
-            <span class="text-[11px] font-semibold text-slate-500">SGK Bài 20 KNTT</span>
-            <span id="learned-badge-header" class="hidden text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
+            <span class="text-xs font-semibold text-slate-500">Tương ứng SGK Bài 20 KNTT</span>
+            <span id="learned-badge-header" class="hidden text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
               <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã hoàn thành
             </span>
           </div>
-          <h1 class="text-lg md:text-xl font-black text-slate-900 title-font tracking-tight mt-0.5">
-            Câu lệnh lặp for
+          <h1 class="text-lg md:text-xl font-black text-slate-900 title-font tracking-tight">
+            Chuyên đề 05: Vòng lặp xác định for & Hàm range()
           </h1>
         </div>
       </div>
@@ -123,131 +125,123 @@
       <div class="text-right flex-shrink-0 flex flex-col items-end">
         <div class="flex items-center gap-1.5">
           <span class="text-xs font-black text-slate-900 title-font">VietTeach</span>
-          <span class="text-lg">🐍</span>
+          <span class="text-xl">🐍</span>
         </div>
-        <span class="text-[10px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
+        <span class="text-[11px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
       </div>
     </header>
 
     <!-- CONTENT CARDS -->
-    <div class="space-y-3">
+    <div class="space-y-3.5">
       
-        <section class="sketch-card p-3.5 space-y-2 relative">
+        <!-- CARD 1: 3 Cú pháp của hàm range(start, stop, step) -->
+        <section class="sketch-card p-4 md:p-5">
           <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">1</span>
-              <span class="title-font text-sm uppercase">Bản chất vòng lặp for & Cú pháp chuẩn</span>
+          <div class="flex items-center justify-between border-b-2 border-slate-700 pb-2.5 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs title-font flex-shrink-0">
+                1
+              </span>
+              <h2 class="text-sm md:text-base font-bold text-slate-900 title-font tracking-tight">
+                3 Cú pháp của hàm range(start, stop, step)
+              </h2>
             </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Vòng lặp xác định</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full">
+              Hàm range()
+            </span>
           </div>
-          
-                <div class="p-2.5 bg-white rounded-xl border border-slate-200 text-[11px] space-y-1.5">
-                  <div class="code-font bg-slate-900 text-emerald-400 p-2 rounded-lg text-[11px]">
-                    for &lt;biến_chạy&gt; in &lt;vùng_lặp&gt;:<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;khối lệnh lặp&gt;
-                  </div>
-                  <p class="text-slate-700 text-[10.5px]">Dùng khi <strong>biết trước số lần lặp</strong> hoặc muốn duyệt tuần tự qua từng phần tử của vùng dữ liệu (range, list, xâu).</p>
-                </div>
-                
-        </section>
-        
-        <section class="sketch-card p-3.5 space-y-2 relative">
-          <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">2</span>
-              <span class="title-font text-sm uppercase">Bảng 4 Cấu hình Hàm range() Cực Quan Trọng</span>
-            </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Tra cứu range()</span>
-          </div>
-          
-                <div class="overflow-x-auto">
-                  <table class="w-full text-[11px] notebook-table border-collapse">
+          <div class="card-body">
+            
+                <div class="overflow-x-auto mb-2">
+                  <table class="w-full text-xs notebook-table border-collapse">
                     <thead>
-                      <tr class="text-left text-slate-800">
-                        <th class="py-1 px-2">Cú pháp range()</th>
-                        <th class="py-1 px-2">Dãy số sinh ra</th>
-                        <th class="py-1 px-2">Số lần lặp</th>
-                        <th class="py-1 px-2">Ví dụ cụ thể</th>
+                      <tr class="text-slate-800 text-left">
+                        <th class="py-1.5 px-3">Cú pháp gọi hàm</th>
+                        <th class="py-1.5 px-3">Ví dụ minh họa</th>
+                        <th class="py-1.5 px-3">Dãy số sinh ra</th>
+                        <th class="py-1.5 px-3">Quy tắc ghi nhớ</th>
                       </tr>
                     </thead>
-                    <tbody class="text-slate-700">
+                    <tbody>
                       <tr>
-                        <td class="py-1 px-2 code-font font-bold text-blue-700">range(n)</td>
-                        <td class="py-1 px-2">0, 1, 2, ..., n - 1 (bắt đầu từ 0)</td>
-                        <td class="py-1 px-2 font-bold">n lần</td>
-                        <td class="py-1 px-2 code-font">range(5) ➔ 0, 1, 2, 3, 4</td>
+                        <td class="py-1.5 px-3 code-font font-bold text-blue-700">range(n)</td>
+                        <td class="py-1.5 px-3 code-font">range(5)</td>
+                        <td class="py-1.5 px-3 code-font text-emerald-700 font-bold">0, 1, 2, 3, 4</td>
+                        <td class="py-1.5 px-3 text-slate-600">Bắt đầu từ <strong>0</strong>, dừng trước <strong>n</strong> (có đúng n số)</td>
                       </tr>
-                      <tr class="bg-emerald-50/50">
-                        <td class="py-1 px-2 code-font font-bold text-emerald-800">range(start, stop)</td>
-                        <td class="py-1 px-2">start, start+1, ..., <span class="font-bold underline text-rose-700">stop - 1</span></td>
-                        <td class="py-1 px-2 font-bold">stop - start</td>
-                        <td class="py-1 px-2 code-font">range(2, 6) ➔ 2, 3, 4, 5</td>
+                      <tr class="bg-blue-50/50">
+                        <td class="py-1.5 px-3 code-font font-bold text-blue-700">range(start, stop)</td>
+                        <td class="py-1.5 px-3 code-font">range(1, 6)</td>
+                        <td class="py-1.5 px-3 code-font text-blue-800 font-bold">1, 2, 3, 4, 5</td>
+                        <td class="py-1.5 px-3 text-slate-600">Từ <strong>start</strong> đến <strong>stop - 1</strong> (không lấy stop)</td>
                       </tr>
-                      <tr>
-                        <td class="py-1 px-2 code-font font-bold">range(start, stop, step)</td>
-                        <td class="py-1 px-2">start, start+step, ... (dừng trước stop)</td>
-                        <td class="py-1 px-2">Tùy bước step</td>
-                        <td class="py-1 px-2 code-font">range(1, 10, 2) ➔ 1, 3, 5, 7, 9</td>
-                      </tr>
-                      <tr>
-                        <td class="py-1 px-2 code-font font-bold text-rose-700">range(start, stop, -step)</td>
-                        <td class="py-1 px-2">Đếm lùi (start > stop, bước âm)</td>
-                        <td class="py-1 px-2">Đếm lùi</td>
-                        <td class="py-1 px-2 code-font text-rose-700">range(5, 0, -1) ➔ 5, 4, 3, 2, 1</td>
+                      <tr class="bg-amber-50/50">
+                        <td class="py-1.5 px-3 code-font font-bold text-amber-800">range(start, stop, step)</td>
+                        <td class="py-1.5 px-3 code-font">range(1, 10, 2)</td>
+                        <td class="py-1.5 px-3 code-font text-amber-700 font-bold">1, 3, 5, 7, 9</td>
+                        <td class="py-1.5 px-3 text-slate-600">Nhảy bước <strong>step</strong>; lùi bước khi step âm: <code class="code-font">range(5, 0, -1)</code> ➔ 5,4,3,2,1</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
                 
+          </div>
         </section>
         
-        <section class="sketch-card p-3.5 space-y-2 relative">
+        <!-- CARD 2: 2 Mô hình Vòng lặp cơ bản: Tính Tổng & Đếm phần tử -->
+        <section class="sketch-card p-4 md:p-5">
           <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">3</span>
-              <span class="title-font text-sm uppercase">Kỹ thuật Biến Tích Lũy & Giải Bài Toán Cổ Dân Gian</span>
+          <div class="flex items-center justify-between border-b-2 border-slate-700 pb-2.5 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs title-font flex-shrink-0">
+                2
+              </span>
+              <h2 class="text-sm md:text-base font-bold text-slate-900 title-font tracking-tight">
+                2 Mô hình Vòng lặp cơ bản: Tính Tổng & Đếm phần tử
+              </h2>
             </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Thuật toán mẫu</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full">
+              Mẫu code kinh điển
+            </span>
           </div>
-          
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                  <div class="p-2 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-                    <span class="font-bold text-slate-900">➕ Tính tổng dồn S = 1 + 2 + ... + n:</span>
-                    <div class="code-font text-[10.5px] bg-white p-1.5 rounded border border-slate-300">
-                      n = int(input("Nhap n: "))<br>
-                      tong = 0<br>
-                      for i in range(1, n + 1):  <span class="text-slate-400"># Chú ý n + 1</span><br>
-                      &nbsp;&nbsp;&nbsp;&nbsp;tong += i<br>
-                      print("Tong S =", tong)
+          <div class="card-body">
+            
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                  <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
+                    <span class="font-bold text-slate-900 text-[13px]">1. Mô hình Tính tổng (S = 1 + 2 + ... + n):</span>
+                    <div class="code-font text-xs bg-slate-900 text-slate-100 p-2.5 rounded-xl space-y-0.5">
+                      <div class="text-amber-300">tong = 0  # Khoi tao bien tich luy</div>
+                      <div class="text-emerald-400">for i in range(1, n + 1):</div>
+                      <div class="pl-4 text-white">tong += i</div>
+                      <div>print("Tong la:", tong)</div>
                     </div>
                   </div>
-                  <div class="p-2 bg-emerald-50 rounded-lg border border-emerald-300 space-y-1">
-                    <span class="font-bold text-emerald-950">🐔 Vừa gà vừa chó (36 con, 100 chân):</span>
-                    <div class="code-font text-[10.5px] bg-white p-1.5 rounded border border-emerald-300">
-                      for ga in range(1, 36):<br>
-                      &nbsp;&nbsp;&nbsp;&nbsp;cho = 36 - ga<br>
-                      &nbsp;&nbsp;&nbsp;&nbsp;if ga * 2 + cho * 4 == 100:<br>
-                      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f"Ga: {ga}, Cho: {cho}")
+                  <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
+                    <span class="font-bold text-slate-900 text-[13px]">2. Mô hình Đếm số lượng thỏa mãn điều kiện:</span>
+                    <div class="code-font text-xs bg-slate-900 text-slate-100 p-2.5 rounded-xl space-y-0.5">
+                      <div class="text-amber-300">dem = 0   # Khoi tao bien dem</div>
+                      <div class="text-emerald-400">for i in range(1, n + 1):</div>
+                      <div class="pl-4 text-blue-300">if i % 2 == 0:  # Neu la so chan</div>
+                      <div class="pl-8 text-white">dem += 1</div>
+                      <div>print("So luong so chan:", dem)</div>
                     </div>
                   </div>
                 </div>
                 
+          </div>
         </section>
         
     </div>
 
     <!-- FOOTER -->
-    <footer class="pt-2 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-600 font-semibold gap-1">
+    <footer class="pt-3 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 font-semibold gap-1">
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
-        <span>Học liệu Trực tuyến VietTeach • Tin học GDPT 2018</span>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
+        <span>Học liệu Trực tuyến VietTeach • Chuẩn Tin học GDPT 2018</span>
       </div>
       <div class="flex items-center gap-3">
-        <span>Sổ tay tra cứu nhanh</span>
-        <span class="bg-slate-800 text-white px-2 py-0.5 rounded text-[10px] font-mono">Bài 05 / 16</span>
+        <span>Sổ tay Python Tinh hoa</span>
+        <span class="bg-slate-800 text-white px-2.5 py-0.5 rounded-md text-xs font-mono">Chuyên đề 05 / 11</span>
       </div>
     </footer>
 
@@ -277,11 +271,11 @@
         if (idx > -1) {
           learned.splice(idx, 1);
           isLearned = false;
-          showToast('Đã bỏ đánh dấu hoàn thành bài này.');
+          showToast('Đã bỏ đánh dấu hoàn thành chuyên đề này.');
         } else {
           learned.push(LESSON_ID);
           isLearned = true;
-          showToast('Tuyệt vời! Đã ghi nhận bạn hoàn thành bài này 🎉');
+          showToast('Tuyệt vời! Đã ghi nhận bạn hoàn thành chuyên đề này 🎉');
         }
         localStorage.setItem('viet_teach_so_tay_learned', JSON.stringify(learned));
         updateLearnedUI(isLearned);
@@ -330,7 +324,7 @@
           el.classList.add('relative', 'group');
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'no-print absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/80 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
+          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
           btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
           btn.onclick = (e) => {
             e.stopPropagation();

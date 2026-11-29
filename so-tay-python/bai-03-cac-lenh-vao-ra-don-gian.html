@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sổ tay Bài 03: Các lệnh vào - ra đơn giản | VietTeach Tin học 10</title>
+  <title>Sổ tay Chuyên đề 03: Các lệnh Vào - Ra đơn giản & Ép kiểu dữ liệu | VietTeach Tin học 10</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -18,11 +18,13 @@
       background-size: 16px 16px;
       font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #1E293B;
+      font-size: 13.5px;
+      line-height: 1.6;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
     .title-font { font-family: 'Comfortaa', cursive, sans-serif; }
-    .code-font { font-family: 'Consolas', 'Fira Code', monospace; }
+    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; }
 
     .sketch-card {
       background: #FFFFFF;
@@ -41,7 +43,7 @@
       transform: translateX(-50%);
       width: 70px;
       height: 16px;
-      background: rgba(253, 230, 138, 0.7);
+      background: rgba(253, 230, 138, 0.75);
       border-left: 2px dashed rgba(217, 119, 6, 0.4);
       border-right: 2px dashed rgba(217, 119, 6, 0.4);
       box-shadow: 0 1px 2px rgba(0,0,0,0.06);
@@ -49,7 +51,7 @@
     }
 
     .highlighter-yellow {
-      background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.85) 2.4%, rgba(254, 240, 138, 0.6) 98%);
+      background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.9) 2.4%, rgba(254, 240, 138, 0.7) 98%);
       border-radius: 4px; padding: 0 4px;
     }
     .notebook-table th {
@@ -61,7 +63,7 @@
     .notebook-table tr:last-child td { border-bottom: none; }
 
     @media print {
-      body { background-color: #FFFFFF !important; background-image: none !important; padding: 0 !important; }
+      body { background-color: #FFFFFF !important; background-image: none !important; padding: 0 !important; font-size: 12px !important; }
       .no-print { display: none !important; }
       .washi-tape { display: none !important; }
       .print-container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
@@ -73,49 +75,49 @@
 <body class="p-3 md:p-6 min-h-screen flex flex-col items-center">
 
   <!-- TOOLBAR ĐIỀU HƯỚNG & IN -->
-  <div class="no-print w-full max-w-4xl mb-4 flex items-center justify-between bg-white/90 backdrop-blur border-2 border-slate-700 px-4 py-2.5 rounded-2xl shadow-[3px_3px_0px_#334155]">
+  <div class="no-print w-full max-w-4xl mb-4 flex items-center justify-between bg-white/95 backdrop-blur border-2 border-slate-700 px-4 py-2.5 rounded-2xl shadow-[3px_3px_0px_#334155]">
     <div class="flex items-center gap-2">
-      <a href="index.html" class="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-emerald-700 transition">
-        <i class="ph-bold ph-squares-four"></i> Mục lục Sổ tay
+      <a href="index.html" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:text-blue-700 transition">
+        <i class="ph-bold ph-squares-four text-base"></i> Mục lục Sổ tay
       </a>
       <span class="text-slate-300">|</span>
-      <a href="../lessons/lop-10/bai-18-*.html" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition hidden sm:inline">
+      <a href="../lessons/lop-10/bai-18-cac-lenh-vao-ra-don-gian.html" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition hidden sm:inline">
         Tương ứng SGK Bài 18
       </a>
     </div>
     <div class="flex items-center gap-2">
-      <a href="bai-02-bien-va-lenh-gan.html" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-xs font-bold transition"><i class="ph-bold ph-arrow-left"></i> <span>Bài 02</span></a>
-      <button id="btn-toggle-learned" onclick="toggleLearned()" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold rounded-xl shadow-[2px_2px_0px_#b45309] transition flex items-center gap-1.5 cursor-pointer">
+      <a href="bai-02-bien-va-lenh-gan.html" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition flex items-center gap-1 border border-slate-300"><i class="ph-bold ph-arrow-left"></i> Chuyên đề 02</a>
+      <button id="btn-toggle-learned" onclick="toggleLearned()" class="px-3.5 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold rounded-xl shadow-[2px_2px_0px_#b45309] transition flex items-center gap-1.5 cursor-pointer">
         <i class="ph-bold ph-star text-sm" id="icon-learned"></i> <span id="text-learned">Đánh dấu đã ôn</span>
       </button>
-      <button onclick="window.print()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-[2px_2px_0px_#065f46] transition flex items-center gap-1.5 cursor-pointer">
-        <i class="ph-bold ph-printer"></i> In A4 / PDF
+      <button onclick="window.print()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-[2px_2px_0px_#065f46] transition flex items-center gap-1.5 cursor-pointer">
+        <i class="ph-bold ph-printer text-sm"></i> In A4 / PDF
       </button>
-      <a href="bai-04-cau-lenh-re-nhanh-if.html" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm"><span>Bài 04</span> <i class="ph-bold ph-arrow-right"></i></a>
+      <a href="bai-04-cau-lenh-re-nhanh-if.html" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1 shadow-sm"><i class="ph-bold ph-arrow-right"></i> Chuyên đề 04</a>
     </div>
   </div>
 
   <!-- TRANG A4 SỔ TAY -->
-  <main class="print-container w-full max-w-4xl bg-[#FAF6EE] p-5 md:p-7 rounded-3xl border-2 border-slate-800 shadow-[6px_6px_0px_#1e293b] space-y-3.5 relative">
+  <main class="print-container w-full max-w-4xl bg-[#FAF6EE] p-5 md:p-7 rounded-3xl border-2 border-slate-800 shadow-[6px_6px_0px_#1e293b] space-y-4 relative">
     
     <!-- HEADER -->
-    <header class="flex items-center justify-between border-b-2 border-slate-800 pb-3 gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-full bg-blue-600 text-white border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] flex items-center justify-center font-black text-xl title-font flex-shrink-0">
+    <header class="flex items-center justify-between border-b-2 border-slate-800 pb-3.5 gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-13 h-13 rounded-2xl bg-blue-600 text-white border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] flex items-center justify-center font-black text-xl title-font flex-shrink-0">
           03
         </div>
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-300">
-              Nền tảng & Môi trường
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-full border border-blue-300">
+              Cú pháp & Vào ra
             </span>
-            <span class="text-[11px] font-semibold text-slate-500">SGK Bài 18 KNTT</span>
-            <span id="learned-badge-header" class="hidden text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
+            <span class="text-xs font-semibold text-slate-500">Tương ứng SGK Bài 18 KNTT</span>
+            <span id="learned-badge-header" class="hidden text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
               <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã hoàn thành
             </span>
           </div>
-          <h1 class="text-lg md:text-xl font-black text-slate-900 title-font tracking-tight mt-0.5">
-            Các lệnh vào - ra đơn giản
+          <h1 class="text-lg md:text-xl font-black text-slate-900 title-font tracking-tight">
+            Chuyên đề 03: Các lệnh Vào - Ra đơn giản & Ép kiểu dữ liệu
           </h1>
         </div>
       </div>
@@ -123,190 +125,166 @@
       <div class="text-right flex-shrink-0 flex flex-col items-end">
         <div class="flex items-center gap-1.5">
           <span class="text-xs font-black text-slate-900 title-font">VietTeach</span>
-          <span class="text-lg">🐍</span>
+          <span class="text-xl">🐍</span>
         </div>
-        <span class="text-[10px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
+        <span class="text-[11px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
       </div>
     </header>
 
     <!-- CONTENT CARDS -->
-    <div class="space-y-3">
+    <div class="space-y-3.5">
       
-        <section class="sketch-card p-3.5 space-y-2 relative">
+        <!-- CARD 1: Bản chất hàm input() & Kỹ thuật Ép kiểu -->
+        <section class="sketch-card p-4 md:p-5">
           <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">1</span>
-              <span class="title-font text-sm uppercase">Lệnh xuất print() & Tùy biến sep, end</span>
+          <div class="flex items-center justify-between border-b-2 border-slate-700 pb-2.5 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs title-font flex-shrink-0">
+                1
+              </span>
+              <h2 class="text-sm md:text-base font-bold text-slate-900 title-font tracking-tight">
+                Bản chất hàm input() & Kỹ thuật Ép kiểu
+              </h2>
             </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Xuất dữ liệu</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full">
+              Nhập dữ liệu
+            </span>
           </div>
-          
-                <div class="p-2.5 bg-white rounded-xl border border-slate-200 text-[11px] space-y-1.5">
-                  <div class="code-font bg-slate-900 text-emerald-400 p-2 rounded-lg text-[11px]">
-                    print(*objects, sep=' ', end='\n')
-                  </div>
-                  <ul class="list-disc list-inside text-slate-700 text-[10.5px] space-y-0.5">
-                    <li>Mặc định các giá trị cách nhau <strong>1 dấu cách</strong> (<code class="code-font">sep=' '</code>).</li>
-                    <li>Mặc định kết thúc bằng <strong>xuống dòng</strong> (<code class="code-font">end='\n'</code>).</li>
-                  </ul>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-[10.5px]">
-                    <div class="p-1.5 bg-slate-50 rounded border border-slate-200 code-font">
-                      print(1, 2, 3, sep='-')<br>
-                      <span class="text-slate-500"># In ra: 1-2-3 (ngăn bằng gạch nối)</span>
+          <div class="card-body">
+            
+                <div class="p-3 bg-rose-50/80 border border-rose-300 rounded-2xl text-xs text-rose-950 mb-2.5">
+                  🚨 <strong>QUY TẮC VÀNG:</strong> Hàm <code class="code-font font-bold text-rose-700 text-sm">input()</code> luôn luôn trả về <strong>kiểu xâu kí tự (str)</strong>! Muốn tính toán số học thì <strong>bắt buộc phải ép kiểu</strong>.
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                  <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
+                    <span class="font-bold text-slate-900 text-[13px]">❌ Bẫy lỗi không ép kiểu:</span>
+                    <div class="code-font text-xs bg-slate-100 p-2 rounded-xl text-rose-800 space-y-0.5">
+                      <div>a = input()  # Nhap 5</div>
+                      <div>b = input()  # Nhap 3</div>
+                      <div>print(a + b) # RA "53" (Ghep xau, SAI!)</div>
                     </div>
-                    <div class="p-1.5 bg-slate-50 rounded border border-slate-200 code-font">
-                      print("A", end=' ')<br>
-                      print("B")  <span class="text-slate-500"># In ra: A B trên cùng 1 dòng!</span>
+                  </div>
+                  <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-300 space-y-1.5">
+                    <span class="font-bold text-emerald-950 text-[13px]">✅ Nhập đúng chuẩn có ép kiểu:</span>
+                    <div class="code-font text-xs bg-white p-2 rounded-xl text-emerald-800 border border-emerald-200 space-y-0.5">
+                      <div>a = <span class="font-bold text-blue-700">int(</span>input("Nhap a: ")<span class="font-bold text-blue-700">)</span></div>
+                      <div>b = <span class="font-bold text-blue-700">int(</span>input("Nhap b: ")<span class="font-bold text-blue-700">)</span></div>
+                      <div>print(a + b) # RA 8 (Chinh xac!)</div>
                     </div>
                   </div>
                 </div>
                 
+          </div>
         </section>
         
-        <section class="sketch-card p-3.5 space-y-2 relative">
+        <!-- CARD 2: Tùy biến Xuất dữ liệu print() với sep & end -->
+        <section class="sketch-card p-4 md:p-5">
           <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">2</span>
-              <span class="title-font text-sm uppercase">Bảng định dạng chuỗi với f-string</span>
+          <div class="flex items-center justify-between border-b-2 border-slate-700 pb-2.5 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs title-font flex-shrink-0">
+                2
+              </span>
+              <h2 class="text-sm md:text-base font-bold text-slate-900 title-font tracking-tight">
+                Tùy biến Xuất dữ liệu print() với sep & end
+              </h2>
             </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Định dạng số đẹp</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full">
+              Xuất dữ liệu
+            </span>
           </div>
-          
-                <div class="overflow-x-auto">
-                  <table class="w-full text-[11px] notebook-table border-collapse">
+          <div class="card-body">
+            
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                  <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
+                    <span class="font-bold text-slate-900 text-[13px]">1. Tham số sep (Ngăn cách giữa các mục):</span>
+                    <p class="text-slate-600 text-xs">Mặc định <code class="code-font font-bold">sep=" "</code> (1 dấu cách). Có thể đổi thành ký tự khác:</p>
+                    <div class="code-font text-xs bg-slate-900 text-emerald-400 p-2.5 rounded-xl space-y-1">
+                      <div>print(29, 11, 2026, sep="/")</div>
+                      <div class="text-white"># Kết quả: 29/11/2026</div>
+                      <div>print("A", "B", "C", sep=" - ")</div>
+                      <div class="text-white"># Kết quả: A - B - C</div>
+                    </div>
+                  </div>
+                  <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
+                    <span class="font-bold text-slate-900 text-[13px]">2. Tham số end (Ký tự kết thúc dòng):</span>
+                    <p class="text-slate-600 text-xs">Mặc định <code class="code-font font-bold">end="\n"</code> (xuống dòng). Đổi để in trên cùng 1 hàng:</p>
+                    <div class="code-font text-xs bg-slate-900 text-emerald-400 p-2.5 rounded-xl space-y-1">
+                      <div>print("Xin", end=" ")</div>
+                      <div>print("Chao!")</div>
+                      <div class="text-white"># Kết quả: Xin Chao! (tren 1 dong)</div>
+                    </div>
+                  </div>
+                </div>
+                
+          </div>
+        </section>
+        
+        <!-- CARD 3: Định dạng ngõ ra chuyên nghiệp với f-string -->
+        <section class="sketch-card p-4 md:p-5">
+          <div class="washi-tape"></div>
+          <div class="flex items-center justify-between border-b-2 border-slate-700 pb-2.5 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs title-font flex-shrink-0">
+                3
+              </span>
+              <h2 class="text-sm md:text-base font-bold text-slate-900 title-font tracking-tight">
+                Định dạng ngõ ra chuyên nghiệp với f-string
+              </h2>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full">
+              Tuyệt chiêu f-string
+            </span>
+          </div>
+          <div class="card-body">
+            
+                <div class="overflow-x-auto mb-2">
+                  <table class="w-full text-xs notebook-table border-collapse">
                     <thead>
-                      <tr class="text-left text-slate-800">
-                        <th class="py-1 px-2">Cú pháp f-string</th>
-                        <th class="py-1 px-2">Dữ liệu mẫu</th>
-                        <th class="py-1 px-2">Kết quả in ra</th>
-                        <th class="py-1 px-2">Ý nghĩa</th>
+                      <tr class="text-slate-800 text-left">
+                        <th class="py-1.5 px-3">Cú pháp f-string</th>
+                        <th class="py-1.5 px-3">Dữ liệu mẫu</th>
+                        <th class="py-1.5 px-3">Kết quả hiển thị</th>
+                        <th class="py-1.5 px-3">Ý nghĩa & Ứng dụng</th>
                       </tr>
                     </thead>
-                    <tbody class="text-slate-700">
+                    <tbody>
                       <tr>
-                        <td class="py-1 px-2 code-font font-bold text-blue-700">f"{ten} dat {diem} diem"</td>
-                        <td class="py-1 px-2 code-font">ten='An', diem=9</td>
-                        <td class="py-1 px-2 code-font">An dat 9 diem</td>
-                        <td class="py-1 px-2">Chèn biến trực tiếp</td>
+                        <td class="py-1.5 px-3 code-font font-bold text-blue-700">f"{ten} dat {diem} diem"</td>
+                        <td class="py-1.5 px-3 code-font">ten="An", diem=9</td>
+                        <td class="py-1.5 px-3 code-font text-emerald-700">An dat 9 diem</td>
+                        <td class="py-1.5 px-3 text-slate-600">Nhúng trực tiếp biến vào trong dấu <code>{ }</code></td>
                       </tr>
-                      <tr class="bg-emerald-50/50">
-                        <td class="py-1 px-2 code-font font-bold text-emerald-800">f"{dtb:.2f}"</td>
-                        <td class="py-1 px-2 code-font">dtb = 8.6666</td>
-                        <td class="py-1 px-2 code-font font-bold text-emerald-800">8.67</td>
-                        <td class="py-1 px-2 font-bold text-emerald-900">Làm tròn đúng 2 chữ số thập phân</td>
-                      </tr>
-                      <tr>
-                        <td class="py-1 px-2 code-font font-bold">f"{n:05d}"</td>
-                        <td class="py-1 px-2 code-font">n = 42</td>
-                        <td class="py-1 px-2 code-font">00042</td>
-                        <td class="py-1 px-2">Đệm số 0 phía trước cho đủ 5 chữ số</td>
+                      <tr class="bg-amber-50/50">
+                        <td class="py-1.5 px-3 code-font font-bold text-amber-800">f"{pi:.2f}"</td>
+                        <td class="py-1.5 px-3 code-font">pi = 3.14159265</td>
+                        <td class="py-1.5 px-3 code-font font-bold text-amber-700">3.14</td>
+                        <td class="py-1.5 px-3 font-semibold text-amber-900">Làm tròn lấy đúng 2 chữ số thập phân</td>
                       </tr>
                       <tr>
-                        <td class="py-1 px-2 code-font font-bold">f"{tien:,}"</td>
-                        <td class="py-1 px-2 code-font">tien = 1500000</td>
-                        <td class="py-1 px-2 code-font">1,500,000</td>
-                        <td class="py-1 px-2">Tách dấu phẩy hàng nghìn tiền tệ</td>
+                        <td class="py-1.5 px-3 code-font font-bold text-purple-700">f"{tien:,}"</td>
+                        <td class="py-1.5 px-3 code-font">tien = 1500000</td>
+                        <td class="py-1.5 px-3 code-font text-purple-700">1,500,000</td>
+                        <td class="py-1.5 px-3 text-slate-600">Định dạng phân tách hàng nghìn bằng dấu phẩy</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
                 
-        </section>
-        
-        <section class="sketch-card p-3.5 space-y-2 relative">
-          <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">3</span>
-              <span class="title-font text-sm uppercase">Lệnh nhập input() & Quy tắc Ép kiểu bắt buộc</span>
-            </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Nhập dữ liệu</span>
           </div>
-          
-                <div class="p-2.5 bg-rose-50/80 rounded-xl border border-rose-300 text-[11px] space-y-1">
-                  <div class="font-bold text-rose-900 flex items-center gap-1">
-                    <span>⚠️</span> QUY TẮC BẤT DI BẤT DỊCH: Dữ liệu từ input() LUÔN LUÔN LÀ XÂU (str)!
-                  </div>
-                  <p class="text-slate-700 text-[10.5px]">
-                    Kể cả khi người dùng gõ số <code>123</code>, máy vẫn hiểu là xâu <code>"123"</code>. Muốn tính toán số học, <strong>bắt buộc phải ép kiểu</strong>:
-                  </p>
-                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 code-font text-[10.5px] pt-1">
-                    <div class="p-1.5 bg-white rounded border border-rose-200">
-                      n = int(input("Nhap so: "))<br>
-                      <span class="text-slate-400"># Ép sang số nguyên (int)</span>
-                    </div>
-                    <div class="p-1.5 bg-white rounded border border-rose-200">
-                      r = float(input("Ban kinh: "))<br>
-                      <span class="text-slate-400"># Ép sang số thực (float)</span>
-                    </div>
-                    <div class="p-1.5 bg-white rounded border border-rose-200">
-                      ten = input("Ho va ten: ")<br>
-                      <span class="text-slate-400"># Giữ nguyên kiểu xâu (str)</span>
-                    </div>
-                  </div>
-                </div>
-                
-        </section>
-        
-        <section class="sketch-card p-3.5 space-y-2 relative">
-          <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">4</span>
-              <span class="title-font text-sm uppercase">Bảng Tra Cứu Nhập Dữ Liệu Thi Đấu & Bài Tập</span>
-            </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Thực chiến nhập xuất</span>
-          </div>
-          
-                <div class="overflow-x-auto">
-                  <table class="w-full text-[11px] notebook-table border-collapse">
-                    <thead>
-                      <tr class="text-left text-slate-800">
-                        <th class="py-1 px-2">Đề bài yêu cầu</th>
-                        <th class="py-1 px-2">Dòng lệnh đọc tương ứng</th>
-                        <th class="py-1 px-2">Giải thích</th>
-                      </tr>
-                    </thead>
-                    <tbody class="text-slate-700">
-                      <tr>
-                        <td class="py-1 px-2 font-bold">1 số nguyên trên 1 dòng</td>
-                        <td class="py-1 px-2 code-font text-emerald-800 font-bold">n = int(input())</td>
-                        <td class="py-1 px-2">Đọc 1 số nguyên</td>
-                      </tr>
-                      <tr class="bg-blue-50/50">
-                        <td class="py-1 px-2 font-bold text-blue-900">2 số trên CÙNG 1 DÒNG</td>
-                        <td class="py-1 px-2 code-font text-blue-800 font-bold">a, b = map(int, input().split())</td>
-                        <td class="py-1 px-2">Tách theo dấu cách rồi ép kiểu int</td>
-                      </tr>
-                      <tr class="bg-emerald-50/50">
-                        <td class="py-1 px-2 font-bold text-emerald-900">Dãy số trên 1 dòng thành List</td>
-                        <td class="py-1 px-2 code-font text-emerald-800 font-bold">arr = list(map(int, input().split()))</td>
-                        <td class="py-1 px-2">Tạo mảng các số nguyên</td>
-                      </tr>
-                      <tr>
-                        <td class="py-1 px-2 font-bold">Chuỗi loại bỏ cách thừa</td>
-                        <td class="py-1 px-2 code-font">s = input().strip()</td>
-                        <td class="py-1 px-2">Cắt sạch khoảng trắng 2 đầu</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                
         </section>
         
     </div>
 
     <!-- FOOTER -->
-    <footer class="pt-2 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-600 font-semibold gap-1">
+    <footer class="pt-3 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 font-semibold gap-1">
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
-        <span>Học liệu Trực tuyến VietTeach • Tin học GDPT 2018</span>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
+        <span>Học liệu Trực tuyến VietTeach • Chuẩn Tin học GDPT 2018</span>
       </div>
       <div class="flex items-center gap-3">
-        <span>Sổ tay tra cứu nhanh</span>
-        <span class="bg-slate-800 text-white px-2 py-0.5 rounded text-[10px] font-mono">Bài 03 / 16</span>
+        <span>Sổ tay Python Tinh hoa</span>
+        <span class="bg-slate-800 text-white px-2.5 py-0.5 rounded-md text-xs font-mono">Chuyên đề 03 / 11</span>
       </div>
     </footer>
 
@@ -336,11 +314,11 @@
         if (idx > -1) {
           learned.splice(idx, 1);
           isLearned = false;
-          showToast('Đã bỏ đánh dấu hoàn thành bài này.');
+          showToast('Đã bỏ đánh dấu hoàn thành chuyên đề này.');
         } else {
           learned.push(LESSON_ID);
           isLearned = true;
-          showToast('Tuyệt vời! Đã ghi nhận bạn hoàn thành bài này 🎉');
+          showToast('Tuyệt vời! Đã ghi nhận bạn hoàn thành chuyên đề này 🎉');
         }
         localStorage.setItem('viet_teach_so_tay_learned', JSON.stringify(learned));
         updateLearnedUI(isLearned);
@@ -389,7 +367,7 @@
           el.classList.add('relative', 'group');
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'no-print absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/80 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
+          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
           btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
           btn.onclick = (e) => {
             e.stopPropagation();

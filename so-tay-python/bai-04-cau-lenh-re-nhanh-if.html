@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sổ tay Bài 04: Câu lệnh rẽ nhánh if | VietTeach Tin học 10</title>
+  <title>Sổ tay Chuyên đề 04: Cấu trúc Rẽ nhánh if - elif - else | VietTeach Tin học 10</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -18,11 +18,13 @@
       background-size: 16px 16px;
       font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #1E293B;
+      font-size: 13.5px;
+      line-height: 1.6;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
     .title-font { font-family: 'Comfortaa', cursive, sans-serif; }
-    .code-font { font-family: 'Consolas', 'Fira Code', monospace; }
+    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; }
 
     .sketch-card {
       background: #FFFFFF;
@@ -41,7 +43,7 @@
       transform: translateX(-50%);
       width: 70px;
       height: 16px;
-      background: rgba(253, 230, 138, 0.7);
+      background: rgba(253, 230, 138, 0.75);
       border-left: 2px dashed rgba(217, 119, 6, 0.4);
       border-right: 2px dashed rgba(217, 119, 6, 0.4);
       box-shadow: 0 1px 2px rgba(0,0,0,0.06);
@@ -49,7 +51,7 @@
     }
 
     .highlighter-yellow {
-      background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.85) 2.4%, rgba(254, 240, 138, 0.6) 98%);
+      background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.9) 2.4%, rgba(254, 240, 138, 0.7) 98%);
       border-radius: 4px; padding: 0 4px;
     }
     .notebook-table th {
@@ -61,7 +63,7 @@
     .notebook-table tr:last-child td { border-bottom: none; }
 
     @media print {
-      body { background-color: #FFFFFF !important; background-image: none !important; padding: 0 !important; }
+      body { background-color: #FFFFFF !important; background-image: none !important; padding: 0 !important; font-size: 12px !important; }
       .no-print { display: none !important; }
       .washi-tape { display: none !important; }
       .print-container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
@@ -73,49 +75,49 @@
 <body class="p-3 md:p-6 min-h-screen flex flex-col items-center">
 
   <!-- TOOLBAR ĐIỀU HƯỚNG & IN -->
-  <div class="no-print w-full max-w-4xl mb-4 flex items-center justify-between bg-white/90 backdrop-blur border-2 border-slate-700 px-4 py-2.5 rounded-2xl shadow-[3px_3px_0px_#334155]">
+  <div class="no-print w-full max-w-4xl mb-4 flex items-center justify-between bg-white/95 backdrop-blur border-2 border-slate-700 px-4 py-2.5 rounded-2xl shadow-[3px_3px_0px_#334155]">
     <div class="flex items-center gap-2">
-      <a href="index.html" class="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-emerald-700 transition">
-        <i class="ph-bold ph-squares-four"></i> Mục lục Sổ tay
+      <a href="index.html" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:text-blue-700 transition">
+        <i class="ph-bold ph-squares-four text-base"></i> Mục lục Sổ tay
       </a>
       <span class="text-slate-300">|</span>
-      <a href="../lessons/lop-10/bai-19-*.html" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition hidden sm:inline">
+      <a href="../lessons/lop-10/bai-19-cau-lenh-re-nhanh-if.html" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition hidden sm:inline">
         Tương ứng SGK Bài 19
       </a>
     </div>
     <div class="flex items-center gap-2">
-      <a href="bai-03-cac-lenh-vao-ra-don-gian.html" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-xs font-bold transition"><i class="ph-bold ph-arrow-left"></i> <span>Bài 03</span></a>
-      <button id="btn-toggle-learned" onclick="toggleLearned()" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold rounded-xl shadow-[2px_2px_0px_#b45309] transition flex items-center gap-1.5 cursor-pointer">
+      <a href="bai-03-cac-lenh-vao-ra-don-gian.html" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition flex items-center gap-1 border border-slate-300"><i class="ph-bold ph-arrow-left"></i> Chuyên đề 03</a>
+      <button id="btn-toggle-learned" onclick="toggleLearned()" class="px-3.5 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold rounded-xl shadow-[2px_2px_0px_#b45309] transition flex items-center gap-1.5 cursor-pointer">
         <i class="ph-bold ph-star text-sm" id="icon-learned"></i> <span id="text-learned">Đánh dấu đã ôn</span>
       </button>
-      <button onclick="window.print()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-[2px_2px_0px_#065f46] transition flex items-center gap-1.5 cursor-pointer">
-        <i class="ph-bold ph-printer"></i> In A4 / PDF
+      <button onclick="window.print()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-[2px_2px_0px_#065f46] transition flex items-center gap-1.5 cursor-pointer">
+        <i class="ph-bold ph-printer text-sm"></i> In A4 / PDF
       </button>
-      <a href="bai-05-cau-lenh-lap-for.html" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm"><span>Bài 05</span> <i class="ph-bold ph-arrow-right"></i></a>
+      <a href="bai-05-cau-lenh-lap-for.html" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1 shadow-sm"><i class="ph-bold ph-arrow-right"></i> Chuyên đề 05</a>
     </div>
   </div>
 
   <!-- TRANG A4 SỔ TAY -->
-  <main class="print-container w-full max-w-4xl bg-[#FAF6EE] p-5 md:p-7 rounded-3xl border-2 border-slate-800 shadow-[6px_6px_0px_#1e293b] space-y-3.5 relative">
+  <main class="print-container w-full max-w-4xl bg-[#FAF6EE] p-5 md:p-7 rounded-3xl border-2 border-slate-800 shadow-[6px_6px_0px_#1e293b] space-y-4 relative">
     
     <!-- HEADER -->
-    <header class="flex items-center justify-between border-b-2 border-slate-800 pb-3 gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-full bg-blue-600 text-white border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] flex items-center justify-center font-black text-xl title-font flex-shrink-0">
+    <header class="flex items-center justify-between border-b-2 border-slate-800 pb-3.5 gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-13 h-13 rounded-2xl bg-blue-600 text-white border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] flex items-center justify-center font-black text-xl title-font flex-shrink-0">
           04
         </div>
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-300">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-full border border-blue-300">
               Cấu trúc điều khiển
             </span>
-            <span class="text-[11px] font-semibold text-slate-500">SGK Bài 19 KNTT</span>
-            <span id="learned-badge-header" class="hidden text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
+            <span class="text-xs font-semibold text-slate-500">Tương ứng SGK Bài 19 KNTT</span>
+            <span id="learned-badge-header" class="hidden text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
               <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã hoàn thành
             </span>
           </div>
-          <h1 class="text-lg md:text-xl font-black text-slate-900 title-font tracking-tight mt-0.5">
-            Câu lệnh rẽ nhánh if
+          <h1 class="text-lg md:text-xl font-black text-slate-900 title-font tracking-tight">
+            Chuyên đề 04: Cấu trúc Rẽ nhánh if - elif - else
           </h1>
         </div>
       </div>
@@ -123,137 +125,121 @@
       <div class="text-right flex-shrink-0 flex flex-col items-end">
         <div class="flex items-center gap-1.5">
           <span class="text-xs font-black text-slate-900 title-font">VietTeach</span>
-          <span class="text-lg">🐍</span>
+          <span class="text-xl">🐍</span>
         </div>
-        <span class="text-[10px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
+        <span class="text-[11px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
       </div>
     </header>
 
     <!-- CONTENT CARDS -->
-    <div class="space-y-3">
+    <div class="space-y-3.5">
       
-        <section class="sketch-card p-3.5 space-y-2 relative">
+        <!-- CARD 1: 3 Dạng Cú pháp Cấu trúc Rẽ nhánh -->
+        <section class="sketch-card p-4 md:p-5">
           <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">1</span>
-              <span class="title-font text-sm uppercase">Toán tử so sánh & Phép toán Logic</span>
+          <div class="flex items-center justify-between border-b-2 border-slate-700 pb-2.5 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs title-font flex-shrink-0">
+                1
+              </span>
+              <h2 class="text-sm md:text-base font-bold text-slate-900 title-font tracking-tight">
+                3 Dạng Cú pháp Cấu trúc Rẽ nhánh
+              </h2>
             </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Điều kiện</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full">
+              Cú pháp rẽ nhánh
+            </span>
           </div>
-          
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                  <div class="p-2 bg-white rounded-lg border border-slate-200">
-                    <span class="font-bold text-slate-900">🔍 6 Toán tử so sánh (ra bool):</span>
-                    <table class="w-full text-[10.5px] notebook-table mt-1">
-                      <tr><td class="code-font font-bold text-rose-700">==</td><td>So sánh BẰNG (chú ý 2 dấu bằng)</td><td class="code-font">5 == 5 ➔ True</td></tr>
-                      <tr><td class="code-font font-bold">!=</td><td>So sánh KHÁC NHAU</td><td class="code-font">5 != 3 ➔ True</td></tr>
-                      <tr><td class="code-font font-bold">&gt; , &lt;</td><td>Lớn hơn, Nhỏ hơn</td><td class="code-font">7 &gt; 2 ➔ True</td></tr>
-                      <tr><td class="code-font font-bold">&gt;= , &lt;=</td><td>Lớn hơn hoặc bằng, Nhỏ hơn hoặc bằng</td><td class="code-font">8 &gt;= 8 ➔ True</td></tr>
-                    </table>
+          <div class="card-body">
+            
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+                  <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
+                    <span class="font-bold text-slate-900 text-[13px]">1. Dạng thiếu (1 nhánh):</span>
+                    <div class="code-font text-xs bg-slate-900 text-emerald-400 p-2.5 rounded-xl space-y-0.5">
+                      <div class="text-amber-300">if dieu_kien:</div>
+                      <div class="pl-4 text-white">khoi_lenh</div>
+                    </div>
+                    <p class="text-slate-600 text-xs">Nếu điều kiện Đúng ➔ thực hiện khối lệnh; nếu Sai ➔ bỏ qua.</p>
                   </div>
-                  <div class="p-2 bg-blue-50/60 rounded-lg border border-blue-200">
-                    <span class="font-bold text-blue-900">🧠 3 Phép toán logic:</span>
-                    <table class="w-full text-[10.5px] notebook-table mt-1">
-                      <tr><td class="code-font font-bold text-blue-800">and</td><td>Đúng khi <span class="font-bold underline">CẢ HAI</span> đều đúng</td><td class="code-font">(x > 0) and (x < 10)</td></tr>
-                      <tr><td class="code-font font-bold text-blue-800">or</td><td>Đúng khi <span class="font-bold underline">ÍT NHẤT 1</span> điều kiện đúng</td><td class="code-font">(a == 0) or (b == 0)</td></tr>
-                      <tr><td class="code-font font-bold text-blue-800">not</td><td>Phủ định (not True ➔ False)</td><td class="code-font">not (x &gt; 5)</td></tr>
-                    </table>
+                  <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
+                    <span class="font-bold text-slate-900 text-[13px]">2. Dạng đủ (2 nhánh):</span>
+                    <div class="code-font text-xs bg-slate-900 text-emerald-400 p-2.5 rounded-xl space-y-0.5">
+                      <div class="text-amber-300">if dieu_kien:</div>
+                      <div class="pl-4 text-white">lenh_khi_dung</div>
+                      <div class="text-amber-300">else:</div>
+                      <div class="pl-4 text-white">lenh_khi_sai</div>
+                    </div>
+                    <p class="text-slate-600 text-xs">Đúng chạy nhánh if, Sai chạy nhánh else. Không bao giờ chạy cả hai.</p>
+                  </div>
+                  <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
+                    <span class="font-bold text-slate-900 text-[13px]">3. Nhiều nhánh (elif):</span>
+                    <div class="code-font text-xs bg-slate-900 text-emerald-400 p-2.5 rounded-xl space-y-0.5">
+                      <div class="text-amber-300">if dk_1:</div>
+                      <div class="pl-4 text-white">lenh_1</div>
+                      <div class="text-amber-300">elif dk_2:</div>
+                      <div class="pl-4 text-white">lenh_2</div>
+                      <div class="text-amber-300">else:</div>
+                      <div class="pl-4 text-white">lenh_con_lai</div>
+                    </div>
+                    <p class="text-slate-600 text-xs">Kiểm tra tuần tự từ trên xuống dưới, gặp điều kiện đúng đầu tiên là dừng.</p>
                   </div>
                 </div>
                 
+          </div>
         </section>
         
-        <section class="sketch-card p-3.5 space-y-2 relative">
+        <!-- CARD 2: Toán tử So sánh & Toán tử Lôgic (and / or / not) -->
+        <section class="sketch-card p-4 md:p-5">
           <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">2</span>
-              <span class="title-font text-sm uppercase">3 Dạng câu lệnh rẽ nhánh trong Python</span>
+          <div class="flex items-center justify-between border-b-2 border-slate-700 pb-2.5 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs title-font flex-shrink-0">
+                2
+              </span>
+              <h2 class="text-sm md:text-base font-bold text-slate-900 title-font tracking-tight">
+                Toán tử So sánh & Toán tử Lôgic (and / or / not)
+              </h2>
             </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Cú pháp rẽ nhánh</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full">
+              Biểu thức điều kiện
+            </span>
           </div>
-          
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
-                  <div class="p-2 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-                    <span class="font-bold text-slate-900">1. Dạng thiếu:</span>
-                    <div class="code-font text-[10.5px] bg-white p-1 rounded border border-slate-300">
-                      if &lt;điều_kiện&gt;:<br>
-                      &nbsp;&nbsp;&nbsp;&nbsp;&lt;khối lệnh&gt;
+          <div class="card-body">
+            
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                  <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
+                    <span class="font-bold text-slate-900 text-[13px]">⚖️ 6 Toán tử so sánh cơ bản:</span>
+                    <div class="code-font text-xs space-y-1 text-slate-800">
+                      <div><code class="text-blue-700 font-bold">==</code> : So sánh bằng (<code class="text-rose-600 font-bold">Lưu ý: 2 dấu bằng!</code> 1 dấu = là phép gán)</div>
+                      <div><code class="text-blue-700 font-bold">!=</code> : So sánh khác nhau</div>
+                      <div><code class="text-blue-700 font-bold">&gt; , &lt;</code> : Lớn hơn, Nhỏ hơn</div>
+                      <div><code class="text-blue-700 font-bold">&gt;= , &lt;=</code> : Lớn hơn hoặc bằng, Nhỏ hơn hoặc bằng</div>
                     </div>
-                    <p class="text-[10px] text-slate-500">Chỉ thực hiện khi điều kiện True.</p>
                   </div>
-                  <div class="p-2 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-                    <span class="font-bold text-slate-900">2. Dạng đủ (if - else):</span>
-                    <div class="code-font text-[10.5px] bg-white p-1 rounded border border-slate-300">
-                      if &lt;điều_kiện&gt;:<br>
-                      &nbsp;&nbsp;&nbsp;&nbsp;&lt;khối 1&gt;<br>
-                      else:<br>
-                      &nbsp;&nbsp;&nbsp;&nbsp;&lt;khối 2&gt;
-                    </div>
-                    <p class="text-[10px] text-slate-500">True làm khối 1, False làm khối 2.</p>
-                  </div>
-                  <div class="p-2 bg-emerald-50 rounded-lg border border-emerald-300 space-y-1">
-                    <span class="font-bold text-emerald-950">3. Đa nhánh (if-elif-else):</span>
-                    <div class="code-font text-[10.5px] bg-white p-1 rounded border border-emerald-300">
-                      if &lt;đk 1&gt;:<br>
-                      &nbsp;&nbsp;&nbsp;&nbsp;&lt;khối 1&gt;<br>
-                      elif &lt;đk 2&gt;:<br>
-                      &nbsp;&nbsp;&nbsp;&nbsp;&lt;khối 2&gt;<br>
-                      else:<br>
-                      &nbsp;&nbsp;&nbsp;&nbsp;&lt;khối mặc định&gt;
+                  <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-300 space-y-1.5">
+                    <span class="font-bold text-emerald-950 text-[13px]">🔗 3 Toán tử lôgic kết hợp:</span>
+                    <div class="code-font text-xs space-y-1.5 text-slate-800">
+                      <div><strong class="text-blue-700 font-bold">and:</strong> ĐÚNG khi <span class="underline font-bold">cả hai</span> cùng đúng (<code class="text-slate-600">diem &gt;= 8 and hk == 'Tot'</code>)</div>
+                      <div><strong class="text-amber-700 font-bold">or:</strong> ĐÚNG khi <span class="underline font-bold">ít nhất một</span> vế đúng (<code class="text-slate-600">tuoi &lt; 6 or tuoi &gt;= 60</code>)</div>
+                      <div><strong class="text-purple-700 font-bold">not:</strong> Đảo ngược giá trị chân lí (<code class="text-slate-600">not (a == b)</code>)</div>
                     </div>
                   </div>
                 </div>
                 
-        </section>
-        
-        <section class="sketch-card p-3.5 space-y-2 relative">
-          <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">3</span>
-              <span class="title-font text-sm uppercase">Mẫu Code Xếp Loại Học Sinh & 3 Bẫy Lỗi Thường Gặp</span>
-            </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Code mẫu & Cảnh báo</span>
           </div>
-          
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                  <div class="p-2 bg-slate-900 text-slate-100 rounded-lg space-y-1 code-font text-[10.5px]">
-                    <div class="text-amber-400 font-bold"># Xếp loại học sinh theo ĐTB</div>
-                    <div>dtb = float(input("Nhap diem: "))</div>
-                    <div>if dtb >= 8.0:</div>
-                    <div class="text-emerald-400 pl-4">print("Xep loai: Gioi")</div>
-                    <div>elif dtb >= 6.5:</div>
-                    <div class="text-emerald-400 pl-4">print("Xep loai: Kha")</div>
-                    <div>elif dtb >= 5.0:</div>
-                    <div class="text-emerald-400 pl-4">print("Xep loai: Trung binh")</div>
-                    <div>else:</div>
-                    <div class="text-emerald-400 pl-4">print("Xep loai: Chua dat")</div>
-                  </div>
-                  <div class="p-2 bg-rose-50 rounded-lg border border-rose-300 text-rose-950 space-y-1">
-                    <span class="font-bold text-rose-700">⚠️ 3 Bẫy lỗi "chết người":</span>
-                    <ul class="list-disc list-inside text-[10.5px] space-y-1">
-                      <li><strong>Quên dấu hai chấm (:)</strong> ở cuối mỗi dòng mệnh đề <code>if</code>, <code>elif</code>, <code>else</code> ➔ Lỗi SyntaxError!</li>
-                      <li><strong>Nhầm = với ==:</strong> Viết <code>if x = 5:</code> sẽ báo lỗi cú pháp ngay (phải là <code>if x == 5:</code>).</li>
-                      <li><strong>Thụt lề không đều:</strong> Dòng 2 space, dòng 4 space trong cùng khối ➔ Báo lỗi IndentationError!</li>
-                    </ul>
-                  </div>
-                </div>
-                
         </section>
         
     </div>
 
     <!-- FOOTER -->
-    <footer class="pt-2 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-600 font-semibold gap-1">
+    <footer class="pt-3 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 font-semibold gap-1">
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
-        <span>Học liệu Trực tuyến VietTeach • Tin học GDPT 2018</span>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
+        <span>Học liệu Trực tuyến VietTeach • Chuẩn Tin học GDPT 2018</span>
       </div>
       <div class="flex items-center gap-3">
-        <span>Sổ tay tra cứu nhanh</span>
-        <span class="bg-slate-800 text-white px-2 py-0.5 rounded text-[10px] font-mono">Bài 04 / 16</span>
+        <span>Sổ tay Python Tinh hoa</span>
+        <span class="bg-slate-800 text-white px-2.5 py-0.5 rounded-md text-xs font-mono">Chuyên đề 04 / 11</span>
       </div>
     </footer>
 
@@ -283,11 +269,11 @@
         if (idx > -1) {
           learned.splice(idx, 1);
           isLearned = false;
-          showToast('Đã bỏ đánh dấu hoàn thành bài này.');
+          showToast('Đã bỏ đánh dấu hoàn thành chuyên đề này.');
         } else {
           learned.push(LESSON_ID);
           isLearned = true;
-          showToast('Tuyệt vời! Đã ghi nhận bạn hoàn thành bài này 🎉');
+          showToast('Tuyệt vời! Đã ghi nhận bạn hoàn thành chuyên đề này 🎉');
         }
         localStorage.setItem('viet_teach_so_tay_learned', JSON.stringify(learned));
         updateLearnedUI(isLearned);
@@ -336,7 +322,7 @@
           el.classList.add('relative', 'group');
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'no-print absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/80 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
+          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
           btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
           btn.onclick = (e) => {
             e.stopPropagation();

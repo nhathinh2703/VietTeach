@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sổ tay Bài 02: Biến và lệnh gán | VietTeach Tin học 10</title>
+  <title>Sổ tay Chuyên đề 02: Biến, Kiểu dữ liệu & Phép toán số học | VietTeach Tin học 10</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -18,11 +18,13 @@
       background-size: 16px 16px;
       font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #1E293B;
+      font-size: 13.5px;
+      line-height: 1.6;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
     .title-font { font-family: 'Comfortaa', cursive, sans-serif; }
-    .code-font { font-family: 'Consolas', 'Fira Code', monospace; }
+    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; }
 
     .sketch-card {
       background: #FFFFFF;
@@ -41,7 +43,7 @@
       transform: translateX(-50%);
       width: 70px;
       height: 16px;
-      background: rgba(253, 230, 138, 0.7);
+      background: rgba(253, 230, 138, 0.75);
       border-left: 2px dashed rgba(217, 119, 6, 0.4);
       border-right: 2px dashed rgba(217, 119, 6, 0.4);
       box-shadow: 0 1px 2px rgba(0,0,0,0.06);
@@ -49,7 +51,7 @@
     }
 
     .highlighter-yellow {
-      background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.85) 2.4%, rgba(254, 240, 138, 0.6) 98%);
+      background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.9) 2.4%, rgba(254, 240, 138, 0.7) 98%);
       border-radius: 4px; padding: 0 4px;
     }
     .notebook-table th {
@@ -61,7 +63,7 @@
     .notebook-table tr:last-child td { border-bottom: none; }
 
     @media print {
-      body { background-color: #FFFFFF !important; background-image: none !important; padding: 0 !important; }
+      body { background-color: #FFFFFF !important; background-image: none !important; padding: 0 !important; font-size: 12px !important; }
       .no-print { display: none !important; }
       .washi-tape { display: none !important; }
       .print-container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
@@ -73,49 +75,49 @@
 <body class="p-3 md:p-6 min-h-screen flex flex-col items-center">
 
   <!-- TOOLBAR ĐIỀU HƯỚNG & IN -->
-  <div class="no-print w-full max-w-4xl mb-4 flex items-center justify-between bg-white/90 backdrop-blur border-2 border-slate-700 px-4 py-2.5 rounded-2xl shadow-[3px_3px_0px_#334155]">
+  <div class="no-print w-full max-w-4xl mb-4 flex items-center justify-between bg-white/95 backdrop-blur border-2 border-slate-700 px-4 py-2.5 rounded-2xl shadow-[3px_3px_0px_#334155]">
     <div class="flex items-center gap-2">
-      <a href="index.html" class="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-emerald-700 transition">
-        <i class="ph-bold ph-squares-four"></i> Mục lục Sổ tay
+      <a href="index.html" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:text-blue-700 transition">
+        <i class="ph-bold ph-squares-four text-base"></i> Mục lục Sổ tay
       </a>
       <span class="text-slate-300">|</span>
-      <a href="../lessons/lop-10/bai-17-*.html" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition hidden sm:inline">
+      <a href="../lessons/lop-10/bai-17-bien-va-lenh-gan.html" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition hidden sm:inline">
         Tương ứng SGK Bài 17
       </a>
     </div>
     <div class="flex items-center gap-2">
-      <a href="bai-01-ngon-ngu-lap-trinh-bac-cao-va-python.html" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-xs font-bold transition"><i class="ph-bold ph-arrow-left"></i> <span>Bài 01</span></a>
-      <button id="btn-toggle-learned" onclick="toggleLearned()" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold rounded-xl shadow-[2px_2px_0px_#b45309] transition flex items-center gap-1.5 cursor-pointer">
+      <a href="bai-01-ngon-ngu-lap-trinh-bac-cao-va-python.html" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition flex items-center gap-1 border border-slate-300"><i class="ph-bold ph-arrow-left"></i> Chuyên đề 01</a>
+      <button id="btn-toggle-learned" onclick="toggleLearned()" class="px-3.5 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold rounded-xl shadow-[2px_2px_0px_#b45309] transition flex items-center gap-1.5 cursor-pointer">
         <i class="ph-bold ph-star text-sm" id="icon-learned"></i> <span id="text-learned">Đánh dấu đã ôn</span>
       </button>
-      <button onclick="window.print()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-[2px_2px_0px_#065f46] transition flex items-center gap-1.5 cursor-pointer">
-        <i class="ph-bold ph-printer"></i> In A4 / PDF
+      <button onclick="window.print()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-[2px_2px_0px_#065f46] transition flex items-center gap-1.5 cursor-pointer">
+        <i class="ph-bold ph-printer text-sm"></i> In A4 / PDF
       </button>
-      <a href="bai-03-cac-lenh-vao-ra-don-gian.html" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm"><span>Bài 03</span> <i class="ph-bold ph-arrow-right"></i></a>
+      <a href="bai-03-cac-lenh-vao-ra-don-gian.html" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1 shadow-sm"><i class="ph-bold ph-arrow-right"></i> Chuyên đề 03</a>
     </div>
   </div>
 
   <!-- TRANG A4 SỔ TAY -->
-  <main class="print-container w-full max-w-4xl bg-[#FAF6EE] p-5 md:p-7 rounded-3xl border-2 border-slate-800 shadow-[6px_6px_0px_#1e293b] space-y-3.5 relative">
+  <main class="print-container w-full max-w-4xl bg-[#FAF6EE] p-5 md:p-7 rounded-3xl border-2 border-slate-800 shadow-[6px_6px_0px_#1e293b] space-y-4 relative">
     
     <!-- HEADER -->
-    <header class="flex items-center justify-between border-b-2 border-slate-800 pb-3 gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-full bg-blue-600 text-white border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] flex items-center justify-center font-black text-xl title-font flex-shrink-0">
+    <header class="flex items-center justify-between border-b-2 border-slate-800 pb-3.5 gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-13 h-13 rounded-2xl bg-blue-600 text-white border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] flex items-center justify-center font-black text-xl title-font flex-shrink-0">
           02
         </div>
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-300">
-              Nền tảng & Môi trường
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-full border border-blue-300">
+              Cú pháp & Vào ra
             </span>
-            <span class="text-[11px] font-semibold text-slate-500">SGK Bài 17 KNTT</span>
-            <span id="learned-badge-header" class="hidden text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
+            <span class="text-xs font-semibold text-slate-500">Tương ứng SGK Bài 17 KNTT</span>
+            <span id="learned-badge-header" class="hidden text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
               <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã hoàn thành
             </span>
           </div>
-          <h1 class="text-lg md:text-xl font-black text-slate-900 title-font tracking-tight mt-0.5">
-            Biến và lệnh gán
+          <h1 class="text-lg md:text-xl font-black text-slate-900 title-font tracking-tight">
+            Chuyên đề 02: Biến, Kiểu dữ liệu & Phép toán số học
           </h1>
         </div>
       </div>
@@ -123,176 +125,181 @@
       <div class="text-right flex-shrink-0 flex flex-col items-end">
         <div class="flex items-center gap-1.5">
           <span class="text-xs font-black text-slate-900 title-font">VietTeach</span>
-          <span class="text-lg">🐍</span>
+          <span class="text-xl">🐍</span>
         </div>
-        <span class="text-[10px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
+        <span class="text-[11px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
       </div>
     </header>
 
     <!-- CONTENT CARDS -->
-    <div class="space-y-3">
+    <div class="space-y-3.5">
       
-        <section class="sketch-card p-3.5 space-y-2 relative">
+        <!-- CARD 1: Quy tắc đặt tên Biến & 4 Kiểu dữ liệu cơ sở -->
+        <section class="sketch-card p-4 md:p-5">
           <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">1</span>
-              <span class="title-font text-sm uppercase">Khái niệm biến & 4 Quy tắc đặt tên biến</span>
+          <div class="flex items-center justify-between border-b-2 border-slate-700 pb-2.5 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs title-font flex-shrink-0">
+                1
+              </span>
+              <h2 class="text-sm md:text-base font-bold text-slate-900 title-font tracking-tight">
+                Quy tắc đặt tên Biến & 4 Kiểu dữ liệu cơ sở
+              </h2>
             </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Quy tắc định danh</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full">
+              Quy chuẩn biến
+            </span>
           </div>
-          
-                <div class="p-2.5 bg-white rounded-xl border border-slate-200 text-[11px] space-y-1.5">
-                  <p><strong>Biến (Variable):</strong> Tên gọi đại diện cho một vùng nhớ lưu trữ dữ liệu, giá trị của biến có thể thay đổi trong quá trình chạy chương trình.</p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10.5px] pt-1">
-                    <div class="p-2 bg-emerald-50 rounded border border-emerald-200">
-                      <span class="font-bold text-emerald-900">✔️ Tên biến hợp lệ:</span>
-                      <ul class="list-disc list-inside mt-0.5 space-y-0.5 text-slate-700">
-                        <li>Chỉ gồm chữ cái, chữ số và dấu gạch dưới (<code class="code-font">_</code>).</li>
-                        <li><strong>Bắt buộc bắt đầu</strong> bằng chữ cái hoặc dấu gạch dưới.</li>
-                        <li>Ví dụ đúng: <code class="code-font font-bold text-emerald-800">x, tong, diem_toan, _dem, a1</code>.</li>
-                      </ul>
-                    </div>
-                    <div class="p-2 bg-rose-50 rounded border border-rose-200">
-                      <span class="font-bold text-rose-900">✖ Tên biến KHÔNG hợp lệ:</span>
-                      <ul class="list-disc list-inside mt-0.5 space-y-0.5 text-slate-700">
-                        <li>Bắt đầu bằng chữ số (vd: <code class="code-font text-rose-700 font-bold">1a, 2tong</code> ➔ Báo lỗi SyntaxError).</li>
-                        <li>Chứa khoảng trắng hoặc kí tự đặc biệt (<code class="code-font">@, #, $, -</code>).</li>
-                        <li>Trùng với <strong>từ khóa (keywords)</strong>: <code class="code-font text-rose-700">if, for, while, def, class...</code></li>
-                      </ul>
+          <div class="card-body">
+            
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                  <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
+                    <span class="font-bold text-slate-900 text-[13px]">🏷️ 3 Quy tắc đặt tên biến chuẩn:</span>
+                    <ul class="list-disc list-inside space-y-1 text-slate-700">
+                      <li>Chỉ chứa chữ cái (<code class="code-font">a-z, A-Z</code>), chữ số (<code class="code-font">0-9</code>) và dấu gạch dưới (<code class="code-font">_</code>).</li>
+                      <li><span class="highlighter-yellow font-bold">Không bắt đầu bằng chữ số</span>: <code class="code-font text-emerald-700 font-bold">x1, diem_toan</code> (ĐÚNG); <code class="code-font text-rose-600 font-bold">1x, 2a</code> (SAI).</li>
+                      <li>Không trùng với <strong>Từ khóa (Keywords)</strong>: <code class="code-font text-rose-600">if, for, while, def, class, in...</code></li>
+                    </ul>
+                  </div>
+                  <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-300 space-y-1.5">
+                    <span class="font-bold text-emerald-950 text-[13px]">📦 4 Kiểu dữ liệu cơ sở (Kiểm tra bằng type()):</span>
+                    <div class="code-font text-xs space-y-1">
+                      <div><strong class="text-blue-700">int:</strong> Số nguyên (<code class="text-slate-800">x = 10, -5</code>) ➔ <code class="text-slate-500">type(x) ➔ &lt;class 'int'&gt;</code></div>
+                      <div><strong class="text-emerald-700">float:</strong> Số thực (<code class="text-slate-800">pi = 3.14, 2.0</code>) ➔ <code class="text-slate-500">&lt;class 'float'&gt;</code></div>
+                      <div><strong class="text-amber-700">str:</strong> Xâu kí tự (<code class="text-slate-800">s = "Python", '10'</code>) ➔ <code class="text-slate-500">&lt;class 'str'&gt;</code></div>
+                      <div><strong class="text-purple-700">bool:</strong> Lôgic (<code class="text-slate-800">ok = True, False</code>) ➔ <code class="text-slate-500">&lt;class 'bool'&gt;</code></div>
                     </div>
                   </div>
                 </div>
                 
+          </div>
         </section>
         
-        <section class="sketch-card p-3.5 space-y-2 relative">
+        <!-- CARD 2: Bảng Toán tử Số học & Thứ tự ưu tiên -->
+        <section class="sketch-card p-4 md:p-5">
           <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">2</span>
-              <span class="title-font text-sm uppercase">Lệnh gán, Gán đồng thời & Hoán đổi biến siêu tốc</span>
+          <div class="flex items-center justify-between border-b-2 border-slate-700 pb-2.5 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs title-font flex-shrink-0">
+                2
+              </span>
+              <h2 class="text-sm md:text-base font-bold text-slate-900 title-font tracking-tight">
+                Bảng Toán tử Số học & Thứ tự ưu tiên
+              </h2>
             </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Thao tác gán</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full">
+              Toán tử cốt lõi
+            </span>
           </div>
-          
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                  <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
-                    <span class="font-bold text-slate-900">📌 Cú pháp lệnh gán:</span>
-                    <div class="code-font text-[11px] bg-white p-1.5 rounded border border-slate-300">
-                      &lt;tên_biến&gt; = &lt;biểu_thức&gt;
-                    </div>
-                    <p class="text-[10.5px] text-slate-600">Máy tính tính toán giá trị biểu thức bên phải trước rồi gán vào biến bên trái. Ví dụ: <code class="code-font">r = 5.0</code>; <code class="code-font">s = 3.14 * r * r</code>.</p>
-                  </div>
-                  <div class="p-2.5 bg-emerald-50 rounded-xl border border-emerald-300 space-y-1">
-                    <span class="font-bold text-emerald-950">⚡ Gán đồng thời & Hoán đổi cực nhanh:</span>
-                    <div class="code-font text-[11px] bg-white p-1.5 rounded border border-emerald-300 text-emerald-800 font-bold">
-                      a, b = 5, 10<br>
-                      a, b = b, a  # Hoán đổi giá trị a và b!
-                    </div>
-                    <p class="text-[10.5px] text-slate-700">Python không cần biến trung gian <code>tam = a; a = b; b = tam</code> như Pascal hay C++!</p>
-                  </div>
-                </div>
-                
-        </section>
-        
-        <section class="sketch-card p-3.5 space-y-2 relative">
-          <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">3</span>
-              <span class="title-font text-sm uppercase">4 Kiểu dữ liệu cơ sở & Hàm type()</span>
-            </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Kiểu dữ liệu</span>
-          </div>
-          
-                <div class="overflow-x-auto">
-                  <table class="w-full text-[11px] notebook-table border-collapse">
+          <div class="card-body">
+            
+                <div class="overflow-x-auto mb-2">
+                  <table class="w-full text-xs notebook-table border-collapse">
                     <thead>
-                      <tr class="text-left text-slate-800">
-                        <th class="py-1 px-2">Tên kiểu</th>
-                        <th class="py-1 px-2">Ý nghĩa</th>
-                        <th class="py-1 px-2">Ví dụ giá trị</th>
-                        <th class="py-1 px-2">Kết quả hàm type()</th>
+                      <tr class="text-slate-800 text-left">
+                        <th class="py-1.5 px-3">Phép toán</th>
+                        <th class="py-1.5 px-3">Kí hiệu</th>
+                        <th class="py-1.5 px-3">Ví dụ biểu thức</th>
+                        <th class="py-1.5 px-3">Kết quả</th>
+                        <th class="py-1.5 px-3">Ghi chú quan trọng</th>
                       </tr>
                     </thead>
-                    <tbody class="text-slate-700">
+                    <tbody>
                       <tr>
-                        <td class="py-1 px-2 font-bold code-font text-blue-700">int</td>
-                        <td class="py-1 px-2">Số nguyên</td>
-                        <td class="py-1 px-2 code-font">10, -25, 0</td>
-                        <td class="py-1 px-2 code-font text-slate-500">type(10) ➔ &lt;class 'int'&gt;</td>
+                        <td class="py-1.5 px-3 font-semibold">Cộng, Trừ, Nhân</td>
+                        <td class="py-1.5 px-3 code-font text-blue-700 font-bold">+ , - , *</td>
+                        <td class="py-1.5 px-3 code-font">5 + 2 * 3</td>
+                        <td class="py-1.5 px-3 code-font font-bold text-emerald-700">11</td>
+                        <td class="py-1.5 px-3 text-slate-500">Nhân chia trước, cộng trừ sau</td>
+                      </tr>
+                      <tr class="bg-blue-50/50">
+                        <td class="py-1.5 px-3 font-semibold text-blue-900">Chia thực</td>
+                        <td class="py-1.5 px-3 code-font text-blue-700 font-bold">/</td>
+                        <td class="py-1.5 px-3 code-font">7 / 2</td>
+                        <td class="py-1.5 px-3 code-font font-bold text-blue-700">3.5</td>
+                        <td class="py-1.5 px-3 font-bold text-rose-700">Luôn trả về số thực float! (kể cả 4/2 ra 2.0)</td>
+                      </tr>
+                      <tr class="bg-emerald-50/50">
+                        <td class="py-1.5 px-3 font-semibold text-emerald-900">Chia lấy nguyên</td>
+                        <td class="py-1.5 px-3 code-font text-emerald-700 font-bold">//</td>
+                        <td class="py-1.5 px-3 code-font">7 // 2</td>
+                        <td class="py-1.5 px-3 code-font font-bold text-emerald-700">3</td>
+                        <td class="py-1.5 px-3 text-slate-600">Lấy phần nguyên bỏ phần thập phân</td>
+                      </tr>
+                      <tr class="bg-amber-50/50">
+                        <td class="py-1.5 px-3 font-semibold text-amber-900">Chia lấy dư</td>
+                        <td class="py-1.5 px-3 code-font text-amber-700 font-bold">%</td>
+                        <td class="py-1.5 px-3 code-font">7 % 2</td>
+                        <td class="py-1.5 px-3 code-font font-bold text-amber-700">1</td>
+                        <td class="py-1.5 px-3 text-slate-600">Dùng kiểm tra chẵn lẻ (<code class="code-font">n % 2 == 0</code>), chia hết</td>
                       </tr>
                       <tr>
-                        <td class="py-1 px-2 font-bold code-font text-blue-700">float</td>
-                        <td class="py-1 px-2">Số thực (dấu chấm thập phân)</td>
-                        <td class="py-1 px-2 code-font">3.14, -0.5, 2.0</td>
-                        <td class="py-1 px-2 code-font text-slate-500">type(3.14) ➔ &lt;class 'float'&gt;</td>
-                      </tr>
-                      <tr>
-                        <td class="py-1 px-2 font-bold code-font text-blue-700">bool</td>
-                        <td class="py-1 px-2">Logic (đúng hoặc sai)</td>
-                        <td class="py-1 px-2 code-font">True, False</td>
-                        <td class="py-1 px-2 code-font text-slate-500">type(True) ➔ &lt;class 'bool'&gt;</td>
-                      </tr>
-                      <tr>
-                        <td class="py-1 px-2 font-bold code-font text-blue-700">str</td>
-                        <td class="py-1 px-2">Xâu kí tự (đặt trong nháy)</td>
-                        <td class="py-1 px-2 code-font">'Python', "Tin 10"</td>
-                        <td class="py-1 px-2 code-font text-slate-500">type('Hi') ➔ &lt;class 'str'&gt;</td>
+                        <td class="py-1.5 px-3 font-semibold">Lũy thừa (Mũ)</td>
+                        <td class="py-1.5 px-3 code-font text-purple-700 font-bold">**</td>
+                        <td class="py-1.5 px-3 code-font">2 ** 3</td>
+                        <td class="py-1.5 px-3 code-font font-bold text-purple-700">8</td>
+                        <td class="py-1.5 px-3 text-slate-500">2 mũ 3 = 8 (Ưu tiên cao nhất)</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
                 
+          </div>
         </section>
         
-        <section class="sketch-card p-3.5 space-y-2 relative">
+        <!-- CARD 3: Cơ chế Lệnh gán & Kỹ thuật hoán đổi giá trị -->
+        <section class="sketch-card p-4 md:p-5">
           <div class="washi-tape"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">4</span>
-              <span class="title-font text-sm uppercase">Bảng Toán Tử Số Học & Toán Tử Gán Rút Gọn</span>
+          <div class="flex items-center justify-between border-b-2 border-slate-700 pb-2.5 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs title-font flex-shrink-0">
+                3
+              </span>
+              <h2 class="text-sm md:text-base font-bold text-slate-900 title-font tracking-tight">
+                Cơ chế Lệnh gán & Kỹ thuật hoán đổi giá trị
+              </h2>
             </div>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Toán tử</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full">
+              Kỹ thuật code
+            </span>
           </div>
-          
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                  <div class="p-2 bg-white rounded-lg border border-slate-200">
-                    <span class="font-bold text-slate-900">🔢 7 Phép toán số học:</span>
-                    <table class="w-full text-[10.5px] notebook-table mt-1">
-                      <tr><td class="font-bold code-font">+ , - , *</td><td>Cộng, trừ, nhân thông thường</td><td class="code-font text-slate-500">6 * 7 ➔ 42</td></tr>
-                      <tr><td class="font-bold code-font">/</td><td class="text-rose-700 font-bold">Chia số thực (luôn ra float)</td><td class="code-font text-rose-700">7 / 2 ➔ 3.5</td></tr>
-                      <tr><td class="font-bold code-font">//</td><td>Chia lấy phần nguyên</td><td class="code-font text-emerald-700">7 // 2 ➔ 3</td></tr>
-                      <tr><td class="font-bold code-font">%</td><td>Chia lấy phần dư</td><td class="code-font text-emerald-700">7 % 2 ➔ 1</td></tr>
-                      <tr><td class="font-bold code-font">**</td><td>Lũy thừa (x mũ y)</td><td class="code-font">2 ** 3 ➔ 8</td></tr>
-                    </table>
+          <div class="card-body">
+            
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                  <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
+                    <span class="font-bold text-slate-900 text-[13px]">🔄 Gán đồng thời & Hoán đổi (Swap):</span>
+                    <p class="text-slate-600">Python cho phép hoán đổi 2 biến trong 1 dòng lệnh mà <strong>không cần biến trung gian</strong>:</p>
+                    <div class="bg-slate-900 text-slate-100 p-2.5 rounded-xl code-font text-xs space-y-1">
+                      <div class="text-emerald-400">a, b = 5, 10</div>
+                      <div class="text-amber-300">a, b = b, a  # Hoan doi tuc thi!</div>
+                      <div>print(a, b)   <span class="text-slate-400"># In ra: 10 5</span></div>
+                    </div>
                   </div>
-                  <div class="p-2 bg-amber-50/50 rounded-lg border border-amber-200">
-                    <span class="font-bold text-amber-950">⚡ Toán tử gán rút gọn:</span>
-                    <table class="w-full text-[10.5px] notebook-table mt-1">
-                      <tr><td class="font-bold code-font">a += 1</td><td>Tương đương: <code>a = a + 1</code> (Tăng 1)</td></tr>
-                      <tr><td class="font-bold code-font">s -= 5</td><td>Tương đương: <code>s = s - 5</code> (Giảm 5)</td></tr>
-                      <tr><td class="font-bold code-font">p *= 2</td><td>Tương đương: <code>p = p * 2</code> (Nhân đôi)</td></tr>
-                      <tr><td class="font-bold code-font">x //= 10</td><td>Tương đương: <code>x = x // 10</code> (Bỏ số tận cùng)</td></tr>
-                    </table>
-                    <div class="text-[10px] text-amber-900 mt-1 font-semibold">⚠️ Cảnh báo: Phép <code>4 / 2</code> ra kết quả <code>2.0</code> (float) chứ không phải số nguyên 2!</div>
+                  <div class="p-3 bg-amber-50/80 rounded-2xl border border-amber-300 space-y-1.5">
+                    <span class="font-bold text-amber-900 text-[13px]">⚡ Toán tử gán rút gọn:</span>
+                    <div class="code-font text-xs space-y-1 text-slate-800">
+                      <div><code class="text-blue-700 font-bold">x += 1</code>  ➔ tương đương <code class="text-slate-500">x = x + 1</code> (tăng x lên 1)</div>
+                      <div><code class="text-blue-700 font-bold">s += a</code>  ➔ tương đương <code class="text-slate-500">s = s + a</code> (cộng dồn vào s)</div>
+                      <div><code class="text-blue-700 font-bold">x *= 2</code>  ➔ tương đương <code class="text-slate-500">x = x * 2</code> (nhân đôi x)</div>
+                      <div><code class="text-blue-700 font-bold">x //= 10</code> ➔ tương đương <code class="text-slate-500">x = x // 10</code> (bỏ chữ số cuối)</div>
+                    </div>
                   </div>
                 </div>
                 
+          </div>
         </section>
         
     </div>
 
     <!-- FOOTER -->
-    <footer class="pt-2 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-600 font-semibold gap-1">
+    <footer class="pt-3 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 font-semibold gap-1">
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
-        <span>Học liệu Trực tuyến VietTeach • Tin học GDPT 2018</span>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
+        <span>Học liệu Trực tuyến VietTeach • Chuẩn Tin học GDPT 2018</span>
       </div>
       <div class="flex items-center gap-3">
-        <span>Sổ tay tra cứu nhanh</span>
-        <span class="bg-slate-800 text-white px-2 py-0.5 rounded text-[10px] font-mono">Bài 02 / 16</span>
+        <span>Sổ tay Python Tinh hoa</span>
+        <span class="bg-slate-800 text-white px-2.5 py-0.5 rounded-md text-xs font-mono">Chuyên đề 02 / 11</span>
       </div>
     </footer>
 
@@ -322,11 +329,11 @@
         if (idx > -1) {
           learned.splice(idx, 1);
           isLearned = false;
-          showToast('Đã bỏ đánh dấu hoàn thành bài này.');
+          showToast('Đã bỏ đánh dấu hoàn thành chuyên đề này.');
         } else {
           learned.push(LESSON_ID);
           isLearned = true;
-          showToast('Tuyệt vời! Đã ghi nhận bạn hoàn thành bài này 🎉');
+          showToast('Tuyệt vời! Đã ghi nhận bạn hoàn thành chuyên đề này 🎉');
         }
         localStorage.setItem('viet_teach_so_tay_learned', JSON.stringify(learned));
         updateLearnedUI(isLearned);
@@ -375,7 +382,7 @@
           el.classList.add('relative', 'group');
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'no-print absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/80 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
+          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
           btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
           btn.onclick = (e) => {
             e.stopPropagation();
