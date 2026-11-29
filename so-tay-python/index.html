@@ -23,492 +23,457 @@
     .title-font { font-family: 'Comfortaa', cursive, sans-serif; }
     .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 13px !important; }
     .text-xs { font-size: 12.5px !important; }
-
-    .cat-btn.active {
-      background-color: #1D4ED8 !important;
-      color: #FFFFFF !important;
-      border-color: #1D4ED8 !important;
-      box-shadow: 2px 2px 0px #1E293B !important;
-    }
   </style>
 </head>
 <body class="p-3 md:p-6 min-h-screen flex flex-col items-center">
 
-  <!-- TOP HUB BANNER -->
-  <header class="w-full max-w-5xl mb-6 bg-white border-2 border-slate-800 rounded-3xl p-5 md:p-7 shadow-[6px_6px_0px_#1e293b] space-y-4">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-slate-800 pb-5">
-      <div class="flex items-center gap-3.5">
-        <div class="w-14 h-14 rounded-2xl bg-amber-400 border-2 border-slate-800 shadow-[3px_3px_0px_#1e293b] flex items-center justify-center text-3xl flex-shrink-0">
+  <!-- TOP HEADER TINH GỌN -->
+  <header class="w-full max-w-4xl mb-6 space-y-4">
+    <!-- TIÊU ĐỀ & NÚT TIỆN ÍCH -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-amber-400 text-2xl flex items-center justify-center shadow-sm flex-shrink-0">
           📒
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">
-              Chủ đề 5 • Tin học 10 (GDPT 2018)
-            </span>
-            <span class="text-xs font-bold text-slate-500">11 Chuyên đề Tinh hoa</span>
-          </div>
-          <h1 class="text-xl md:text-2xl font-black text-slate-900 title-font tracking-tight mt-1">
-            Sổ Tay Cẩm Nang Tra Cứu Nhanh Python 10
+          <h1 class="text-xl md:text-2xl font-black text-slate-900 title-font tracking-tight">
+            Sổ Tay Python 10
           </h1>
-          <p class="text-xs text-slate-600 mt-1 max-w-2xl">
-            Đã gộp gọn theo chuyên đề thực chiến (tương ứng Bài 16 – 32 SGK KNTT), phong cách sổ tay chấm dot-grid, tăng kích thước chữ dễ đọc, hỗ trợ copy mã 1 chạm và in ấn A4.
+          <p class="text-xs text-slate-600 font-medium">
+            11 Chuyên đề trọng tâm • Chuẩn GDPT 2018 (SGK Kết nối tri thức)
           </p>
         </div>
       </div>
 
-      <div class="flex flex-wrap md:flex-col gap-2 items-start md:items-end flex-shrink-0">
-        <a href="../lessons/lop-10/cam-nang-tra-cuu-nhanh-python-chu-de-5-bai-16-32.docx" download class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] transition flex items-center gap-1.5 whitespace-nowrap">
-          <i class="ph-bold ph-file-doc text-base"></i> Tải bản Word đầy đủ (.docx)
+      <!-- NÚT ĐIỀU HƯỚNG PHỤ -->
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <a href="../lessons/lop-10/cam-nang-tra-cuu-nhanh-python-chu-de-5-bai-16-32.docx" download class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 hover:text-blue-600 text-xs font-bold rounded-xl border border-slate-200 shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="ph-bold ph-file-doc text-base text-blue-600"></i> Bản Word (.docx)
         </a>
-        <a href="../index.html" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] transition flex items-center gap-1.5">
-          <i class="ph-bold ph-house text-base"></i> Về VietTeach Portal
+        <a href="../index.html" class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 hover:text-blue-600 text-xs font-bold rounded-xl border border-slate-200 shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="ph-bold ph-house text-base text-slate-500"></i> VietTeach
         </a>
       </div>
     </div>
 
-    <!-- FILTER BAR & SEARCH -->
-    <div class="flex flex-col md:flex-row items-center justify-between gap-3">
-      <!-- Search Input -->
-      <div class="relative w-full md:w-80">
+    <!-- THANH TÌM KIẾM & TIẾN ĐỘ TRÊN 1 DÒNG -->
+    <div class="bg-white p-2.5 sm:p-3 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- Ô TÌM KIẾM -->
+      <div class="relative w-full sm:flex-1">
         <i class="ph-bold ph-magnifying-glass absolute left-3 top-2.5 text-slate-400"></i>
-        <input type="text" id="search-input" onkeyup="filterCards()" placeholder="Tìm kiếm hàm, lệnh, cú pháp (split, range, list...)" class="w-full pl-9 pr-3 py-1.5 bg-slate-50 border-2 border-slate-700 rounded-xl text-xs font-semibold focus:outline-none focus:border-blue-600">
+        <input type="text" id="search-input" onkeyup="filterCards()" placeholder="Tìm chuyên đề, hàm, từ khóa (input, if, for, list, def, gỡ lỗi...)" class="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:bg-white focus:border-blue-500 transition">
       </div>
 
-      <!-- Category Filter Pills -->
-      <div class="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
-        <button onclick="filterCategory('all', this)" class="cat-btn active px-3 py-1 rounded-xl border-2 border-slate-800 text-xs font-bold bg-white text-slate-800 transition whitespace-nowrap">
-          Tất cả (11 chuyên đề)
-        </button>
-        <button onclick="filterCategory('Cú pháp & Vào ra', this)" class="cat-btn px-3 py-1 rounded-xl border-2 border-slate-800 text-xs font-bold bg-white text-slate-800 transition whitespace-nowrap">
-          Vào - Ra (01-03)
-        </button>
-        <button onclick="filterCategory('Cấu trúc điều khiển', this)" class="cat-btn px-3 py-1 rounded-xl border-2 border-slate-800 text-xs font-bold bg-white text-slate-800 transition whitespace-nowrap">
-          Rẽ nhánh & Lặp (04-06)
-        </button>
-        <button onclick="filterCategory('Cấu trúc dữ liệu', this)" class="cat-btn px-3 py-1 rounded-xl border-2 border-slate-800 text-xs font-bold bg-white text-slate-800 transition whitespace-nowrap">
-          List & Xâu (07-08)
-        </button>
-        <button onclick="filterCategory('Hàm & Module hóa', this)" class="cat-btn px-3 py-1 rounded-xl border-2 border-slate-800 text-xs font-bold bg-white text-slate-800 transition whitespace-nowrap">
-          Hàm (09)
-        </button>
-        <button onclick="filterCategory('Kiểm thử & Thuật toán', this)" class="cat-btn px-3 py-1 rounded-xl border-2 border-slate-800 text-xs font-bold bg-white text-slate-800 transition whitespace-nowrap">
-          Gỡ lỗi & Thuật toán (10-11)
-        </button>
-      </div>
-    </div>
-
-    <!-- PROGRESS TRACKER -->
-    <div class="pt-3 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex items-center gap-2 w-full sm:w-auto">
-        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-          <i class="ph-fill ph-chart-line-up text-blue-600 text-base"></i>
-          <span>Tiến độ ôn tập cá nhân:</span>
+      <!-- TIẾN ĐỘ ÔN TẬP GỌN -->
+      <div class="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end px-1 sm:px-0 flex-shrink-0">
+        <span class="text-xs font-semibold text-slate-600 flex items-center gap-1">
+          <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn:
+        </span>
+        <div class="w-24 bg-slate-100 h-2 rounded-full overflow-hidden border border-slate-200">
+          <div id="hub-progress-bar" class="h-full bg-emerald-500 w-0 transition-all duration-300"></div>
         </div>
-        <span id="hub-progress-text" class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300 font-mono">0 / 11 chuyên đề (0%)</span>
-      </div>
-      <div class="w-full sm:w-72 bg-slate-200 h-3 rounded-full border-2 border-slate-700 overflow-hidden relative shadow-inner">
-        <div id="hub-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 w-0 transition-all duration-500"></div>
+        <span id="hub-progress-text" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-mono">
+          0/11 (0%)
+        </span>
       </div>
     </div>
   </header>
 
-  <!-- GRID 11 CHUYÊN ĐỀ CẨM NANG -->
-  <main class="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8" id="cards-grid">
+  <!-- DANH SÁCH 11 CHUYÊN ĐỀ (LƯỚI 2 CỘT RÕ RÀNG, DỄ ĐỌC) -->
+  <main class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-8" id="cards-grid">
     
         <!-- CARD CHUYÊN ĐỀ 01 -->
-        <div class="lesson-card bg-white border-2 border-slate-800 rounded-2xl p-4 md:p-5 shadow-[4px_4px_0px_#1e293b] hover:shadow-[6px_6px_0px_#1e293b] hover:-translate-y-0.5 transition-all flex flex-col justify-between" data-category="Cú pháp & Vào ra" data-id="01">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="w-9 h-9 rounded-xl bg-blue-600 text-white border-2 border-slate-800 flex items-center justify-center font-black text-sm title-font">
-                01
+        <a href="bai-01-ngon-ngu-lap-trinh-bac-cao-va-python.html" class="lesson-card group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 relative" data-id="01">
+          <!-- SỐ THỨ TỰ -->
+          <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white font-black text-base title-font flex items-center justify-center flex-shrink-0 transition-colors">
+            01
+          </div>
+
+          <!-- NỘI DUNG CHÍNH -->
+          <div class="flex-1 min-w-0 pr-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                SGK Bài 16
               </span>
-              <div class="flex items-center gap-1.5">
-                <span class="learned-status-badge hidden text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
-                </span>
-                <span class="text-xs font-bold text-slate-500 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded-full">
-                  SGK Bài 16
-                </span>
-              </div>
+              <span class="learned-status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
+              </span>
             </div>
-            <h3 class="text-[15px] font-bold text-slate-900 leading-snug title-font mb-1.5">
+
+            <h3 class="text-[15px] font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
               Chuyên đề 01: Ngôn ngữ lập trình bậc cao và Môi trường Python
             </h3>
-            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
               3 thế hệ ngôn ngữ lập trình, so sánh trình biên dịch vs thông dịch, 2 chế độ IDLE, 4 quy tắc cú pháp sống còn.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Thông dịch</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Biên dịch</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">IDLE Shell</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Script .py</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Thụt lề</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-dashed border-slate-300 flex items-center gap-2">
-            <a href="bai-01-ngon-ngu-lap-trinh-bac-cao-va-python.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-[2px_2px_0px_#065f46] transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-notebook text-base"></i> Mở Sổ tay tra cứu
-            </a>
+
+          <!-- MŨI TÊN ĐIỀU HƯỚNG -->
+          <div class="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all pt-1 flex-shrink-0">
+            <i class="ph-bold ph-arrow-right text-lg"></i>
           </div>
-        </div>
+        </a>
         
         <!-- CARD CHUYÊN ĐỀ 02 -->
-        <div class="lesson-card bg-white border-2 border-slate-800 rounded-2xl p-4 md:p-5 shadow-[4px_4px_0px_#1e293b] hover:shadow-[6px_6px_0px_#1e293b] hover:-translate-y-0.5 transition-all flex flex-col justify-between" data-category="Cú pháp & Vào ra" data-id="02">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="w-9 h-9 rounded-xl bg-blue-600 text-white border-2 border-slate-800 flex items-center justify-center font-black text-sm title-font">
-                02
+        <a href="bai-02-bien-va-lenh-gan.html" class="lesson-card group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 relative" data-id="02">
+          <!-- SỐ THỨ TỰ -->
+          <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white font-black text-base title-font flex items-center justify-center flex-shrink-0 transition-colors">
+            02
+          </div>
+
+          <!-- NỘI DUNG CHÍNH -->
+          <div class="flex-1 min-w-0 pr-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                SGK Bài 17
               </span>
-              <div class="flex items-center gap-1.5">
-                <span class="learned-status-badge hidden text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
-                </span>
-                <span class="text-xs font-bold text-slate-500 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded-full">
-                  SGK Bài 17
-                </span>
-              </div>
+              <span class="learned-status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
+              </span>
             </div>
-            <h3 class="text-[15px] font-bold text-slate-900 leading-snug title-font mb-1.5">
+
+            <h3 class="text-[15px] font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
               Chuyên đề 02: Biến, Kiểu dữ liệu & Phép toán số học
             </h3>
-            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
               Quy tắc đặt tên biến, 4 kiểu dữ liệu cơ sở, hàm type(), trọn bộ toán tử số học và cơ chế gán đa biến hoán đổi giá trị.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Biến</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Kiểu dữ liệu</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Phép toán // % **</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Gán đa biến</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-dashed border-slate-300 flex items-center gap-2">
-            <a href="bai-02-bien-va-lenh-gan.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-[2px_2px_0px_#065f46] transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-notebook text-base"></i> Mở Sổ tay tra cứu
-            </a>
+
+          <!-- MŨI TÊN ĐIỀU HƯỚNG -->
+          <div class="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all pt-1 flex-shrink-0">
+            <i class="ph-bold ph-arrow-right text-lg"></i>
           </div>
-        </div>
+        </a>
         
         <!-- CARD CHUYÊN ĐỀ 03 -->
-        <div class="lesson-card bg-white border-2 border-slate-800 rounded-2xl p-4 md:p-5 shadow-[4px_4px_0px_#1e293b] hover:shadow-[6px_6px_0px_#1e293b] hover:-translate-y-0.5 transition-all flex flex-col justify-between" data-category="Cú pháp & Vào ra" data-id="03">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="w-9 h-9 rounded-xl bg-blue-600 text-white border-2 border-slate-800 flex items-center justify-center font-black text-sm title-font">
-                03
+        <a href="bai-03-cac-lenh-vao-ra-don-gian.html" class="lesson-card group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 relative" data-id="03">
+          <!-- SỐ THỨ TỰ -->
+          <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white font-black text-base title-font flex items-center justify-center flex-shrink-0 transition-colors">
+            03
+          </div>
+
+          <!-- NỘI DUNG CHÍNH -->
+          <div class="flex-1 min-w-0 pr-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                SGK Bài 18
               </span>
-              <div class="flex items-center gap-1.5">
-                <span class="learned-status-badge hidden text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
-                </span>
-                <span class="text-xs font-bold text-slate-500 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded-full">
-                  SGK Bài 18
-                </span>
-              </div>
+              <span class="learned-status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
+              </span>
             </div>
-            <h3 class="text-[15px] font-bold text-slate-900 leading-snug title-font mb-1.5">
+
+            <h3 class="text-[15px] font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
               Chuyên đề 03: Các lệnh Vào - Ra đơn giản & Ép kiểu dữ liệu
             </h3>
-            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
               Bản chất hàm input() luôn trả về xâu, các hàm ép kiểu dữ liệu int/float/str, tùy biến lệnh print() với tham số sep, end và định dạng f-string.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">input()</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">print()</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Ép kiểu int() float()</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">sep end</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">f-string</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-dashed border-slate-300 flex items-center gap-2">
-            <a href="bai-03-cac-lenh-vao-ra-don-gian.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-[2px_2px_0px_#065f46] transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-notebook text-base"></i> Mở Sổ tay tra cứu
-            </a>
+
+          <!-- MŨI TÊN ĐIỀU HƯỚNG -->
+          <div class="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all pt-1 flex-shrink-0">
+            <i class="ph-bold ph-arrow-right text-lg"></i>
           </div>
-        </div>
+        </a>
         
         <!-- CARD CHUYÊN ĐỀ 04 -->
-        <div class="lesson-card bg-white border-2 border-slate-800 rounded-2xl p-4 md:p-5 shadow-[4px_4px_0px_#1e293b] hover:shadow-[6px_6px_0px_#1e293b] hover:-translate-y-0.5 transition-all flex flex-col justify-between" data-category="Cấu trúc điều khiển" data-id="04">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="w-9 h-9 rounded-xl bg-blue-600 text-white border-2 border-slate-800 flex items-center justify-center font-black text-sm title-font">
-                04
+        <a href="bai-04-cau-lenh-re-nhanh-if.html" class="lesson-card group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 relative" data-id="04">
+          <!-- SỐ THỨ TỰ -->
+          <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white font-black text-base title-font flex items-center justify-center flex-shrink-0 transition-colors">
+            04
+          </div>
+
+          <!-- NỘI DUNG CHÍNH -->
+          <div class="flex-1 min-w-0 pr-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                SGK Bài 19
               </span>
-              <div class="flex items-center gap-1.5">
-                <span class="learned-status-badge hidden text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
-                </span>
-                <span class="text-xs font-bold text-slate-500 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded-full">
-                  SGK Bài 19
-                </span>
-              </div>
+              <span class="learned-status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
+              </span>
             </div>
-            <h3 class="text-[15px] font-bold text-slate-900 leading-snug title-font mb-1.5">
+
+            <h3 class="text-[15px] font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
               Chuyên đề 04: Cấu trúc Rẽ nhánh if - elif - else
             </h3>
-            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
               Cú pháp rẽ nhánh dạng thiếu, dạng đủ và nhiều nhánh elif; bảng toán tử so sánh & toán tử logic and/or/not; bẫy lỗi dấu hai chấm và thụt lề.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">if</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">elif</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">else</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">and or not</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Toán tử so sánh</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-dashed border-slate-300 flex items-center gap-2">
-            <a href="bai-04-cau-lenh-re-nhanh-if.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-[2px_2px_0px_#065f46] transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-notebook text-base"></i> Mở Sổ tay tra cứu
-            </a>
+
+          <!-- MŨI TÊN ĐIỀU HƯỚNG -->
+          <div class="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all pt-1 flex-shrink-0">
+            <i class="ph-bold ph-arrow-right text-lg"></i>
           </div>
-        </div>
+        </a>
         
         <!-- CARD CHUYÊN ĐỀ 05 -->
-        <div class="lesson-card bg-white border-2 border-slate-800 rounded-2xl p-4 md:p-5 shadow-[4px_4px_0px_#1e293b] hover:shadow-[6px_6px_0px_#1e293b] hover:-translate-y-0.5 transition-all flex flex-col justify-between" data-category="Cấu trúc điều khiển" data-id="05">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="w-9 h-9 rounded-xl bg-blue-600 text-white border-2 border-slate-800 flex items-center justify-center font-black text-sm title-font">
-                05
+        <a href="bai-05-cau-lenh-lap-for.html" class="lesson-card group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 relative" data-id="05">
+          <!-- SỐ THỨ TỰ -->
+          <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white font-black text-base title-font flex items-center justify-center flex-shrink-0 transition-colors">
+            05
+          </div>
+
+          <!-- NỘI DUNG CHÍNH -->
+          <div class="flex-1 min-w-0 pr-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                SGK Bài 20
               </span>
-              <div class="flex items-center gap-1.5">
-                <span class="learned-status-badge hidden text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
-                </span>
-                <span class="text-xs font-bold text-slate-500 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded-full">
-                  SGK Bài 20
-                </span>
-              </div>
+              <span class="learned-status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
+              </span>
             </div>
-            <h3 class="text-[15px] font-bold text-slate-900 leading-snug title-font mb-1.5">
+
+            <h3 class="text-[15px] font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
               Chuyên đề 05: Vòng lặp xác định for & Hàm range()
             </h3>
-            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
               Cơ chế duyệt của vòng lặp for, 3 biến thể quan trọng của hàm range(start, stop, step), kỹ thuật đếm và tính tổng tích lũy.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">for</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">range()</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Vòng lặp xác định</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Cộng dồn</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Đếm</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-dashed border-slate-300 flex items-center gap-2">
-            <a href="bai-05-cau-lenh-lap-for.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-[2px_2px_0px_#065f46] transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-notebook text-base"></i> Mở Sổ tay tra cứu
-            </a>
+
+          <!-- MŨI TÊN ĐIỀU HƯỚNG -->
+          <div class="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all pt-1 flex-shrink-0">
+            <i class="ph-bold ph-arrow-right text-lg"></i>
           </div>
-        </div>
+        </a>
         
         <!-- CARD CHUYÊN ĐỀ 06 -->
-        <div class="lesson-card bg-white border-2 border-slate-800 rounded-2xl p-4 md:p-5 shadow-[4px_4px_0px_#1e293b] hover:shadow-[6px_6px_0px_#1e293b] hover:-translate-y-0.5 transition-all flex flex-col justify-between" data-category="Cấu trúc điều khiển" data-id="06">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="w-9 h-9 rounded-xl bg-blue-600 text-white border-2 border-slate-800 flex items-center justify-center font-black text-sm title-font">
-                06
+        <a href="bai-06-cau-lenh-lap-while.html" class="lesson-card group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 relative" data-id="06">
+          <!-- SỐ THỨ TỰ -->
+          <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white font-black text-base title-font flex items-center justify-center flex-shrink-0 transition-colors">
+            06
+          </div>
+
+          <!-- NỘI DUNG CHÍNH -->
+          <div class="flex-1 min-w-0 pr-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                SGK Bài 21
               </span>
-              <div class="flex items-center gap-1.5">
-                <span class="learned-status-badge hidden text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
-                </span>
-                <span class="text-xs font-bold text-slate-500 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded-full">
-                  SGK Bài 21
-                </span>
-              </div>
+              <span class="learned-status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
+              </span>
             </div>
-            <h3 class="text-[15px] font-bold text-slate-900 leading-snug title-font mb-1.5">
+
+            <h3 class="text-[15px] font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
               Chuyên đề 06: Vòng lặp không xác định while & Lệnh nhảy
             </h3>
-            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
               Cú pháp vòng lặp while, điều kiện dừng, bẫy lỗi lặp vô hạn và cách dùng 2 lệnh điều khiển luồng break, continue.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">while</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">break</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">continue</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Lặp vô hạn</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-dashed border-slate-300 flex items-center gap-2">
-            <a href="bai-06-cau-lenh-lap-while.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-[2px_2px_0px_#065f46] transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-notebook text-base"></i> Mở Sổ tay tra cứu
-            </a>
+
+          <!-- MŨI TÊN ĐIỀU HƯỚNG -->
+          <div class="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all pt-1 flex-shrink-0">
+            <i class="ph-bold ph-arrow-right text-lg"></i>
           </div>
-        </div>
+        </a>
         
         <!-- CARD CHUYÊN ĐỀ 07 -->
-        <div class="lesson-card bg-white border-2 border-slate-800 rounded-2xl p-4 md:p-5 shadow-[4px_4px_0px_#1e293b] hover:shadow-[6px_6px_0px_#1e293b] hover:-translate-y-0.5 transition-all flex flex-col justify-between" data-category="Cấu trúc dữ liệu" data-id="07">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="w-9 h-9 rounded-xl bg-blue-600 text-white border-2 border-slate-800 flex items-center justify-center font-black text-sm title-font">
-                07
+        <a href="bai-07-kieu-du-lieu-danh-sach-toan-tap.html" class="lesson-card group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 relative" data-id="07">
+          <!-- SỐ THỨ TỰ -->
+          <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white font-black text-base title-font flex items-center justify-center flex-shrink-0 transition-colors">
+            07
+          </div>
+
+          <!-- NỘI DUNG CHÍNH -->
+          <div class="flex-1 min-w-0 pr-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                SGK Bài 22 & 23
               </span>
-              <div class="flex items-center gap-1.5">
-                <span class="learned-status-badge hidden text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
-                </span>
-                <span class="text-xs font-bold text-slate-500 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded-full">
-                  SGK Bài 22 & 23
-                </span>
-              </div>
+              <span class="learned-status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
+              </span>
             </div>
-            <h3 class="text-[15px] font-bold text-slate-900 leading-snug title-font mb-1.5">
+
+            <h3 class="text-[15px] font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
               Chuyên đề 07: Kiểu dữ liệu Danh sách (List) Toàn tập
             </h3>
-            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
               TỔNG HỢP TOÀN DIỆN VỀ LIST: Khởi tạo, chỉ số âm, cắt lát [start:stop:step], trọn bộ phương thức thêm/xóa/sắp xếp, toán tử in và duyệt ma trận 2 chiều.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">List toàn tập</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Slicing [:]</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">append insert</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">remove pop</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">sort count</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Toán tử in</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-dashed border-slate-300 flex items-center gap-2">
-            <a href="bai-07-kieu-du-lieu-danh-sach-toan-tap.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-[2px_2px_0px_#065f46] transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-notebook text-base"></i> Mở Sổ tay tra cứu
-            </a>
+
+          <!-- MŨI TÊN ĐIỀU HƯỚNG -->
+          <div class="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all pt-1 flex-shrink-0">
+            <i class="ph-bold ph-arrow-right text-lg"></i>
           </div>
-        </div>
+        </a>
         
         <!-- CARD CHUYÊN ĐỀ 08 -->
-        <div class="lesson-card bg-white border-2 border-slate-800 rounded-2xl p-4 md:p-5 shadow-[4px_4px_0px_#1e293b] hover:shadow-[6px_6px_0px_#1e293b] hover:-translate-y-0.5 transition-all flex flex-col justify-between" data-category="Cấu trúc dữ liệu" data-id="08">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="w-9 h-9 rounded-xl bg-blue-600 text-white border-2 border-slate-800 flex items-center justify-center font-black text-sm title-font">
-                08
+        <a href="bai-08-xau-ki-tu-va-xu-ly-van-ban.html" class="lesson-card group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 relative" data-id="08">
+          <!-- SỐ THỨ TỰ -->
+          <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white font-black text-base title-font flex items-center justify-center flex-shrink-0 transition-colors">
+            08
+          </div>
+
+          <!-- NỘI DUNG CHÍNH -->
+          <div class="flex-1 min-w-0 pr-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                SGK Bài 24 & 25
               </span>
-              <div class="flex items-center gap-1.5">
-                <span class="learned-status-badge hidden text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
-                </span>
-                <span class="text-xs font-bold text-slate-500 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded-full">
-                  SGK Bài 24 & 25
-                </span>
-              </div>
+              <span class="learned-status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
+              </span>
             </div>
-            <h3 class="text-[15px] font-bold text-slate-900 leading-snug title-font mb-1.5">
+
+            <h3 class="text-[15px] font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
               Chuyên đề 08: Xâu kí tự (String) & Xử lý văn bản Toàn tập
             </h3>
-            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
               TỔNG HỢP TOÀN DIỆN VỀ XÂU: Tính bất biến (Immutable), truy cập chỉ số, bộ đôi vàng split() và join(), trọn bộ hàm tìm kiếm/thay thế và bài toán chuẩn hóa xâu văn bản.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Xâu kí tự</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Tính bất biến</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">split() join()</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">find replace</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">strip()</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-dashed border-slate-300 flex items-center gap-2">
-            <a href="bai-08-xau-ki-tu-va-xu-ly-van-ban.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-[2px_2px_0px_#065f46] transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-notebook text-base"></i> Mở Sổ tay tra cứu
-            </a>
+
+          <!-- MŨI TÊN ĐIỀU HƯỚNG -->
+          <div class="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all pt-1 flex-shrink-0">
+            <i class="ph-bold ph-arrow-right text-lg"></i>
           </div>
-        </div>
+        </a>
         
         <!-- CARD CHUYÊN ĐỀ 09 -->
-        <div class="lesson-card bg-white border-2 border-slate-800 rounded-2xl p-4 md:p-5 shadow-[4px_4px_0px_#1e293b] hover:shadow-[6px_6px_0px_#1e293b] hover:-translate-y-0.5 transition-all flex flex-col justify-between" data-category="Hàm & Module hóa" data-id="09">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="w-9 h-9 rounded-xl bg-blue-600 text-white border-2 border-slate-800 flex items-center justify-center font-black text-sm title-font">
-                09
+        <a href="bai-09-ham-tham-so-va-pham-vi-bien.html" class="lesson-card group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 relative" data-id="09">
+          <!-- SỐ THỨ TỰ -->
+          <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white font-black text-base title-font flex items-center justify-center flex-shrink-0 transition-colors">
+            09
+          </div>
+
+          <!-- NỘI DUNG CHÍNH -->
+          <div class="flex-1 min-w-0 pr-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                SGK Bài 26, 27 & 28
               </span>
-              <div class="flex items-center gap-1.5">
-                <span class="learned-status-badge hidden text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
-                </span>
-                <span class="text-xs font-bold text-slate-500 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded-full">
-                  SGK Bài 26, 27 & 28
-                </span>
-              </div>
+              <span class="learned-status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
+              </span>
             </div>
-            <h3 class="text-[15px] font-bold text-slate-900 leading-snug title-font mb-1.5">
+
+            <h3 class="text-[15px] font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
               Chuyên đề 09: Hàm, Tham số & Phạm vi của biến Toàn tập
             </h3>
-            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
               TỔNG HỢP TOÀN DIỆN VỀ HÀM: Định nghĩa hàm với def, lệnh return, phân biệt tham số hình thức vs đối số thực tế, tham số ngầm định, phạm vi biến cục bộ/toàn cục và từ khóa global.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Hàm def</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">return</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Tham số mặc định</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Biến cục bộ</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Biến toàn cục</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">global</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-dashed border-slate-300 flex items-center gap-2">
-            <a href="bai-09-ham-tham-so-va-pham-vi-bien.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-[2px_2px_0px_#065f46] transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-notebook text-base"></i> Mở Sổ tay tra cứu
-            </a>
+
+          <!-- MŨI TÊN ĐIỀU HƯỚNG -->
+          <div class="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all pt-1 flex-shrink-0">
+            <i class="ph-bold ph-arrow-right text-lg"></i>
           </div>
-        </div>
+        </a>
         
         <!-- CARD CHUYÊN ĐỀ 10 -->
-        <div class="lesson-card bg-white border-2 border-slate-800 rounded-2xl p-4 md:p-5 shadow-[4px_4px_0px_#1e293b] hover:shadow-[6px_6px_0px_#1e293b] hover:-translate-y-0.5 transition-all flex flex-col justify-between" data-category="Kiểm thử & Thuật toán" data-id="10">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="w-9 h-9 rounded-xl bg-blue-600 text-white border-2 border-slate-800 flex items-center justify-center font-black text-sm title-font">
-                10
+        <a href="bai-10-phan-loai-loi-kiem-thu-va-go-loi.html" class="lesson-card group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 relative" data-id="10">
+          <!-- SỐ THỨ TỰ -->
+          <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white font-black text-base title-font flex items-center justify-center flex-shrink-0 transition-colors">
+            10
+          </div>
+
+          <!-- NỘI DUNG CHÍNH -->
+          <div class="flex-1 min-w-0 pr-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                SGK Bài 29 & 30
               </span>
-              <div class="flex items-center gap-1.5">
-                <span class="learned-status-badge hidden text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
-                </span>
-                <span class="text-xs font-bold text-slate-500 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded-full">
-                  SGK Bài 29 & 30
-                </span>
-              </div>
+              <span class="learned-status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
+              </span>
             </div>
-            <h3 class="text-[15px] font-bold text-slate-900 leading-snug title-font mb-1.5">
+
+            <h3 class="text-[15px] font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
               Chuyên đề 10: Phân loại lỗi, Kiểm thử & Gỡ lỗi (Debug)
             </h3>
-            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
               TỔNG HỢP KIỂM THỬ & GỠ LỖI: Phân biệt 3 loại lỗi (cú pháp, ngoại lệ thời gian chạy, ngữ nghĩa), bảng tra cứu 6 mã lỗi kinh điển và phương pháp thiết kế bộ test biên, gỡ lỗi print debug.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Phân loại lỗi</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">SyntaxError</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">RuntimeError</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">LogicError</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Kiểm thử Test cases</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Print Debug</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-dashed border-slate-300 flex items-center gap-2">
-            <a href="bai-10-phan-loai-loi-kiem-thu-va-go-loi.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-[2px_2px_0px_#065f46] transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-notebook text-base"></i> Mở Sổ tay tra cứu
-            </a>
+
+          <!-- MŨI TÊN ĐIỀU HƯỚNG -->
+          <div class="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all pt-1 flex-shrink-0">
+            <i class="ph-bold ph-arrow-right text-lg"></i>
           </div>
-        </div>
+        </a>
         
         <!-- CARD CHUYÊN ĐỀ 11 -->
-        <div class="lesson-card bg-white border-2 border-slate-800 rounded-2xl p-4 md:p-5 shadow-[4px_4px_0px_#1e293b] hover:shadow-[6px_6px_0px_#1e293b] hover:-translate-y-0.5 transition-all flex flex-col justify-between" data-category="Kiểm thử & Thuật toán" data-id="11">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="w-9 h-9 rounded-xl bg-blue-600 text-white border-2 border-slate-800 flex items-center justify-center font-black text-sm title-font">
-                11
+        <a href="bai-11-mo-hinh-thuat-toan-va-tong-on-thuc-chien.html" class="lesson-card group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 relative" data-id="11">
+          <!-- SỐ THỨ TỰ -->
+          <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white font-black text-base title-font flex items-center justify-center flex-shrink-0 transition-colors">
+            11
+          </div>
+
+          <!-- NỘI DUNG CHÍNH -->
+          <div class="flex-1 min-w-0 pr-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                SGK Bài 31 & 32
               </span>
-              <div class="flex items-center gap-1.5">
-                <span class="learned-status-badge hidden text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
-                </span>
-                <span class="text-xs font-bold text-slate-500 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded-full">
-                  SGK Bài 31 & 32
-                </span>
-              </div>
+              <span class="learned-status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
+              </span>
             </div>
-            <h3 class="text-[15px] font-bold text-slate-900 leading-snug title-font mb-1.5">
+
+            <h3 class="text-[15px] font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
               Chuyên đề 11: Mô hình hóa Thuật toán & Tổng ôn Thực chiến
             </h3>
-            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
               TỔNG ÔN CUỐI KHÓA: Khung bài làm chuẩn thi học kì & HSG, đọc ghi tệp .INP/.OUT, bảng ước lượng độ phức tạp thời gian tránh lỗi TLE và 4 mô hình thuật toán nền tảng.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Khung bài làm</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Đọc ghi file</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Độ phức tạp O(N)</span><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">Thuật toán kinh điển</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-dashed border-slate-300 flex items-center gap-2">
-            <a href="bai-11-mo-hinh-thuat-toan-va-tong-on-thuc-chien.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-[2px_2px_0px_#065f46] transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-notebook text-base"></i> Mở Sổ tay tra cứu
-            </a>
+
+          <!-- MŨI TÊN ĐIỀU HƯỚNG -->
+          <div class="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all pt-1 flex-shrink-0">
+            <i class="ph-bold ph-arrow-right text-lg"></i>
           </div>
-        </div>
+        </a>
         
   </main>
 
-  <!-- JAVASCRIPT LỌC BÀI & TIẾN ĐỘ -->
+  <div id="no-result-msg" class="hidden text-center py-8 text-slate-500 text-xs font-medium">
+    Không tìm thấy chuyên đề phù hợp với từ khóa tra cứu.
+  </div>
+
+  <!-- JAVASCRIPT LỌC & CẬP NHẬT TIẾN ĐỘ -->
   <script>
-    let currentCategory = 'all';
-
-    function filterCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      filterCards();
-    }
-
     function filterCards() {
       const query = document.getElementById('search-input').value.toLowerCase().trim();
       const cards = document.querySelectorAll('.lesson-card');
+      let visibleCount = 0;
       
       cards.forEach(card => {
-        const category = card.getAttribute('data-category');
         const text = card.innerText.toLowerCase();
-        
-        const matchesCategory = (currentCategory === 'all' || category === currentCategory);
         const matchesQuery = query === '' || text.includes(query);
         
-        if (matchesCategory && matchesQuery) {
+        if (matchesQuery) {
           card.style.display = 'flex';
+          visibleCount++;
         } else {
           card.style.display = 'none';
         }
       });
+
+      const noResult = document.getElementById('no-result-msg');
+      if (noResult) {
+        noResult.classList.toggle('hidden', visibleCount > 0);
+      }
     }
 
     function updateHubProgress() {
@@ -520,17 +485,17 @@
 
         const textEl = document.getElementById('hub-progress-text');
         const barEl = document.getElementById('hub-progress-bar');
-        if (textEl) textEl.textContent = `${count} / ${total} chuyên đề (${percent}%)`;
+        if (textEl) textEl.textContent = `${count}/${total} (${percent}%)`;
         if (barEl) barEl.style.width = `${percent}%`;
 
         document.querySelectorAll('.lesson-card').forEach(card => {
           const id = card.getAttribute('data-id');
           const badge = card.querySelector('.learned-status-badge');
           if (learned.includes(id)) {
-            card.classList.add('border-emerald-600', 'bg-emerald-50/40');
+            card.classList.add('border-emerald-500', 'bg-emerald-50/20');
             if (badge) badge.classList.remove('hidden');
           } else {
-            card.classList.remove('border-emerald-600', 'bg-emerald-50/40');
+            card.classList.remove('border-emerald-500', 'bg-emerald-50/20');
             if (badge) badge.classList.add('hidden');
           }
         });

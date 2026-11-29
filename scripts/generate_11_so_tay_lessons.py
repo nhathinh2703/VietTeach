@@ -1605,41 +1605,39 @@ def render_lesson_html(lesson, prev_l, next_l):
 def render_hub_index():
     cards_html = ""
     for l in LESSON_PAGES:
-        tags_html = "".join([f'<span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">{t}</span>' for t in l['tags']])
-        
         cards_html += f"""
         <!-- CARD CHUYÊN ĐỀ {l['id']} -->
-        <div class="lesson-card bg-white border-2 border-slate-800 rounded-2xl p-4 md:p-5 shadow-[4px_4px_0px_#1e293b] hover:shadow-[6px_6px_0px_#1e293b] hover:-translate-y-0.5 transition-all flex flex-col justify-between" data-category="{l['category']}" data-id="{l['id']}">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="w-9 h-9 rounded-xl bg-blue-600 text-white border-2 border-slate-800 flex items-center justify-center font-black text-sm title-font">
-                {l['id']}
+        <a href="{l['file']}" class="lesson-card group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 relative" data-id="{l['id']}">
+          <!-- SỐ THỨ TỰ -->
+          <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-700 group-hover:text-white font-black text-base title-font flex items-center justify-center flex-shrink-0 transition-colors">
+            {l['id']}
+          </div>
+
+          <!-- NỘI DUNG CHÍNH -->
+          <div class="flex-1 min-w-0 pr-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                SGK Bài {l['sgk']}
               </span>
-              <div class="flex items-center gap-1.5">
-                <span class="learned-status-badge hidden text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
-                </span>
-                <span class="text-xs font-bold text-slate-500 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded-full">
-                  SGK Bài {l['sgk']}
-                </span>
-              </div>
+              <span class="learned-status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn
+              </span>
             </div>
-            <h3 class="text-[15px] font-bold text-slate-900 leading-snug title-font mb-1.5">
+
+            <h3 class="text-[15px] font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
               Chuyên đề {l['id']}: {l['title']}
             </h3>
-            <p class="text-xs text-slate-600 line-clamp-2 mb-3">
+
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
               {l['summary']}
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              {tags_html}
-            </div>
           </div>
-          <div class="pt-3 border-t border-dashed border-slate-300 flex items-center gap-2">
-            <a href="{l['file']}" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-[2px_2px_0px_#065f46] transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-notebook text-base"></i> Mở Sổ tay tra cứu
-            </a>
+
+          <!-- MŨI TÊN ĐIỀU HƯỚNG -->
+          <div class="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all pt-1 flex-shrink-0">
+            <i class="ph-bold ph-arrow-right text-lg"></i>
           </div>
-        </div>
+        </a>
         """
 
     hub_html = f"""<!DOCTYPE html>
@@ -1667,129 +1665,94 @@ def render_hub_index():
     .title-font {{ font-family: 'Comfortaa', cursive, sans-serif; }}
     .code-font {{ font-family: 'Consolas', 'Fira Code', monospace; font-size: 13px !important; }}
     .text-xs {{ font-size: 12.5px !important; }}
-
-    .cat-btn.active {{
-      background-color: #1D4ED8 !important;
-      color: #FFFFFF !important;
-      border-color: #1D4ED8 !important;
-      box-shadow: 2px 2px 0px #1E293B !important;
-    }}
   </style>
 </head>
 <body class="p-3 md:p-6 min-h-screen flex flex-col items-center">
 
-  <!-- TOP HUB BANNER -->
-  <header class="w-full max-w-5xl mb-6 bg-white border-2 border-slate-800 rounded-3xl p-5 md:p-7 shadow-[6px_6px_0px_#1e293b] space-y-4">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-slate-800 pb-5">
-      <div class="flex items-center gap-3.5">
-        <div class="w-14 h-14 rounded-2xl bg-amber-400 border-2 border-slate-800 shadow-[3px_3px_0px_#1e293b] flex items-center justify-center text-3xl flex-shrink-0">
+  <!-- TOP HEADER TINH GỌN -->
+  <header class="w-full max-w-4xl mb-6 space-y-4">
+    <!-- TIÊU ĐỀ & NÚT TIỆN ÍCH -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-amber-400 text-2xl flex items-center justify-center shadow-sm flex-shrink-0">
           📒
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">
-              Chủ đề 5 • Tin học 10 (GDPT 2018)
-            </span>
-            <span class="text-xs font-bold text-slate-500">11 Chuyên đề Tinh hoa</span>
-          </div>
-          <h1 class="text-xl md:text-2xl font-black text-slate-900 title-font tracking-tight mt-1">
-            Sổ Tay Cẩm Nang Tra Cứu Nhanh Python 10
+          <h1 class="text-xl md:text-2xl font-black text-slate-900 title-font tracking-tight">
+            Sổ Tay Python 10
           </h1>
-          <p class="text-xs text-slate-600 mt-1 max-w-2xl">
-            Đã gộp gọn theo chuyên đề thực chiến (tương ứng Bài 16 – 32 SGK KNTT), phong cách sổ tay chấm dot-grid, tăng kích thước chữ dễ đọc, hỗ trợ copy mã 1 chạm và in ấn A4.
+          <p class="text-xs text-slate-600 font-medium">
+            11 Chuyên đề trọng tâm • Chuẩn GDPT 2018 (SGK Kết nối tri thức)
           </p>
         </div>
       </div>
 
-      <div class="flex flex-wrap md:flex-col gap-2 items-start md:items-end flex-shrink-0">
-        <a href="../lessons/lop-10/cam-nang-tra-cuu-nhanh-python-chu-de-5-bai-16-32.docx" download class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] transition flex items-center gap-1.5 whitespace-nowrap">
-          <i class="ph-bold ph-file-doc text-base"></i> Tải bản Word đầy đủ (.docx)
+      <!-- NÚT ĐIỀU HƯỚNG PHỤ -->
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <a href="../lessons/lop-10/cam-nang-tra-cuu-nhanh-python-chu-de-5-bai-16-32.docx" download class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 hover:text-blue-600 text-xs font-bold rounded-xl border border-slate-200 shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="ph-bold ph-file-doc text-base text-blue-600"></i> Bản Word (.docx)
         </a>
-        <a href="../index.html" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] transition flex items-center gap-1.5">
-          <i class="ph-bold ph-house text-base"></i> Về VietTeach Portal
+        <a href="../index.html" class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 hover:text-blue-600 text-xs font-bold rounded-xl border border-slate-200 shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="ph-bold ph-house text-base text-slate-500"></i> VietTeach
         </a>
       </div>
     </div>
 
-    <!-- FILTER BAR & SEARCH -->
-    <div class="flex flex-col md:flex-row items-center justify-between gap-3">
-      <!-- Search Input -->
-      <div class="relative w-full md:w-80">
+    <!-- THANH TÌM KIẾM & TIẾN ĐỘ TRÊN 1 DÒNG -->
+    <div class="bg-white p-2.5 sm:p-3 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- Ô TÌM KIẾM -->
+      <div class="relative w-full sm:flex-1">
         <i class="ph-bold ph-magnifying-glass absolute left-3 top-2.5 text-slate-400"></i>
-        <input type="text" id="search-input" onkeyup="filterCards()" placeholder="Tìm kiếm hàm, lệnh, cú pháp (split, range, list...)" class="w-full pl-9 pr-3 py-1.5 bg-slate-50 border-2 border-slate-700 rounded-xl text-xs font-semibold focus:outline-none focus:border-blue-600">
+        <input type="text" id="search-input" onkeyup="filterCards()" placeholder="Tìm chuyên đề, hàm, từ khóa (input, if, for, list, def, gỡ lỗi...)" class="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:bg-white focus:border-blue-500 transition">
       </div>
 
-      <!-- Category Filter Pills -->
-      <div class="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
-        <button onclick="filterCategory('all', this)" class="cat-btn active px-3 py-1 rounded-xl border-2 border-slate-800 text-xs font-bold bg-white text-slate-800 transition whitespace-nowrap">
-          Tất cả (11 chuyên đề)
-        </button>
-        <button onclick="filterCategory('Cú pháp & Vào ra', this)" class="cat-btn px-3 py-1 rounded-xl border-2 border-slate-800 text-xs font-bold bg-white text-slate-800 transition whitespace-nowrap">
-          Vào - Ra (01-03)
-        </button>
-        <button onclick="filterCategory('Cấu trúc điều khiển', this)" class="cat-btn px-3 py-1 rounded-xl border-2 border-slate-800 text-xs font-bold bg-white text-slate-800 transition whitespace-nowrap">
-          Rẽ nhánh & Lặp (04-06)
-        </button>
-        <button onclick="filterCategory('Cấu trúc dữ liệu', this)" class="cat-btn px-3 py-1 rounded-xl border-2 border-slate-800 text-xs font-bold bg-white text-slate-800 transition whitespace-nowrap">
-          List & Xâu (07-08)
-        </button>
-        <button onclick="filterCategory('Hàm & Module hóa', this)" class="cat-btn px-3 py-1 rounded-xl border-2 border-slate-800 text-xs font-bold bg-white text-slate-800 transition whitespace-nowrap">
-          Hàm (09)
-        </button>
-        <button onclick="filterCategory('Kiểm thử & Thuật toán', this)" class="cat-btn px-3 py-1 rounded-xl border-2 border-slate-800 text-xs font-bold bg-white text-slate-800 transition whitespace-nowrap">
-          Gỡ lỗi & Thuật toán (10-11)
-        </button>
-      </div>
-    </div>
-
-    <!-- PROGRESS TRACKER -->
-    <div class="pt-3 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex items-center gap-2 w-full sm:w-auto">
-        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-          <i class="ph-fill ph-chart-line-up text-blue-600 text-base"></i>
-          <span>Tiến độ ôn tập cá nhân:</span>
+      <!-- TIẾN ĐỘ ÔN TẬP GỌN -->
+      <div class="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end px-1 sm:px-0 flex-shrink-0">
+        <span class="text-xs font-semibold text-slate-600 flex items-center gap-1">
+          <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã ôn:
+        </span>
+        <div class="w-24 bg-slate-100 h-2 rounded-full overflow-hidden border border-slate-200">
+          <div id="hub-progress-bar" class="h-full bg-emerald-500 w-0 transition-all duration-300"></div>
         </div>
-        <span id="hub-progress-text" class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300 font-mono">0 / 11 chuyên đề (0%)</span>
-      </div>
-      <div class="w-full sm:w-72 bg-slate-200 h-3 rounded-full border-2 border-slate-700 overflow-hidden relative shadow-inner">
-        <div id="hub-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 w-0 transition-all duration-500"></div>
+        <span id="hub-progress-text" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-mono">
+          0/11 (0%)
+        </span>
       </div>
     </div>
   </header>
 
-  <!-- GRID 11 CHUYÊN ĐỀ CẨM NANG -->
-  <main class="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8" id="cards-grid">
+  <!-- DANH SÁCH 11 CHUYÊN ĐỀ (LƯỚI 2 CỘT RÕ RÀNG, DỄ ĐỌC) -->
+  <main class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-8" id="cards-grid">
     {cards_html}
   </main>
 
-  <!-- JAVASCRIPT LỌC BÀI & TIẾN ĐỘ -->
+  <div id="no-result-msg" class="hidden text-center py-8 text-slate-500 text-xs font-medium">
+    Không tìm thấy chuyên đề phù hợp với từ khóa tra cứu.
+  </div>
+
+  <!-- JAVASCRIPT LỌC & CẬP NHẬT TIẾN ĐỘ -->
   <script>
-    let currentCategory = 'all';
-
-    function filterCategory(cat, btn) {{
-      currentCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      filterCards();
-    }}
-
     function filterCards() {{
       const query = document.getElementById('search-input').value.toLowerCase().trim();
       const cards = document.querySelectorAll('.lesson-card');
+      let visibleCount = 0;
       
       cards.forEach(card => {{
-        const category = card.getAttribute('data-category');
         const text = card.innerText.toLowerCase();
-        
-        const matchesCategory = (currentCategory === 'all' || category === currentCategory);
         const matchesQuery = query === '' || text.includes(query);
         
-        if (matchesCategory && matchesQuery) {{
+        if (matchesQuery) {{
           card.style.display = 'flex';
+          visibleCount++;
         }} else {{
           card.style.display = 'none';
         }}
       }});
+
+      const noResult = document.getElementById('no-result-msg');
+      if (noResult) {{
+        noResult.classList.toggle('hidden', visibleCount > 0);
+      }}
     }}
 
     function updateHubProgress() {{
@@ -1801,17 +1764,17 @@ def render_hub_index():
 
         const textEl = document.getElementById('hub-progress-text');
         const barEl = document.getElementById('hub-progress-bar');
-        if (textEl) textEl.textContent = `${{count}} / ${{total}} chuyên đề (${{percent}}%)`;
+        if (textEl) textEl.textContent = `${{count}}/${{total}} (${{percent}}%)`;
         if (barEl) barEl.style.width = `${{percent}}%`;
 
         document.querySelectorAll('.lesson-card').forEach(card => {{
           const id = card.getAttribute('data-id');
           const badge = card.querySelector('.learned-status-badge');
           if (learned.includes(id)) {{
-            card.classList.add('border-emerald-600', 'bg-emerald-50/40');
+            card.classList.add('border-emerald-500', 'bg-emerald-50/20');
             if (badge) badge.classList.remove('hidden');
           }} else {{
-            card.classList.remove('border-emerald-600', 'bg-emerald-50/40');
+            card.classList.remove('border-emerald-500', 'bg-emerald-50/20');
             if (badge) badge.classList.add('hidden');
           }}
         }});
