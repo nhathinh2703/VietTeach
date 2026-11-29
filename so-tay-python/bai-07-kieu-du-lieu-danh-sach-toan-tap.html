@@ -18,13 +18,17 @@
       background-size: 16px 16px;
       font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #1E293B;
-      font-size: 13.5px;
-      line-height: 1.6;
+      font-size: 14.5px;
+      line-height: 1.65;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
     .title-font { font-family: 'Comfortaa', cursive, sans-serif; }
-    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; }
+    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 13px !important; line-height: 1.55 !important; }
+
+    /* QUY CHUẨN TOÀN BỘ CỠ CHỮ MIN 12PX */
+    .text-xs { font-size: 12.5px !important; line-height: 1.5 !important; }
+    .notebook-table td, .notebook-table th { font-size: 13px !important; }
 
     .sketch-card {
       background: #FFFFFF;
@@ -127,7 +131,7 @@
           <span class="text-xs font-black text-slate-900 title-font">VietTeach</span>
           <span class="text-xl">🐍</span>
         </div>
-        <span class="text-[11px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
+        <span class="text-xs font-bold text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
       </div>
     </header>
 
@@ -154,7 +158,7 @@
             
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">📍 Bản chất List & Đánh chỉ số (Index):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">📍 Bản chất List & Đánh chỉ số (Index):</span>
                     <p class="text-slate-600">List được đặt trong cặp ngoặc vuông <code class="code-font font-bold text-blue-700">[ ]</code>, các phần tử cách nhau bởi dấu phẩy. Có thể thay đổi giá trị (Mutable).</p>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2.5 rounded-xl space-y-1">
                       <div class="text-emerald-400">a = [10, 20, 30, 40, 50]</div>
@@ -164,7 +168,7 @@
                     </div>
                   </div>
                   <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-300 space-y-1.5">
-                    <span class="font-bold text-emerald-950 text-[13px]">🔪 Kỹ thuật Cắt lát List: a[start : stop : step]</span>
+                    <span class="font-bold text-emerald-950 text-sm font-bold">🔪 Kỹ thuật Cắt lát List: a[start : stop : step]</span>
                     <div class="code-font text-xs space-y-1 text-slate-800">
                       <div><code class="text-blue-700 font-bold">a[1:4]</code> ➔ Lấy từ chỉ số 1 đến 3: <code class="text-slate-600">[20, 30, 40]</code></div>
                       <div><code class="text-blue-700 font-bold">a[:3]</code>  ➔ Lấy từ đầu đến chỉ số 2: <code class="text-slate-600">[10, 20, 30]</code></div>
@@ -269,7 +273,7 @@
             
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">🔍 Toán tử in & Đếm tần suất:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">🔍 Toán tử in & Đếm tần suất:</span>
                     <div class="code-font text-xs space-y-1">
                       <div><strong class="text-blue-700 font-bold">x in a:</strong> Kiểm tra x có trong list không ➔ <code class="text-emerald-700 font-bold">True / False</code></div>
                       <div><strong class="text-blue-700 font-bold">a.count(x):</strong> Đếm số lần xuất hiện của giá trị x trong list</div>
@@ -277,7 +281,7 @@
                     </div>
                   </div>
                   <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-300 space-y-1.5">
-                    <span class="font-bold text-emerald-950 text-[13px]">📊 Hàm Thống kê & Sắp xếp:</span>
+                    <span class="font-bold text-emerald-950 text-sm font-bold">📊 Hàm Thống kê & Sắp xếp:</span>
                     <div class="code-font text-xs space-y-1 text-slate-800">
                       <div><strong class="text-purple-700 font-bold">len(a):</strong> Trả về số lượng phần tử của danh sách</div>
                       <div><strong class="text-purple-700 font-bold">sum(a) , min(a) , max(a):</strong> Tổng, Nhỏ nhất, Lớn nhất</div>
@@ -383,7 +387,7 @@
           el.classList.add('relative', 'group');
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
+          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-xs font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
           btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
           btn.onclick = (e) => {
             e.stopPropagation();

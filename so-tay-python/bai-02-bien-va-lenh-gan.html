@@ -18,13 +18,17 @@
       background-size: 16px 16px;
       font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #1E293B;
-      font-size: 13.5px;
-      line-height: 1.6;
+      font-size: 14.5px;
+      line-height: 1.65;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
     .title-font { font-family: 'Comfortaa', cursive, sans-serif; }
-    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; }
+    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 13px !important; line-height: 1.55 !important; }
+
+    /* QUY CHUẨN TOÀN BỘ CỠ CHỮ MIN 12PX */
+    .text-xs { font-size: 12.5px !important; line-height: 1.5 !important; }
+    .notebook-table td, .notebook-table th { font-size: 13px !important; }
 
     .sketch-card {
       background: #FFFFFF;
@@ -127,7 +131,7 @@
           <span class="text-xs font-black text-slate-900 title-font">VietTeach</span>
           <span class="text-xl">🐍</span>
         </div>
-        <span class="text-[11px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
+        <span class="text-xs font-bold text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
       </div>
     </header>
 
@@ -154,7 +158,7 @@
             
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">🏷️ 3 Quy tắc đặt tên biến chuẩn:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">🏷️ 3 Quy tắc đặt tên biến chuẩn:</span>
                     <ul class="list-disc list-inside space-y-1 text-slate-700">
                       <li>Chỉ chứa chữ cái (<code class="code-font">a-z, A-Z</code>), chữ số (<code class="code-font">0-9</code>) và dấu gạch dưới (<code class="code-font">_</code>).</li>
                       <li><span class="highlighter-yellow font-bold">Không bắt đầu bằng chữ số</span>: <code class="code-font text-emerald-700 font-bold">x1, diem_toan</code> (ĐÚNG); <code class="code-font text-rose-600 font-bold">1x, 2a</code> (SAI).</li>
@@ -162,7 +166,7 @@
                     </ul>
                   </div>
                   <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-300 space-y-1.5">
-                    <span class="font-bold text-emerald-950 text-[13px]">📦 4 Kiểu dữ liệu cơ sở (Kiểm tra bằng type()):</span>
+                    <span class="font-bold text-emerald-950 text-sm font-bold">📦 4 Kiểu dữ liệu cơ sở (Kiểm tra bằng type()):</span>
                     <div class="code-font text-xs space-y-1">
                       <div><strong class="text-blue-700">int:</strong> Số nguyên (<code class="text-slate-800">x = 10, -5</code>) ➔ <code class="text-slate-500">type(x) ➔ &lt;class 'int'&gt;</code></div>
                       <div><strong class="text-emerald-700">float:</strong> Số thực (<code class="text-slate-800">pi = 3.14, 2.0</code>) ➔ <code class="text-slate-500">&lt;class 'float'&gt;</code></div>
@@ -267,7 +271,7 @@
             
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">🔄 Gán đồng thời & Hoán đổi (Swap):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">🔄 Gán đồng thời & Hoán đổi (Swap):</span>
                     <p class="text-slate-600">Python cho phép hoán đổi 2 biến trong 1 dòng lệnh mà <strong>không cần biến trung gian</strong>:</p>
                     <div class="bg-slate-900 text-slate-100 p-2.5 rounded-xl code-font text-xs space-y-1">
                       <div class="text-emerald-400">a, b = 5, 10</div>
@@ -276,7 +280,7 @@
                     </div>
                   </div>
                   <div class="p-3 bg-amber-50/80 rounded-2xl border border-amber-300 space-y-1.5">
-                    <span class="font-bold text-amber-900 text-[13px]">⚡ Toán tử gán rút gọn:</span>
+                    <span class="font-bold text-amber-900 text-sm font-bold">⚡ Toán tử gán rút gọn:</span>
                     <div class="code-font text-xs space-y-1 text-slate-800">
                       <div><code class="text-blue-700 font-bold">x += 1</code>  ➔ tương đương <code class="text-slate-500">x = x + 1</code> (tăng x lên 1)</div>
                       <div><code class="text-blue-700 font-bold">s += a</code>  ➔ tương đương <code class="text-slate-500">s = s + a</code> (cộng dồn vào s)</div>
@@ -382,7 +386,7 @@
           el.classList.add('relative', 'group');
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
+          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-xs font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
           btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
           btn.onclick = (e) => {
             e.stopPropagation();

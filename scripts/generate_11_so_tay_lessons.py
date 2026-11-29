@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
 VietTeach - Sổ Tay Tra Cứu Nhanh Lập Trình Python 10 (Phiên bản Tinh hoa 11 Chuyên đề)
 - Gộp các bài cùng nội dung:
@@ -88,7 +88,7 @@ LESSON_PAGES = [
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 rounded-2xl border border-slate-700 bg-slate-900 text-slate-100 space-y-1.5">
                     <div class="flex items-center justify-between font-bold text-amber-300">
-                      <span class="text-[13px]">1. Chế độ tương tác (Shell)</span>
+                      <span class="text-sm font-bold">1. Chế độ tương tác (Shell)</span>
                       <span class="code-font text-xs text-emerald-400">Dấu nhắc >>></span>
                     </div>
                     <p class="text-slate-300 text-xs">Gõ lệnh trực tiếp sau dấu <code>>>></code> rồi nhấn <strong>Enter</strong> để xem kết quả tức thì. Dùng tính nhanh, kiểm tra cú pháp.</p>
@@ -101,7 +101,7 @@ LESSON_PAGES = [
                   </div>
                   <div class="p-3 rounded-2xl border border-blue-400 bg-blue-50/80 space-y-1.5">
                     <div class="flex items-center justify-between font-bold text-blue-900">
-                      <span class="text-[13px]">2. Chế độ tệp (Script Mode)</span>
+                      <span class="text-sm font-bold">2. Chế độ tệp (Script Mode)</span>
                       <span class="code-font text-xs text-blue-700 font-bold">Phím F5</span>
                     </div>
                     <p class="text-slate-700 text-xs">Vào <code class="bg-white px-1.5 py-0.5 rounded border">File > New File</code> (Ctrl+N). Soạn nhiều dòng lệnh, lưu tệp có đuôi <code class="code-font font-bold text-rose-700">.py</code> rồi nhấn <strong>F5</strong> để chạy.</p>
@@ -124,19 +124,19 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                    <span class="font-bold text-slate-900 text-[13px]">🔠 1. Phân biệt chữ hoa / thường:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">🔠 1. Phân biệt chữ hoa / thường:</span>
                     <p class="text-slate-600 text-xs mt-1">Python phân biệt hoa - thường: <code class="code-font text-emerald-700 font-bold">print()</code> đúng, <code class="code-font text-rose-600 font-bold">Print()</code> báo lỗi! Biến <code class="code-font font-bold">x</code> và <code class="code-font font-bold">X</code> là 2 biến hoàn toàn khác nhau.</p>
                   </div>
                   <div class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-300">
-                    <span class="font-bold text-emerald-950 text-[13px]">📐 2. Thụt lề (Indentation):</span>
+                    <span class="font-bold text-emerald-950 text-sm font-bold">📐 2. Thụt lề (Indentation):</span>
                     <p class="text-slate-700 text-xs mt-1">Quy chuẩn <span class="font-bold text-emerald-800">4 dấu cách (Space)</span> để tạo khối lệnh bên trong if, for, while, def. Tuyệt đối không dùng ngoặc <code>{ }</code> để gom khối lệnh!</p>
                   </div>
                   <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                    <span class="font-bold text-slate-900 text-[13px]">📝 3. Chú thích (Comment):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">📝 3. Chú thích (Comment):</span>
                     <p class="text-slate-600 text-xs mt-1">Dùng dấu <code class="code-font text-blue-700 font-bold">#</code> cho chú thích 1 dòng; dùng cặp 3 nháy <code class="code-font text-blue-700 font-bold">'''</code> hoặc <code class="code-font text-blue-700 font-bold">\"\"\"</code> cho nhiều dòng. Trình thông dịch sẽ bỏ qua khi chạy.</p>
                   </div>
                   <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                    <span class="font-bold text-slate-900 text-[13px]">⭕ 4. Lệnh gọi hàm luôn có cặp ngoặc ( ):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">⭕ 4. Lệnh gọi hàm luôn có cặp ngoặc ( ):</span>
                     <p class="text-slate-600 text-xs mt-1">Bắt buộc viết <code class="code-font text-emerald-700 font-bold">print(...)</code>, viết kiểu Python 2 cũ <code class="code-font text-rose-600">print "Hello"</code> sẽ báo lỗi cú pháp lập tức.</p>
                   </div>
                 </div>
@@ -149,7 +149,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-2.5 bg-white rounded-xl border border-slate-300">
-                    <span class="font-bold text-slate-900 text-[13px]">💻 Lệnh print() & Phép tính Shell:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">💻 Lệnh print() & Phép tính Shell:</span>
                     <div class="code-font text-xs space-y-1 mt-1.5">
                       <div>print("Xin chao!") <span class="text-slate-400">➔ Xin chao!</span></div>
                       <div>print("Tuoi:", 16) <span class="text-slate-400">➔ Tuoi: 16</span></div>
@@ -158,7 +158,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-2.5 bg-rose-50/80 rounded-xl border border-rose-300 text-rose-950">
-                    <span class="font-bold text-rose-800 text-[13px]">⚠️ 4 Bẫy lỗi vỡ lòng:</span>
+                    <span class="font-bold text-rose-800 text-sm font-bold">⚠️ 4 Bẫy lỗi vỡ lòng:</span>
                     <ul class="list-disc list-inside text-xs space-y-1 mt-1.5">
                       <li><strong>NameError:</strong> Gõ hoa chữ P (<code class="code-font">Print</code>) ➔ Viết thường <code class="code-font">print</code>!</li>
                       <li><strong>SyntaxError:</strong> Quên đóng nháy (<code class="code-font">print("Hi)</code>) ➔ Đóng nháy đủ!</li>
@@ -191,7 +191,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">🏷️ 3 Quy tắc đặt tên biến chuẩn:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">🏷️ 3 Quy tắc đặt tên biến chuẩn:</span>
                     <ul class="list-disc list-inside space-y-1 text-slate-700">
                       <li>Chỉ chứa chữ cái (<code class="code-font">a-z, A-Z</code>), chữ số (<code class="code-font">0-9</code>) và dấu gạch dưới (<code class="code-font">_</code>).</li>
                       <li><span class="highlighter-yellow font-bold">Không bắt đầu bằng chữ số</span>: <code class="code-font text-emerald-700 font-bold">x1, diem_toan</code> (ĐÚNG); <code class="code-font text-rose-600 font-bold">1x, 2a</code> (SAI).</li>
@@ -199,7 +199,7 @@ LESSON_PAGES = [
                     </ul>
                   </div>
                   <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-300 space-y-1.5">
-                    <span class="font-bold text-emerald-950 text-[13px]">📦 4 Kiểu dữ liệu cơ sở (Kiểm tra bằng type()):</span>
+                    <span class="font-bold text-emerald-950 text-sm font-bold">📦 4 Kiểu dữ liệu cơ sở (Kiểm tra bằng type()):</span>
                     <div class="code-font text-xs space-y-1">
                       <div><strong class="text-blue-700">int:</strong> Số nguyên (<code class="text-slate-800">x = 10, -5</code>) ➔ <code class="text-slate-500">type(x) ➔ &lt;class 'int'&gt;</code></div>
                       <div><strong class="text-emerald-700">float:</strong> Số thực (<code class="text-slate-800">pi = 3.14, 2.0</code>) ➔ <code class="text-slate-500">&lt;class 'float'&gt;</code></div>
@@ -274,7 +274,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">🔄 Gán đồng thời & Hoán đổi (Swap):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">🔄 Gán đồng thời & Hoán đổi (Swap):</span>
                     <p class="text-slate-600">Python cho phép hoán đổi 2 biến trong 1 dòng lệnh mà <strong>không cần biến trung gian</strong>:</p>
                     <div class="bg-slate-900 text-slate-100 p-2.5 rounded-xl code-font text-xs space-y-1">
                       <div class="text-emerald-400">a, b = 5, 10</div>
@@ -283,7 +283,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-3 bg-amber-50/80 rounded-2xl border border-amber-300 space-y-1.5">
-                    <span class="font-bold text-amber-900 text-[13px]">⚡ Toán tử gán rút gọn:</span>
+                    <span class="font-bold text-amber-900 text-sm font-bold">⚡ Toán tử gán rút gọn:</span>
                     <div class="code-font text-xs space-y-1 text-slate-800">
                       <div><code class="text-blue-700 font-bold">x += 1</code>  ➔ tương đương <code class="text-slate-500">x = x + 1</code> (tăng x lên 1)</div>
                       <div><code class="text-blue-700 font-bold">s += a</code>  ➔ tương đương <code class="text-slate-500">s = s + a</code> (cộng dồn vào s)</div>
@@ -319,7 +319,7 @@ LESSON_PAGES = [
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">❌ Bẫy lỗi không ép kiểu:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">❌ Bẫy lỗi không ép kiểu:</span>
                     <div class="code-font text-xs bg-slate-100 p-2 rounded-xl text-rose-800 space-y-0.5">
                       <div>a = input()  # Nhap 5</div>
                       <div>b = input()  # Nhap 3</div>
@@ -327,7 +327,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-300 space-y-1.5">
-                    <span class="font-bold text-emerald-950 text-[13px]">✅ Nhập đúng chuẩn có ép kiểu:</span>
+                    <span class="font-bold text-emerald-950 text-sm font-bold">✅ Nhập đúng chuẩn có ép kiểu:</span>
                     <div class="code-font text-xs bg-white p-2 rounded-xl text-emerald-800 border border-emerald-200 space-y-0.5">
                       <div>a = <span class="font-bold text-blue-700">int(</span>input("Nhap a: ")<span class="font-bold text-blue-700">)</span></div>
                       <div>b = <span class="font-bold text-blue-700">int(</span>input("Nhap b: ")<span class="font-bold text-blue-700">)</span></div>
@@ -344,7 +344,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">1. Tham số sep (Ngăn cách giữa các mục):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">1. Tham số sep (Ngăn cách giữa các mục):</span>
                     <p class="text-slate-600 text-xs">Mặc định <code class="code-font font-bold">sep=" "</code> (1 dấu cách). Có thể đổi thành ký tự khác:</p>
                     <div class="code-font text-xs bg-slate-900 text-emerald-400 p-2.5 rounded-xl space-y-1">
                       <div>print(29, 11, 2026, sep="/")</div>
@@ -354,7 +354,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">2. Tham số end (Ký tự kết thúc dòng):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">2. Tham số end (Ký tự kết thúc dòng):</span>
                     <p class="text-slate-600 text-xs">Mặc định <code class="code-font font-bold">end="\\n"</code> (xuống dòng). Đổi để in trên cùng 1 hàng:</p>
                     <div class="code-font text-xs bg-slate-900 text-emerald-400 p-2.5 rounded-xl space-y-1">
                       <div>print("Xin", end=" ")</div>
@@ -426,7 +426,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">1. Dạng thiếu (1 nhánh):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">1. Dạng thiếu (1 nhánh):</span>
                     <div class="code-font text-xs bg-slate-900 text-emerald-400 p-2.5 rounded-xl space-y-0.5">
                       <div class="text-amber-300">if dieu_kien:</div>
                       <div class="pl-4 text-white">khoi_lenh</div>
@@ -434,7 +434,7 @@ LESSON_PAGES = [
                     <p class="text-slate-600 text-xs">Nếu điều kiện Đúng ➔ thực hiện khối lệnh; nếu Sai ➔ bỏ qua.</p>
                   </div>
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">2. Dạng đủ (2 nhánh):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">2. Dạng đủ (2 nhánh):</span>
                     <div class="code-font text-xs bg-slate-900 text-emerald-400 p-2.5 rounded-xl space-y-0.5">
                       <div class="text-amber-300">if dieu_kien:</div>
                       <div class="pl-4 text-white">lenh_khi_dung</div>
@@ -444,7 +444,7 @@ LESSON_PAGES = [
                     <p class="text-slate-600 text-xs">Đúng chạy nhánh if, Sai chạy nhánh else. Không bao giờ chạy cả hai.</p>
                   </div>
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">3. Nhiều nhánh (elif):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">3. Nhiều nhánh (elif):</span>
                     <div class="code-font text-xs bg-slate-900 text-emerald-400 p-2.5 rounded-xl space-y-0.5">
                       <div class="text-amber-300">if dk_1:</div>
                       <div class="pl-4 text-white">lenh_1</div>
@@ -465,7 +465,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">⚖️ 6 Toán tử so sánh cơ bản:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">⚖️ 6 Toán tử so sánh cơ bản:</span>
                     <div class="code-font text-xs space-y-1 text-slate-800">
                       <div><code class="text-blue-700 font-bold">==</code> : So sánh bằng (<code class="text-rose-600 font-bold">Lưu ý: 2 dấu bằng!</code> 1 dấu = là phép gán)</div>
                       <div><code class="text-blue-700 font-bold">!=</code> : So sánh khác nhau</div>
@@ -474,7 +474,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-300 space-y-1.5">
-                    <span class="font-bold text-emerald-950 text-[13px]">🔗 3 Toán tử lôgic kết hợp:</span>
+                    <span class="font-bold text-emerald-950 text-sm font-bold">🔗 3 Toán tử lôgic kết hợp:</span>
                     <div class="code-font text-xs space-y-1.5 text-slate-800">
                       <div><strong class="text-blue-700 font-bold">and:</strong> ĐÚNG khi <span class="underline font-bold">cả hai</span> cùng đúng (<code class="text-slate-600">diem &gt;= 8 and hk == 'Tot'</code>)</div>
                       <div><strong class="text-amber-700 font-bold">or:</strong> ĐÚNG khi <span class="underline font-bold">ít nhất một</span> vế đúng (<code class="text-slate-600">tuoi &lt; 6 or tuoi &gt;= 60</code>)</div>
@@ -545,7 +545,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">1. Mô hình Tính tổng (S = 1 + 2 + ... + n):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">1. Mô hình Tính tổng (S = 1 + 2 + ... + n):</span>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2.5 rounded-xl space-y-0.5">
                       <div class="text-amber-300">tong = 0  # Khoi tao bien tich luy</div>
                       <div class="text-emerald-400">for i in range(1, n + 1):</div>
@@ -554,7 +554,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">2. Mô hình Đếm số lượng thỏa mãn điều kiện:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">2. Mô hình Đếm số lượng thỏa mãn điều kiện:</span>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2.5 rounded-xl space-y-0.5">
                       <div class="text-amber-300">dem = 0   # Khoi tao bien dem</div>
                       <div class="text-emerald-400">for i in range(1, n + 1):</div>
@@ -588,7 +588,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">⚙️ Cú pháp lệnh while:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">⚙️ Cú pháp lệnh while:</span>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2.5 rounded-xl space-y-0.5">
                       <div class="text-amber-300">while dieu_kien:</div>
                       <div class="pl-4 text-emerald-400">khoi_lenh_lap</div>
@@ -596,7 +596,7 @@ LESSON_PAGES = [
                     <p class="text-slate-600 text-xs">Chừng nào <code class="code-font font-bold">dieu_kien</code> còn Đúng (True) thì khối lệnh lặp còn tiếp tục chạy. Khi điều kiện Sai (False) ➔ thoát lặp.</p>
                   </div>
                   <div class="p-3 bg-rose-50/80 rounded-2xl border border-rose-300 space-y-1.5">
-                    <span class="font-bold text-rose-900 text-[13px]">⚠️ 3 Bước chống bẫy Lặp vô hạn (Infinite Loop):</span>
+                    <span class="font-bold text-rose-900 text-sm font-bold">⚠️ 3 Bước chống bẫy Lặp vô hạn (Infinite Loop):</span>
                     <ol class="list-decimal list-inside space-y-1 text-slate-800">
                       <li><strong>Khởi tạo:</strong> Gán giá trị ban đầu cho biến lặp trước vòng while.</li>
                       <li><strong>Điều kiện:</strong> Thiết lập biểu thức so sánh chặn trên/dưới.</li>
@@ -613,7 +613,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-rose-700 text-[13px]">🛑 Lệnh break (Dừng và Thoát hẳn):</span>
+                    <span class="font-bold text-rose-700 text-sm font-bold">🛑 Lệnh break (Dừng và Thoát hẳn):</span>
                     <p class="text-slate-600 text-xs">Lập tức kết thúc vòng lặp gần nhất chứa nó, nhảy ra lệnh kế tiếp ngoài vòng lặp.</p>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2 rounded-xl space-y-0.5">
                       <div>for i in range(1, 10):</div>
@@ -624,7 +624,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-amber-700 text-[13px]">⏩ Lệnh continue (Bỏ qua lần này):</span>
+                    <span class="font-bold text-amber-700 text-sm font-bold">⏩ Lệnh continue (Bỏ qua lần này):</span>
                     <p class="text-slate-600 text-xs">Bỏ qua các lệnh còn lại của <em>lần lặp hiện tại</em>, nhảy sang lần lặp kế tiếp.</p>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2 rounded-xl space-y-0.5">
                       <div>for i in range(1, 6):</div>
@@ -659,7 +659,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">📍 Bản chất List & Đánh chỉ số (Index):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">📍 Bản chất List & Đánh chỉ số (Index):</span>
                     <p class="text-slate-600">List được đặt trong cặp ngoặc vuông <code class="code-font font-bold text-blue-700">[ ]</code>, các phần tử cách nhau bởi dấu phẩy. Có thể thay đổi giá trị (Mutable).</p>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2.5 rounded-xl space-y-1">
                       <div class="text-emerald-400">a = [10, 20, 30, 40, 50]</div>
@@ -669,7 +669,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-300 space-y-1.5">
-                    <span class="font-bold text-emerald-950 text-[13px]">🔪 Kỹ thuật Cắt lát List: a[start : stop : step]</span>
+                    <span class="font-bold text-emerald-950 text-sm font-bold">🔪 Kỹ thuật Cắt lát List: a[start : stop : step]</span>
                     <div class="code-font text-xs space-y-1 text-slate-800">
                       <div><code class="text-blue-700 font-bold">a[1:4]</code> ➔ Lấy từ chỉ số 1 đến 3: <code class="text-slate-600">[20, 30, 40]</code></div>
                       <div><code class="text-blue-700 font-bold">a[:3]</code>  ➔ Lấy từ đầu đến chỉ số 2: <code class="text-slate-600">[10, 20, 30]</code></div>
@@ -744,7 +744,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">🔍 Toán tử in & Đếm tần suất:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">🔍 Toán tử in & Đếm tần suất:</span>
                     <div class="code-font text-xs space-y-1">
                       <div><strong class="text-blue-700 font-bold">x in a:</strong> Kiểm tra x có trong list không ➔ <code class="text-emerald-700 font-bold">True / False</code></div>
                       <div><strong class="text-blue-700 font-bold">a.count(x):</strong> Đếm số lần xuất hiện của giá trị x trong list</div>
@@ -752,7 +752,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-300 space-y-1.5">
-                    <span class="font-bold text-emerald-950 text-[13px]">📊 Hàm Thống kê & Sắp xếp:</span>
+                    <span class="font-bold text-emerald-950 text-sm font-bold">📊 Hàm Thống kê & Sắp xếp:</span>
                     <div class="code-font text-xs space-y-1 text-slate-800">
                       <div><strong class="text-purple-700 font-bold">len(a):</strong> Trả về số lượng phần tử của danh sách</div>
                       <div><strong class="text-purple-700 font-bold">sum(a) , min(a) , max(a):</strong> Tổng, Nhỏ nhất, Lớn nhất</div>
@@ -785,7 +785,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">🔤 Chỉ số & Cắt lát xâu tương tự List:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">🔤 Chỉ số & Cắt lát xâu tương tự List:</span>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2.5 rounded-xl space-y-1">
                       <div class="text-emerald-400">s = "VIETNAM"</div>
                       <div>s[0]   <span class="text-slate-400"># 'V' (kí tự đầu tiên)</span></div>
@@ -795,7 +795,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-3 bg-rose-50/80 rounded-2xl border border-rose-300 space-y-1.5">
-                    <span class="font-bold text-rose-900 text-[13px]">🚫 Tính Bất biến (Không thể gán sửa trực tiếp):</span>
+                    <span class="font-bold text-rose-900 text-sm font-bold">🚫 Tính Bất biến (Không thể gán sửa trực tiếp):</span>
                     <p class="text-slate-700">Trong Python, xâu là đối tượng <strong>bất biến</strong>. Bạn không thể đổi 1 ký tự bằng lệnh gán:</p>
                     <div class="code-font text-xs bg-white p-2 rounded-xl text-rose-800 border border-rose-200">
                       <div>s = "Python"</div>
@@ -814,7 +814,7 @@ LESSON_PAGES = [
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-blue-50/80 rounded-2xl border border-blue-300 space-y-1.5">
                     <div class="flex items-center justify-between font-bold text-blue-900">
-                      <span class="text-[13px]">1. Lệnh split() : Xâu ➔ Danh sách List</span>
+                      <span class="text-sm font-bold">1. Lệnh split() : Xâu ➔ Danh sách List</span>
                       <span class="code-font text-xs bg-white px-2 py-0.5 rounded border">Tách từ</span>
                     </div>
                     <p class="text-slate-700">Tách một xâu thành danh sách các từ. Mặc định tách theo dấu cách trống:</p>
@@ -828,7 +828,7 @@ LESSON_PAGES = [
                   </div>
                   <div class="p-3 bg-emerald-50/80 rounded-2xl border border-emerald-300 space-y-1.5">
                     <div class="flex items-center justify-between font-bold text-emerald-950">
-                      <span class="text-[13px]">2. Lệnh join() : Danh sách List ➔ Xâu</span>
+                      <span class="text-sm font-bold">2. Lệnh join() : Danh sách List ➔ Xâu</span>
                       <span class="code-font text-xs bg-white px-2 py-0.5 rounded border">Nối từ</span>
                     </div>
                     <p class="text-slate-700">Nối các phần tử của một danh sách thành một xâu hoàn chỉnh:</p>
@@ -910,7 +910,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">⚙️ Cú pháp định nghĩa hàm:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">⚙️ Cú pháp định nghĩa hàm:</span>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2.5 rounded-xl space-y-1">
                       <div class="text-amber-300">def ten_ham(tham_so_1, tham_so_2):</div>
                       <div class="pl-4 text-slate-400"># Khối lệnh xử lý</div>
@@ -919,7 +919,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-300 space-y-1.5">
-                    <span class="font-bold text-emerald-950 text-[13px]">🎯 Phân biệt Hàm có return vs Hàm không return:</span>
+                    <span class="font-bold text-emerald-950 text-sm font-bold">🎯 Phân biệt Hàm có return vs Hàm không return:</span>
                     <ul class="list-disc list-inside space-y-1 text-slate-800">
                       <li><strong>Hàm có return:</strong> Trả về kết quả để có thể gán vào biến hoặc đưa vào biểu thức tính toán (<code class="code-font">x = tinh_tong(3, 5)</code>).</li>
                       <li><strong>Hàm không return:</strong> Chỉ thực hiện hành động (như in ra màn hình). Nếu gán thì biến sẽ nhận giá trị đặc biệt là <code class="code-font text-purple-700 font-bold">None</code>.</li>
@@ -935,7 +935,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">1. Tham số ngầm định (Mặc định):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">1. Tham số ngầm định (Mặc định):</span>
                     <p class="text-slate-600">Gán sẵn giá trị mặc định cho tham số. Khi gọi hàm nếu không truyền thì tham số tự nhận giá trị đó:</p>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2 rounded-xl space-y-0.5">
                       <div class="text-amber-300">def chao(ten, loi_chao = "Xin chao"):</div>
@@ -945,7 +945,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-3 bg-rose-50/80 rounded-2xl border border-rose-300 space-y-1.5">
-                    <span class="font-bold text-rose-900 text-[13px]">⚠️ Quy tắc vàng đặt vị trí tham số:</span>
+                    <span class="font-bold text-rose-900 text-sm font-bold">⚠️ Quy tắc vàng đặt vị trí tham số:</span>
                     <p class="text-slate-800">Tham số mặc định <span class="underline font-bold text-rose-700">bắt buộc phải đứng sau</span> các tham số thông thường!</p>
                     <div class="code-font text-xs space-y-1 mt-1">
                       <div class="text-emerald-700 font-bold">def f(a, b = 10): # ĐÚNG!</div>
@@ -962,7 +962,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">🏠 Biến cục bộ (Local Scope):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">🏠 Biến cục bộ (Local Scope):</span>
                     <p class="text-slate-600">Được khai báo <strong>bên trong hàm</strong>. Chỉ tồn tại khi hàm đang chạy, hàm kết thúc biến bị giải phóng. Ngoài hàm không thể truy cập.</p>
                     <div class="code-font text-xs bg-slate-100 p-2 rounded-xl text-slate-800">
                       <div>def tinh():</div>
@@ -972,7 +972,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-3 bg-amber-50/80 rounded-2xl border border-amber-300 space-y-1.5">
-                    <span class="font-bold text-amber-950 text-[13px]">🌍 Biến toàn cục (Global) & Từ khóa global:</span>
+                    <span class="font-bold text-amber-950 text-sm font-bold">🌍 Biến toàn cục (Global) & Từ khóa global:</span>
                     <p class="text-slate-800">Khai báo ngoài hàm. Trong hàm đọc được nhưng muốn <strong>thay đổi giá trị</strong> thì bắt buộc dùng từ khóa <code class="code-font font-bold text-rose-700">global</code>:</p>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2 rounded-xl space-y-0.5">
                       <div>dem = 0  # Biến toàn cục</div>
@@ -1007,15 +1007,15 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
                   <div class="p-3 bg-rose-50/70 rounded-2xl border border-rose-300 space-y-1.5">
-                    <span class="font-bold text-rose-900 text-[13px]">1. Lỗi cú pháp (Syntax Error):</span>
+                    <span class="font-bold text-rose-900 text-sm font-bold">1. Lỗi cú pháp (Syntax Error):</span>
                     <p class="text-slate-700">Vi phạm quy tắc ngữ pháp của Python (quên dấu <code class="code-font">:</code>, thụt lề sai, thiếu ngoặc). Chương trình <span class="font-bold text-rose-700">bị dừng ngay từ trước khi chạy</span>.</p>
                   </div>
                   <div class="p-3 bg-amber-50/70 rounded-2xl border border-amber-300 space-y-1.5">
-                    <span class="font-bold text-amber-900 text-[13px]">2. Lỗi ngoại lệ (Runtime Error):</span>
+                    <span class="font-bold text-amber-900 text-sm font-bold">2. Lỗi ngoại lệ (Runtime Error):</span>
                     <p class="text-slate-700">Cú pháp đúng nhưng khi chạy phát sinh sự cố bất ngờ (chia cho 0, ép chuỗi chữ sang số, truy cập vượt quá mảng). Chương trình <span class="font-bold text-amber-800">đang chạy thì bị ngắt đột ngột</span>.</p>
                   </div>
                   <div class="p-3 bg-blue-50/70 rounded-2xl border border-blue-300 space-y-1.5">
-                    <span class="font-bold text-blue-900 text-[13px]">3. Lỗi ngữ nghĩa (Logic Error):</span>
+                    <span class="font-bold text-blue-900 text-sm font-bold">3. Lỗi ngữ nghĩa (Logic Error):</span>
                     <p class="text-slate-700">Chương trình chạy trơn tru không báo lỗi nhưng <span class="font-bold text-blue-800">kết quả xuất ra hoàn toàn SAI</span> so với yêu cầu đề bài (nhầm công thức, sai điều kiện lặp). Đây là lỗi khó tìm nhất!</p>
                   </div>
                 </div>
@@ -1079,7 +1079,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">🧪 4 Nhóm Test Cases bắt buộc phải kiểm thử:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">🧪 4 Nhóm Test Cases bắt buộc phải kiểm thử:</span>
                     <ul class="list-disc list-inside space-y-1 text-slate-700">
                       <li><strong>Test thông thường (Normal):</strong> Các số dương, số trung bình trong ví dụ SGK.</li>
                       <li><strong>Test biên (Boundary):</strong> Giá trị nhỏ nhất, lớn nhất theo giới hạn đề bài (<code class="code-font">n = 0, n = 1, n = 10^6</code>).</li>
@@ -1087,7 +1087,7 @@ LESSON_PAGES = [
                     </ul>
                   </div>
                   <div class="p-3 bg-emerald-50/80 rounded-2xl border border-emerald-300 space-y-1.5">
-                    <span class="font-bold text-emerald-950 text-[13px]">🖨️ Kỹ thuật in vết (Print Debugging):</span>
+                    <span class="font-bold text-emerald-950 text-sm font-bold">🖨️ Kỹ thuật in vết (Print Debugging):</span>
                     <p class="text-slate-700">Khi chương trình ra kết quả sai, chèn các lệnh print tạm thời tại các vị trí nghi vấn:</p>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2 rounded-xl space-y-0.5">
                       <div>print("DEBUG >> Bien i =", i, "Gia tri tong =", tong)</div>
@@ -1119,7 +1119,7 @@ LESSON_PAGES = [
                 "content": """
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-slate-900 text-slate-100 rounded-2xl border border-slate-700 space-y-1.5">
-                    <span class="font-bold text-amber-300 text-[13px]">⚡ Khung chương trình chuẩn thi máy:</span>
+                    <span class="font-bold text-amber-300 text-sm font-bold">⚡ Khung chương trình chuẩn thi máy:</span>
                     <div class="code-font text-xs space-y-1 text-slate-200">
                       <div class="text-emerald-400">import sys</div>
                       <div>def solve():</div>
@@ -1133,7 +1133,7 @@ LESSON_PAGES = [
                     </div>
                   </div>
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">📁 Kỹ thuật Đổi hướng Đọc/Ghi Tệp (Chấm Themis):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">📁 Kỹ thuật Đổi hướng Đọc/Ghi Tệp (Chấm Themis):</span>
                     <p class="text-slate-600">Dùng lệnh gán redirect để tự động đọc file và ghi file mà không cần sửa lệnh input() hay print():</p>
                     <div class="code-font text-xs bg-slate-100 p-2.5 rounded-xl space-y-1 text-slate-800">
                       <div>import sys</div>
@@ -1250,13 +1250,17 @@ def render_lesson_html(lesson, prev_l, next_l):
       background-size: 16px 16px;
       font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #1E293B;
-      font-size: 13.5px;
-      line-height: 1.6;
+      font-size: 14.5px;
+      line-height: 1.65;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }}
     .title-font {{ font-family: 'Comfortaa', cursive, sans-serif; }}
-    .code-font {{ font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; }}
+    .code-font {{ font-family: 'Consolas', 'Fira Code', monospace; font-size: 13px !important; line-height: 1.55 !important; }}
+
+    /* QUY CHUẨN TOÀN BỘ CỠ CHỮ MIN 12PX */
+    .text-xs {{ font-size: 12.5px !important; line-height: 1.5 !important; }}
+    .notebook-table td, .notebook-table th {{ font-size: 13px !important; }}
 
     .sketch-card {{
       background: #FFFFFF;
@@ -1359,7 +1363,7 @@ def render_lesson_html(lesson, prev_l, next_l):
           <span class="text-xs font-black text-slate-900 title-font">VietTeach</span>
           <span class="text-xl">🐍</span>
         </div>
-        <span class="text-[11px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
+        <span class="text-xs font-bold text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
       </div>
     </header>
 
@@ -1459,7 +1463,7 @@ def render_lesson_html(lesson, prev_l, next_l):
           el.classList.add('relative', 'group');
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
+          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-xs font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
           btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
           btn.onclick = (e) => {{
             e.stopPropagation();
@@ -1546,10 +1550,11 @@ def render_hub_index():
       background-size: 16px 16px;
       font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #1E293B;
-      font-size: 13.5px;
+      font-size: 14.5px;
     }}
     .title-font {{ font-family: 'Comfortaa', cursive, sans-serif; }}
-    .code-font {{ font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; }}
+    .code-font {{ font-family: 'Consolas', 'Fira Code', monospace; font-size: 13px !important; }}
+    .text-xs {{ font-size: 12.5px !important; }}
 
     .cat-btn.active {{
       background-color: #1D4ED8 !important;

@@ -18,13 +18,17 @@
       background-size: 16px 16px;
       font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #1E293B;
-      font-size: 13.5px;
-      line-height: 1.6;
+      font-size: 14.5px;
+      line-height: 1.65;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
     .title-font { font-family: 'Comfortaa', cursive, sans-serif; }
-    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; }
+    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 13px !important; line-height: 1.55 !important; }
+
+    /* QUY CHUẨN TOÀN BỘ CỠ CHỮ MIN 12PX */
+    .text-xs { font-size: 12.5px !important; line-height: 1.5 !important; }
+    .notebook-table td, .notebook-table th { font-size: 13px !important; }
 
     .sketch-card {
       background: #FFFFFF;
@@ -127,7 +131,7 @@
           <span class="text-xs font-black text-slate-900 title-font">VietTeach</span>
           <span class="text-xl">🐍</span>
         </div>
-        <span class="text-[11px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
+        <span class="text-xs font-bold text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
       </div>
     </header>
 
@@ -157,7 +161,7 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">❌ Bẫy lỗi không ép kiểu:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">❌ Bẫy lỗi không ép kiểu:</span>
                     <div class="code-font text-xs bg-slate-100 p-2 rounded-xl text-rose-800 space-y-0.5">
                       <div>a = input()  # Nhap 5</div>
                       <div>b = input()  # Nhap 3</div>
@@ -165,7 +169,7 @@
                     </div>
                   </div>
                   <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-300 space-y-1.5">
-                    <span class="font-bold text-emerald-950 text-[13px]">✅ Nhập đúng chuẩn có ép kiểu:</span>
+                    <span class="font-bold text-emerald-950 text-sm font-bold">✅ Nhập đúng chuẩn có ép kiểu:</span>
                     <div class="code-font text-xs bg-white p-2 rounded-xl text-emerald-800 border border-emerald-200 space-y-0.5">
                       <div>a = <span class="font-bold text-blue-700">int(</span>input("Nhap a: ")<span class="font-bold text-blue-700">)</span></div>
                       <div>b = <span class="font-bold text-blue-700">int(</span>input("Nhap b: ")<span class="font-bold text-blue-700">)</span></div>
@@ -197,7 +201,7 @@
             
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">1. Tham số sep (Ngăn cách giữa các mục):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">1. Tham số sep (Ngăn cách giữa các mục):</span>
                     <p class="text-slate-600 text-xs">Mặc định <code class="code-font font-bold">sep=" "</code> (1 dấu cách). Có thể đổi thành ký tự khác:</p>
                     <div class="code-font text-xs bg-slate-900 text-emerald-400 p-2.5 rounded-xl space-y-1">
                       <div>print(29, 11, 2026, sep="/")</div>
@@ -207,7 +211,7 @@
                     </div>
                   </div>
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">2. Tham số end (Ký tự kết thúc dòng):</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">2. Tham số end (Ký tự kết thúc dòng):</span>
                     <p class="text-slate-600 text-xs">Mặc định <code class="code-font font-bold">end="\n"</code> (xuống dòng). Đổi để in trên cùng 1 hàng:</p>
                     <div class="code-font text-xs bg-slate-900 text-emerald-400 p-2.5 rounded-xl space-y-1">
                       <div>print("Xin", end=" ")</div>
@@ -367,7 +371,7 @@
           el.classList.add('relative', 'group');
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
+          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-xs font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
           btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
           btn.onclick = (e) => {
             e.stopPropagation();

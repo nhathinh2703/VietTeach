@@ -18,13 +18,17 @@
       background-size: 16px 16px;
       font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #1E293B;
-      font-size: 13.5px;
-      line-height: 1.6;
+      font-size: 14.5px;
+      line-height: 1.65;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
     .title-font { font-family: 'Comfortaa', cursive, sans-serif; }
-    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; }
+    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 13px !important; line-height: 1.55 !important; }
+
+    /* QUY CHUẨN TOÀN BỘ CỠ CHỮ MIN 12PX */
+    .text-xs { font-size: 12.5px !important; line-height: 1.5 !important; }
+    .notebook-table td, .notebook-table th { font-size: 13px !important; }
 
     .sketch-card {
       background: #FFFFFF;
@@ -127,7 +131,7 @@
           <span class="text-xs font-black text-slate-900 title-font">VietTeach</span>
           <span class="text-xl">🐍</span>
         </div>
-        <span class="text-[11px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
+        <span class="text-xs font-bold text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
       </div>
     </header>
 
@@ -154,15 +158,15 @@
             
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
                   <div class="p-3 bg-rose-50/70 rounded-2xl border border-rose-300 space-y-1.5">
-                    <span class="font-bold text-rose-900 text-[13px]">1. Lỗi cú pháp (Syntax Error):</span>
+                    <span class="font-bold text-rose-900 text-sm font-bold">1. Lỗi cú pháp (Syntax Error):</span>
                     <p class="text-slate-700">Vi phạm quy tắc ngữ pháp của Python (quên dấu <code class="code-font">:</code>, thụt lề sai, thiếu ngoặc). Chương trình <span class="font-bold text-rose-700">bị dừng ngay từ trước khi chạy</span>.</p>
                   </div>
                   <div class="p-3 bg-amber-50/70 rounded-2xl border border-amber-300 space-y-1.5">
-                    <span class="font-bold text-amber-900 text-[13px]">2. Lỗi ngoại lệ (Runtime Error):</span>
+                    <span class="font-bold text-amber-900 text-sm font-bold">2. Lỗi ngoại lệ (Runtime Error):</span>
                     <p class="text-slate-700">Cú pháp đúng nhưng khi chạy phát sinh sự cố bất ngờ (chia cho 0, ép chuỗi chữ sang số, truy cập vượt quá mảng). Chương trình <span class="font-bold text-amber-800">đang chạy thì bị ngắt đột ngột</span>.</p>
                   </div>
                   <div class="p-3 bg-blue-50/70 rounded-2xl border border-blue-300 space-y-1.5">
-                    <span class="font-bold text-blue-900 text-[13px]">3. Lỗi ngữ nghĩa (Logic Error):</span>
+                    <span class="font-bold text-blue-900 text-sm font-bold">3. Lỗi ngữ nghĩa (Logic Error):</span>
                     <p class="text-slate-700">Chương trình chạy trơn tru không báo lỗi nhưng <span class="font-bold text-blue-800">kết quả xuất ra hoàn toàn SAI</span> so với yêu cầu đề bài (nhầm công thức, sai điều kiện lặp). Đây là lỗi khó tìm nhất!</p>
                   </div>
                 </div>
@@ -256,7 +260,7 @@
             
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">🧪 4 Nhóm Test Cases bắt buộc phải kiểm thử:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">🧪 4 Nhóm Test Cases bắt buộc phải kiểm thử:</span>
                     <ul class="list-disc list-inside space-y-1 text-slate-700">
                       <li><strong>Test thông thường (Normal):</strong> Các số dương, số trung bình trong ví dụ SGK.</li>
                       <li><strong>Test biên (Boundary):</strong> Giá trị nhỏ nhất, lớn nhất theo giới hạn đề bài (<code class="code-font">n = 0, n = 1, n = 10^6</code>).</li>
@@ -264,7 +268,7 @@
                     </ul>
                   </div>
                   <div class="p-3 bg-emerald-50/80 rounded-2xl border border-emerald-300 space-y-1.5">
-                    <span class="font-bold text-emerald-950 text-[13px]">🖨️ Kỹ thuật in vết (Print Debugging):</span>
+                    <span class="font-bold text-emerald-950 text-sm font-bold">🖨️ Kỹ thuật in vết (Print Debugging):</span>
                     <p class="text-slate-700">Khi chương trình ra kết quả sai, chèn các lệnh print tạm thời tại các vị trí nghi vấn:</p>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2 rounded-xl space-y-0.5">
                       <div>print("DEBUG >> Bien i =", i, "Gia tri tong =", tong)</div>
@@ -369,7 +373,7 @@
           el.classList.add('relative', 'group');
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
+          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-xs font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
           btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
           btn.onclick = (e) => {
             e.stopPropagation();

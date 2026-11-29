@@ -18,13 +18,17 @@
       background-size: 16px 16px;
       font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #1E293B;
-      font-size: 13.5px;
-      line-height: 1.6;
+      font-size: 14.5px;
+      line-height: 1.65;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
     .title-font { font-family: 'Comfortaa', cursive, sans-serif; }
-    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; }
+    .code-font { font-family: 'Consolas', 'Fira Code', monospace; font-size: 13px !important; line-height: 1.55 !important; }
+
+    /* QUY CHUẨN TOÀN BỘ CỠ CHỮ MIN 12PX */
+    .text-xs { font-size: 12.5px !important; line-height: 1.5 !important; }
+    .notebook-table td, .notebook-table th { font-size: 13px !important; }
 
     .sketch-card {
       background: #FFFFFF;
@@ -127,7 +131,7 @@
           <span class="text-xs font-black text-slate-900 title-font">VietTeach</span>
           <span class="text-xl">🐍</span>
         </div>
-        <span class="text-[11px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
+        <span class="text-xs font-bold text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
       </div>
     </header>
 
@@ -154,7 +158,7 @@
             
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-white rounded-2xl border border-slate-300 space-y-1.5">
-                    <span class="font-bold text-slate-900 text-[13px]">🔤 Chỉ số & Cắt lát xâu tương tự List:</span>
+                    <span class="font-bold text-slate-900 text-sm font-bold">🔤 Chỉ số & Cắt lát xâu tương tự List:</span>
                     <div class="code-font text-xs bg-slate-900 text-slate-100 p-2.5 rounded-xl space-y-1">
                       <div class="text-emerald-400">s = "VIETNAM"</div>
                       <div>s[0]   <span class="text-slate-400"># 'V' (kí tự đầu tiên)</span></div>
@@ -164,7 +168,7 @@
                     </div>
                   </div>
                   <div class="p-3 bg-rose-50/80 rounded-2xl border border-rose-300 space-y-1.5">
-                    <span class="font-bold text-rose-900 text-[13px]">🚫 Tính Bất biến (Không thể gán sửa trực tiếp):</span>
+                    <span class="font-bold text-rose-900 text-sm font-bold">🚫 Tính Bất biến (Không thể gán sửa trực tiếp):</span>
                     <p class="text-slate-700">Trong Python, xâu là đối tượng <strong>bất biến</strong>. Bạn không thể đổi 1 ký tự bằng lệnh gán:</p>
                     <div class="code-font text-xs bg-white p-2 rounded-xl text-rose-800 border border-rose-200">
                       <div>s = "Python"</div>
@@ -198,7 +202,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div class="p-3 bg-blue-50/80 rounded-2xl border border-blue-300 space-y-1.5">
                     <div class="flex items-center justify-between font-bold text-blue-900">
-                      <span class="text-[13px]">1. Lệnh split() : Xâu ➔ Danh sách List</span>
+                      <span class="text-sm font-bold">1. Lệnh split() : Xâu ➔ Danh sách List</span>
                       <span class="code-font text-xs bg-white px-2 py-0.5 rounded border">Tách từ</span>
                     </div>
                     <p class="text-slate-700">Tách một xâu thành danh sách các từ. Mặc định tách theo dấu cách trống:</p>
@@ -212,7 +216,7 @@
                   </div>
                   <div class="p-3 bg-emerald-50/80 rounded-2xl border border-emerald-300 space-y-1.5">
                     <div class="flex items-center justify-between font-bold text-emerald-950">
-                      <span class="text-[13px]">2. Lệnh join() : Danh sách List ➔ Xâu</span>
+                      <span class="text-sm font-bold">2. Lệnh join() : Danh sách List ➔ Xâu</span>
                       <span class="code-font text-xs bg-white px-2 py-0.5 rounded border">Nối từ</span>
                     </div>
                     <p class="text-slate-700">Nối các phần tử của một danh sách thành một xâu hoàn chỉnh:</p>
@@ -382,7 +386,7 @@
           el.classList.add('relative', 'group');
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
+          btn.className = 'no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-xs font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
           btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
           btn.onclick = (e) => {
             e.stopPropagation();
