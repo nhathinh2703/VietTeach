@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Môn Tin học 10 - Bài 17: Biến và lệnh gán | VietTeach</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons CDN -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Google Fonts Inter & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    code, pre, .font-mono { font-family: 'Fira Code', monospace; }
+    html { scroll-behavior: smooth; }
+    .section-completed {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+    }
+    .match-selected {
+      border-color: #16a34a !important;
+      background-color: #dcfce7 !important;
+      color: #166534 !important;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.2);
+    }
+    .match-paired {
+      border-color: #22c55e !important;
+      background-color: #16a34a !important;
+      color: #ffffff !important;
+      cursor: default !important;
+      opacity: 0.9;
+    }
+    .blank-input {
+      border-bottom: 2px solid #16a34a;
+      background-color: #f0fdf4;
+      padding: 2px 8px;
+      font-weight: 700;
+      color: #166534;
+      border-radius: 4px;
+      outline: none;
+      text-align: center;
+      min-width: 110px;
+      display: inline-block;
+      margin: 0 4px;
+    }
+    .blank-input.blank-correct {
+      background-color: #dcfce7;
+      border-color: #16a34a;
+      color: #15803d;
+    }
+    .blank-input.blank-wrong {
+      background-color: #ffe4e6;
+      border-color: #e11d48;
+      color: #be123c;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed flex flex-col min-h-screen">
+
+  <!-- TOP HEADER (ĐỒNG BỘ HỆ SINH THÁI VIETAPPS) -->
+  <header style="background: linear-gradient(135deg, #15803d 0%, #166534 50%, #052e16 100%); border-bottom: 1px solid rgba(74, 222, 128, 0.25);" class="text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+      
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-3">
+        <a href="../../index.html" class="flex items-center gap-2 group" title="Về Cổng học tập VietTeach">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-xl shadow-inner group-hover:scale-105 transition">
+            👨‍🏫
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg font-black tracking-tight text-white group-hover:text-emerald-200 transition">VietTeach</span>
+              <span class="bg-emerald-400/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border border-emerald-400/30">Lớp 10</span>
+            </div>
+            <p class="text-[11px] text-emerald-200/80">Chủ đề 5: Giải quyết vấn đề với sự trợ giúp của máy tính (Python)</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center: Lesson Header & Navigation -->
+      <div class="text-center flex-1 max-w-md hidden lg:block">
+        <h1 class="text-sm font-bold text-white uppercase tracking-tight truncate">BÀI 17: Biến và lệnh gán</h1>
+        <div class="flex items-center justify-center gap-2 mt-1">
+          <div class="w-32 bg-white/20 rounded-full h-1.5 overflow-hidden">
+            <div id="progress-bar" class="bg-amber-400 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="progress-text" class="text-[10px] font-bold text-amber-300">0%</span>
+        </div>
+      </div>
+
+      <!-- Right: Action Buttons & Navigation -->
+      <div class="flex items-center gap-2">
+        <a href="bai-16-ngon-ngu-lap-trinh-bac-cao-va-python.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition"><i class="ph-bold ph-arrow-left"></i> <span class="hidden sm:inline">Bài 16</span></a>
+        <a href="../../index.html" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition flex items-center gap-1" title="Xem danh mục bài học">
+          <i class="ph-bold ph-squares-four"></i> <span class="hidden sm:inline">Mục lục</span>
+        </a>
+        <a href="bai-18-cac-lenh-vao-ra-don-gian.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition shadow-sm"><span class="hidden sm:inline">Bài 18</span> <i class="ph-bold ph-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <!-- Thanh Menu 8 mục sư phạm chuẩn GDPT 2018 (kèm SBT) -->
+    <nav class="bg-emerald-950/80 backdrop-blur-md border-t border-white/10 overflow-x-auto">
+      <div class="max-w-5xl mx-auto px-4 flex items-center gap-1 py-1.5 text-xs whitespace-nowrap">
+        <a href="#sec-muctieu" class="px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-white/10 hover:text-white transition">1. Mục tiêu</a>
+        <a href="#sec-khoidong" class="px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-white/10 hover:text-white transition">2. Khởi động</a>
+        <a href="#sec-kienthuc" class="px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-white/10 hover:text-white transition">3. Khám phá kiến thức</a>
+        <a href="#sec-luyentap" class="px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-white/10 hover:text-white transition">4. Luyện tập</a>
+        <a href="#sec-vandung" class="px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-white/10 hover:text-white transition">5. Vận dụng</a>
+        <a href="#sec-tomtat" class="px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-white/10 hover:text-white transition">6. Tóm tắt cốt lõi</a>
+        <a href="#sec-danhgia" class="px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-white/10 hover:text-white transition">7. Đánh giá trắc nghiệm</a>
+        <a href="#sec-sbt" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold hover:bg-amber-300 transition">8. Bài tập về nhà (SBT)</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- BANNER TẢI TÀI LIỆU ĐỒNG BỘ (WORD + POWERPOINT) -->
+  <div class="bg-emerald-900 text-white py-2.5 px-4 border-b border-emerald-700/50">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1 bg-amber-400 text-slate-950 font-bold px-2 py-0.5 rounded-full text-[10px]">
+          <i class="ph-bold ph-package"></i> BỘ HỌC LIỆU BÀI 17
+        </span>
+        <span class="text-emerald-100">Gồm Kế hoạch bài dạy Word 5512, Slide PowerPoint 16:9 đồng bộ và Bài tập SBT</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="bai-17-bien-va-lenh-gan.docx" download class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1.5 rounded-lg transition shadow-sm">
+          <i class="ph-bold ph-file-doc"></i> Tải Giáo án Word (.docx)
+        </a>
+        <a href="bai-17-bien-va-lenh-gan.pptx" download class="inline-flex items-center gap-1.5 bg-orange-600 hover:bg-orange-500 text-white font-bold px-3 py-1.5 rounded-lg transition shadow-sm">
+          <i class="ph-bold ph-presentation"></i> Tải Slide PowerPoint (.pptx)
+        </a>
+        <a href="../../mindmaps/lop-10/bai-17.md" target="_blank" class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-emerald-100 font-bold px-3 py-1.5 rounded-lg transition">
+          <i class="ph-bold ph-tree-structure"></i> Sơ đồ tư duy
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-5xl mx-auto px-4 mt-8 space-y-10 flex-grow w-full">
+
+    <!-- 1. MỤC TIÊU BÀI HỌC -->
+    <section id="sec-muctieu" class="study-card bg-white border-2 border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm transition-all duration-300">
+      <div class="flex items-center justify-between mb-5 border-b pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xl">
+            <i class="ph-bold ph-target"></i>
+          </div>
+          <div>
+            <h2 class="text-lg md:text-xl font-bold text-slate-900">1. Mục tiêu bài học (Yêu cầu cần đạt)</h2>
+            <p class="text-xs text-slate-500">Chuẩn Chương trình GDPT 2018 môn Tin học 10 - Bộ sách Kết nối tri thức</p>
+          </div>
+        </div>
+        <span class="status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full flex items-center gap-1">
+          <i class="ph-bold ph-check"></i> Đã xem
+        </span>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4 text-xs md:text-sm mb-6">
+        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100 space-y-2">
+          <h3 class="font-bold text-emerald-900 flex items-center gap-1.5 text-sm">
+            <i class="ph-bold ph-book-open"></i> Kiến thức
+          </h3>
+          <ul class="list-disc list-inside space-y-1 text-slate-700">
+            <li>Hiểu được khái niệm <strong>biến</strong> và vai trò của biến trong việc lưu trữ dữ liệu động.</li>
+            <li>Nắm vững <strong>4 quy tắc đặt tên biến</strong> hợp lệ trong ngôn ngữ Python.</li>
+            <li>Hiểu cú pháp câu <strong>lệnh gán</strong> (<code>&lt;tên biến&gt; = &lt;biểu thức&gt;</code>) và phép gán đồng thời.</li>
+            <li>Nhận biết 4 kiểu dữ liệu cơ bản: số nguyên (int), số thực (float), xâu kí tự (str), lôgic (bool).</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-100 space-y-2">
+          <h3 class="font-bold text-teal-900 flex items-center gap-1.5 text-sm">
+            <i class="ph-bold ph-wrench"></i> Kĩ năng
+          </h3>
+          <ul class="list-disc list-inside space-y-1 text-slate-700">
+            <li>Khai báo và gán giá trị cho biến thành thạo trên Python IDLE.</li>
+            <li>Sử dụng thành thạo phép gán đồng thời <code>x, y = y, x</code> để đổi giá trị 2 biến.</li>
+            <li>Sử dụng hàm <code>type()</code> để kiểm tra kiểu dữ liệu của biến.</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-100 space-y-2">
+          <h3 class="font-bold text-amber-900 flex items-center gap-1.5 text-sm">
+            <i class="ph-bold ph-lightbulb"></i> Phẩm chất & Năng lực
+          </h3>
+          <ul class="list-disc list-inside space-y-1 text-slate-700">
+            <li>Rèn luyện thói quen đặt tên biến có ý nghĩa sư phạm, gắn liền với bản chất bài toán.</li>
+            <li>Tác phong lập trình cẩn trọng, chính xác và tư duy giải quyết vấn đề khoa học.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-right border-t pt-4">
+        <button onclick="toggleSectionDone('sec-muctieu')" class="btn-mark px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-slate-100 hover:bg-emerald-600 hover:text-white transition flex items-center gap-1.5 ml-auto">
+          <i class="ph-bold ph-check-circle text-base"></i> <span>Đánh dấu đã xem</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. KHỞI ĐỘNG -->
+    <section id="sec-khoidong" class="study-card bg-white border-2 border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm transition-all duration-300">
+      <div class="flex items-center justify-between mb-5 border-b pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xl">
+            <i class="ph-bold ph-rocket-launch"></i>
+          </div>
+          <div>
+            <h2 class="text-lg md:text-xl font-bold text-slate-900">2. Khởi động</h2>
+            <p class="text-xs text-slate-500">Tình huống khám phá: Làm sao để máy tính ghi nhớ điểm số thay đổi trong trò chơi?</p>
+          </div>
+        </div>
+        <span class="status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full flex items-center gap-1">
+          <i class="ph-bold ph-check"></i> Đã xem
+        </span>
+      </div>
+
+      <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-5 mb-6 text-xs md:text-sm text-slate-700 space-y-3">
+        <p><strong>Tình huống mở đầu:</strong> Khi chơi một trò chơi điện tử, điểm số (Score) của người chơi liên tục tăng lên mỗi khi vượt qua chướng ngại vật hoặc ăn điểm. Tương tự, mức máu (HP), thời gian còn lại (Time), tọa độ (X, Y) của nhân vật cũng thay đổi không ngừng.</p>
+        <p class="font-semibold text-amber-900">👉 Làm thế nào để phần mềm máy tính có thể "ghi nhớ" và "cập nhật liên tục" những đại lượng biến đổi này trong bộ nhớ suốt quá trình trò chơi đang chạy?</p>
+      </div>
+
+      <!-- Câu hỏi tương tác Khởi động -->
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3 mb-6">
+        <h4 class="font-bold text-slate-900 text-xs md:text-sm flex items-center gap-1.5">
+          <i class="ph-bold ph-question text-emerald-600"></i> Câu hỏi suy ngẫm nhanh: Khái niệm nào trong lập trình giải quyết nhu cầu trên?
+        </h4>
+        <div class="space-y-2 text-xs md:text-sm">
+          <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200">
+            <input type="radio" name="warmup_q" value="A" class="mt-1">
+            <span>A. Chỉ in trực tiếp ra màn hình chứ không lưu trữ được trong bộ nhớ.</span>
+          </label>
+          <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200">
+            <input type="radio" name="warmup_q" value="B" class="mt-1">
+            <span>B. Sử dụng Biến (Variable) - vùng nhớ được đặt tên để lưu trữ dữ liệu có thể thay đổi.</span>
+          </label>
+          <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200">
+            <input type="radio" name="warmup_q" value="C" class="mt-1">
+            <span>C. Mỗi lần điểm thay đổi thì phải tắt máy tính và mở lại.</span>
+          </label>
+        </div>
+        <div class="pt-2 flex items-center gap-3">
+          <button onclick="checkWarmup()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-check"></i> Kiểm tra câu trả lời
+          </button>
+          <span id="warmup_fb" class="hidden text-xs font-semibold"></span>
+        </div>
+      </div>
+
+      <div class="text-right border-t pt-4">
+        <button onclick="toggleSectionDone('sec-khoidong')" class="btn-mark px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-slate-100 hover:bg-emerald-600 hover:text-white transition flex items-center gap-1.5 ml-auto">
+          <i class="ph-bold ph-check-circle text-base"></i> <span>Đánh dấu đã xem</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. HÌNH THÀNH KIẾN THỨC -->
+    <section id="sec-kienthuc" class="study-card bg-white border-2 border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm transition-all duration-300">
+      <div class="flex items-center justify-between mb-5 border-b pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xl">
+            <i class="ph-bold ph-lightbulb-filament"></i>
+          </div>
+          <div>
+            <h2 class="text-lg md:text-xl font-bold text-slate-900">3. Khám phá kiến thức</h2>
+            <p class="text-xs text-slate-500">Quy tắc đặt tên biến, câu lệnh gán và các kiểu dữ liệu cơ bản trong Python</p>
+          </div>
+        </div>
+        <span class="status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full flex items-center gap-1">
+          <i class="ph-bold ph-check"></i> Đã xem
+        </span>
+      </div>
+
+      <!-- Tiểu mục 3.1: Biến và Quy tắc đặt tên -->
+      <div class="space-y-4 mb-8">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 border-l-4 border-emerald-600 pl-3">
+          3.1. Biến và 4 Quy tắc đặt tên biến trong Python
+        </h3>
+        <p class="text-xs md:text-sm text-slate-700">
+          <strong>Biến</strong> là tên gọi của một vùng nhớ trong bộ nhớ máy tính dùng để lưu trữ dữ liệu. Giá trị của biến có thể thay đổi được trong quá trình thực thi chương trình.
+        </p>
+
+        <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl space-y-1">
+            <div class="font-bold text-emerald-900">1. Ký tự hợp lệ</div>
+            <div class="text-slate-600">Chỉ gồm chữ cái (a-z, A-Z), chữ số (0-9) và dấu gạch dưới (_).</div>
+          </div>
+          <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-1">
+            <div class="font-bold text-amber-900">2. Không bắt đầu bằng số</div>
+            <div class="text-slate-600">Ký tự đầu tiên bắt buộc phải là chữ cái hoặc dấu '_'. Ví dụ sai: <code>1a</code>, <code>2ngay</code>.</div>
+          </div>
+          <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl space-y-1">
+            <div class="font-bold text-rose-900">3. Không chứa ký tự lạ</div>
+            <div class="text-slate-600">Tuyệt đối không chứa dấu cách hoặc ký tự đặc biệt (<code>-</code>, <code>@</code>, <code>#</code>, <code>$</code>...).</div>
+          </div>
+          <div class="p-3 bg-blue-50 border border-blue-200 rounded-xl space-y-1">
+            <div class="font-bold text-blue-900">4. Không trùng từ khóa</div>
+            <div class="text-slate-600">Không đặt tên trùng với từ khóa hệ thống: <code>print</code>, <code>if</code>, <code>for</code>, <code>while</code>...</div>
+          </div>
+        </div>
+
+        <div class="p-3 bg-slate-100 rounded-xl border border-slate-200 text-xs text-slate-700">
+          <strong>📌 Lưu ý đặc biệt:</strong> Python phân biệt chữ hoa và chữ thường rất nghiêm ngặt! Biến <code>diem</code>, <code>Diem</code> và <code>DIEM</code> là ba biến hoàn toàn khác nhau.
+        </div>
+      </div>
+
+      <!-- Tiểu mục 3.2: Lệnh gán và Gán đồng thời -->
+      <div class="space-y-4 mb-8">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 border-l-4 border-emerald-600 pl-3">
+          3.2. Cú pháp câu lệnh gán và Phép gán đồng thời
+        </h3>
+        <p class="text-xs md:text-sm text-slate-700">
+          Cú pháp chung của câu lệnh gán: <code>&lt;tên biến&gt; = &lt;biểu thức&gt;</code>.
+        </p>
+        <p class="text-xs md:text-sm text-slate-700">
+          <strong>Cơ chế hoạt động:</strong> Máy tính tính toán giá trị của <em>biểu thức ở vế phải</em> trước, sau đó nạp kết quả đó vào <em>biến ở vế trái</em>. Dấu <code>=</code> ở đây là <strong>phép gán</strong>, hoàn toàn không phải dấu bằng so sánh trong toán học!
+        </p>
+
+        <!-- Thẻ so sánh Lệnh gán đơn và Gán đồng thời -->
+        <div class="grid md:grid-cols-2 gap-4 text-xs font-mono">
+          <div class="p-4 rounded-xl bg-slate-900 text-slate-100 space-y-2">
+            <div class="text-amber-400 font-bold font-sans">1. Lệnh gán đơn</div>
+            <div class="text-slate-300">
+              &gt;&gt;&gt; a = 15<br>
+              &gt;&gt;&gt; b = 4<br>
+              &gt;&gt;&gt; c = a + b    # c nhận giá trị 19<br>
+              &gt;&gt;&gt; a = a + 1    # a được tăng thêm 1 thành 16<br>
+              &gt;&gt;&gt; print(a, b, c)<br>
+              16 4 19
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900 text-slate-100 space-y-2">
+            <div class="text-emerald-400 font-bold font-sans">2. Phép gán đồng thời (Pythonic)</div>
+            <div class="text-slate-300">
+              &gt;&gt;&gt; x, y = 5, 8<br>
+              &gt;&gt;&gt; print('x =', x, 'y =', y)<br>
+              x = 5 y = 8<br>
+              # Đổi giá trị 2 biến cực kỳ ngắn gọn:<br>
+              &gt;&gt;&gt; x, y = y, x<br>
+              &gt;&gt;&gt; print('x =', x, 'y =', y)<br>
+              x = 8 y = 5
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tiểu mục 3.3: Kiểu dữ liệu & type() -->
+      <div class="space-y-4 mb-8">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 border-l-4 border-emerald-600 pl-3">
+          3.3. Các kiểu dữ liệu cơ bản và Hàm type()
+        </h3>
+        <p class="text-xs md:text-sm text-slate-700">
+          Trong Python, kiểu dữ liệu của biến được <strong>tự động xác định</strong> ngay khi biến được gán giá trị. Dùng hàm <code>type(&lt;tên biến&gt;)</code> để kiểm tra kiểu dữ liệu:
+        </p>
+
+        <div class="overflow-x-auto text-xs">
+          <table class="w-full text-left border-collapse border border-slate-200 rounded-xl">
+            <thead class="bg-emerald-800 text-white">
+              <tr>
+                <th class="p-2.5 border border-emerald-700">Kiểu dữ liệu</th>
+                <th class="p-2.5 border border-emerald-700">Tên kiểu trong Python</th>
+                <th class="p-2.5 border border-emerald-700">Ví dụ câu lệnh</th>
+                <th class="p-2.5 border border-emerald-700">Kết quả type()</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-slate-900">Số nguyên</td>
+                <td class="p-2.5 text-slate-700"><code>int</code> (Integer)</td>
+                <td class="p-2.5 font-mono">x = 2026</td>
+                <td class="p-2.5 font-mono text-emerald-700">&lt;class 'int'&gt;</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-slate-900">Số thực</td>
+                <td class="p-2.5 text-slate-700"><code>float</code> (Floating-point)</td>
+                <td class="p-2.5 font-mono">diem = 8.5; c = 4/2</td>
+                <td class="p-2.5 font-mono text-emerald-700">&lt;class 'float'&gt;</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-slate-900">Xâu kí tự</td>
+                <td class="p-2.5 text-slate-700"><code>str</code> (String)</td>
+                <td class="p-2.5 font-mono">ten = "VietTeach"</td>
+                <td class="p-2.5 font-mono text-emerald-700">&lt;class 'str'&gt;</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-slate-900">Lôgic</td>
+                <td class="p-2.5 text-slate-700"><code>bool</code> (Boolean)</td>
+                <td class="p-2.5 font-mono">ket_qua = True</td>
+                <td class="p-2.5 font-mono text-emerald-700">&lt;class 'bool'&gt;</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Trình giả lập Shell Interactive -->
+      <div class="mt-6 p-4 rounded-2xl bg-slate-950 text-slate-100 border border-slate-800 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+            <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+            <span class="ml-2 font-bold text-slate-200">Trình giả lập thao tác biến trong Python Shell</span>
+          </div>
+          <span class="text-[10px] text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800 font-mono">Python 3.10+ Active</span>
+        </div>
+
+        <div id="sim-terminal" class="font-mono text-xs text-slate-300 space-y-1 max-h-48 overflow-y-auto p-2 bg-black/40 rounded-xl">
+          <div class="text-slate-500">Python 3.10.8 Shell. Thử khai báo biến và xem kết quả trực tiếp:</div>
+          <div class="text-emerald-400">&gt;&gt;&gt; a = 15; b = 4; print("a + b =", a + b)</div>
+          <div class="text-slate-100 pl-4">a + b = 19</div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <span class="font-mono text-emerald-400 font-bold">&gt;&gt;&gt;</span>
+          <input id="sim-input" type="text" placeholder="Gõ lệnh (vd: a = 20; b = 5; print(a * b)) rồi nhấn Enter..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 font-mono text-xs text-white focus:outline-none focus:border-emerald-500">
+          <button onclick="runSimCommand()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold font-mono transition">
+            Chạy lệnh
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 pt-2 text-[11px] text-slate-400">
+          <span>Lệnh mẫu:</span>
+          <button onclick="insertSample('x = 25; print(x * 2)')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded font-mono border border-slate-700">x = 25; print(x*2)</button>
+          <button onclick="insertSample('a = 5.5; b = 4; print(a - b)')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded font-mono border border-slate-700">a = 5.5; b = 4; print(a-b)</button>
+          <button onclick="insertSample('dongia = 8500; sl = 15; print(dongia * sl)')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded font-mono border border-slate-700">dongia = 8500; sl = 15</button>
+          <button onclick="clearTerminal()" class="px-2 py-1 bg-rose-950/40 text-rose-300 hover:bg-rose-900/60 rounded font-mono border border-rose-800 ml-auto">Xóa màn hình</button>
+        </div>
+      </div>
+
+      <div class="text-right border-t pt-4">
+        <button onclick="toggleSectionDone('sec-kienthuc')" class="btn-mark px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-slate-100 hover:bg-emerald-600 hover:text-white transition flex items-center gap-1.5 ml-auto">
+          <i class="ph-bold ph-check-circle text-base"></i> <span>Đánh dấu đã xem</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. LUYỆN TẬP -->
+    <section id="sec-luyentap" class="study-card bg-white border-2 border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm transition-all duration-300">
+      <div class="flex items-center justify-between mb-5 border-b pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xl">
+            <i class="ph-bold ph-barbell"></i>
+          </div>
+          <div>
+            <h2 class="text-lg md:text-xl font-bold text-slate-900">4. Luyện tập tương tác linh hoạt</h2>
+            <p class="text-xs text-slate-500">Ghép cặp khái niệm, điền từ khuyết và dự đoán giá trị biến sau phép gán</p>
+          </div>
+        </div>
+        <span class="status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full flex items-center gap-1">
+          <i class="ph-bold ph-check"></i> Đã xem
+        </span>
+      </div>
+
+      <!-- Bài tập 1: NỐI CỘT KHÁI NIỆM -->
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 mb-6">
+        <div class="flex items-center justify-between">
+          <h4 class="font-bold text-slate-900 text-xs md:text-sm flex items-center gap-1.5">
+            <i class="ph-bold ph-arrows-left-right text-emerald-600"></i> Bài tập 1: Ghép cặp Thuật ngữ với Định nghĩa tương ứng
+          </h4>
+          <span id="match-score" class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">0/5 Cặp</span>
+        </div>
+        <p class="text-xs text-slate-600">Nhấp chọn 1 ô ở cột bên trái, sau đó nhấp vào ô tương ứng ở cột bên phải.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <!-- Cột Trái -->
+          <div class="space-y-2">
+            <div data-id="1" class="match-left p-3 rounded-xl border border-slate-300 bg-white font-bold cursor-pointer hover:border-emerald-500 transition">
+              1. Khái niệm Biến (Variable)
+            </div>
+            <div data-id="2" class="match-left p-3 rounded-xl border border-slate-300 bg-white font-bold cursor-pointer hover:border-emerald-500 transition">
+              2. Câu lệnh gán (&lt;biến&gt; = &lt;biểu thức&gt;)
+            </div>
+            <div data-id="3" class="match-left p-3 rounded-xl border border-slate-300 bg-white font-bold cursor-pointer hover:border-emerald-500 transition">
+              3. Cú pháp x, y = y, x
+            </div>
+            <div data-id="4" class="match-left p-3 rounded-xl border border-slate-300 bg-white font-bold cursor-pointer hover:border-emerald-500 transition">
+              4. Hàm type()
+            </div>
+            <div data-id="5" class="match-left p-3 rounded-xl border border-slate-300 bg-white font-bold cursor-pointer hover:border-emerald-500 transition">
+              5. Phép chia x / y trong Python
+            </div>
+          </div>
+
+          <!-- Cột Phải -->
+          <div class="space-y-2">
+            <div data-id="3" class="match-right p-3 rounded-xl border border-slate-300 bg-white cursor-pointer hover:border-emerald-500 transition">
+              A. Hoán đổi tức thời giá trị của hai biến mà không cần dùng biến trung gian.
+            </div>
+            <div data-id="5" class="match-right p-3 rounded-xl border border-slate-300 bg-white cursor-pointer hover:border-emerald-500 transition">
+              B. Luôn luôn trả về kết quả thuộc kiểu số thực (float), kể cả khi chia hết.
+            </div>
+            <div data-id="1" class="match-right p-3 rounded-xl border border-slate-300 bg-white cursor-pointer hover:border-emerald-500 transition">
+              C. Vùng nhớ được đặt tên dùng để lưu trữ dữ liệu có thể biến đổi.
+            </div>
+            <div data-id="4" class="match-right p-3 rounded-xl border border-slate-300 bg-white cursor-pointer hover:border-emerald-500 transition">
+              D. Dùng để kiểm tra kiểu dữ liệu hiện thời của một biến hoặc giá trị.
+            </div>
+            <div data-id="2" class="match-right p-3 rounded-xl border border-slate-300 bg-white cursor-pointer hover:border-emerald-500 transition">
+              E. Tính giá trị biểu thức ở vế phải rồi nạp vào biến ở vế trái.
+            </div>
+          </div>
+        </div>
+
+        <div id="match-feedback" class="hidden text-xs"></div>
+      </div>
+
+      <!-- Bài tập 2: ĐIỀN TỪ KHUYẾT -->
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 mb-6">
+        <h4 class="font-bold text-slate-900 text-xs md:text-sm flex items-center gap-1.5">
+          <i class="ph-bold ph-pencil-simple-line text-emerald-600"></i> Bài tập 2: Điền từ khóa thích hợp vào ô trống
+        </h4>
+        <div class="p-4 bg-white rounded-xl border border-slate-200 text-xs md:text-sm leading-loose text-slate-800 space-y-3">
+          <p>
+            1. Tên biến trong Python không được bắt đầu bằng chữ 
+            <input type="text" data-ans="số" class="blank-input" placeholder="..."> 
+            .
+          </p>
+          <p>
+            2. Trong câu lệnh gán, dấu 
+            <input type="text" data-ans="=" class="blank-input" placeholder="..."> 
+            biểu thị phép gán giá trị từ vế phải sang vế trái.
+          </p>
+          <p>
+            3. Kiểu dữ liệu số thực trong Python có tên gọi chuẩn là 
+            <input type="text" data-ans="float" class="blank-input" placeholder="..."> 
+            .
+          </p>
+          <p>
+            4. Để kiểm tra kiểu dữ liệu của biến <code>x</code>, ta dùng hàm 
+            <input type="text" data-ans="type" class="blank-input" placeholder="..."> 
+            (x).
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="checkFillBlanks()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-check"></i> Kiểm tra kết quả điền từ
+          </button>
+          <span id="fill-feedback" class="hidden text-xs font-semibold"></span>
+        </div>
+      </div>
+
+      <!-- Bài tập 3: DỰ ĐOÁN GIÁ TRỊ BIẾN -->
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+        <h4 class="font-bold text-slate-900 text-xs md:text-sm flex items-center gap-1.5">
+          <i class="ph-bold ph-eye text-emerald-600"></i> Bài tập 3: Dự đoán giá trị biến sau phép gán đồng thời
+        </h4>
+        <p class="text-xs text-slate-600">Quan sát đoạn lệnh sau trong Python và chọn kết quả mà biến a và b nhận được:</p>
+        
+        <div class="p-3 rounded-xl bg-slate-900 font-mono text-xs text-emerald-400">
+          <div>a, b = 2, 3</div>
+          <div>a, b = a + b, a - b</div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-2 text-xs">
+          <label class="p-2.5 bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 cursor-pointer flex items-center gap-2">
+            <input type="radio" name="predict_q" value="A">
+            <span>A. a = 5 và b = 1</span>
+          </label>
+          <label class="p-2.5 bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 cursor-pointer flex items-center gap-2">
+            <input type="radio" name="predict_q" value="B">
+            <span>B. a = 5 và b = -1</span>
+          </label>
+          <label class="p-2.5 bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 cursor-pointer flex items-center gap-2">
+            <input type="radio" name="predict_q" value="C">
+            <span>C. a = 2 và b = 3</span>
+          </label>
+          <label class="p-2.5 bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 cursor-pointer flex items-center gap-2">
+            <input type="radio" name="predict_q" value="D">
+            <span>D. Báo lỗi do không thể gán đồng thời</span>
+          </label>
+        </div>
+
+        <div class="pt-2 flex items-center gap-3">
+          <button onclick="checkPredict()" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition">
+            Kiểm tra đáp án
+          </button>
+          <span id="predict_fb" class="hidden text-xs font-semibold"></span>
+        </div>
+      </div>
+
+      <div class="text-right border-t pt-4">
+        <button onclick="toggleSectionDone('sec-luyentap')" class="btn-mark px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-slate-100 hover:bg-emerald-600 hover:text-white transition flex items-center gap-1.5 ml-auto">
+          <i class="ph-bold ph-check-circle text-base"></i> <span>Đánh dấu đã xem</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. VẬN DỤNG -->
+    <section id="sec-vandung" class="study-card bg-white border-2 border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm transition-all duration-300">
+      <div class="flex items-center justify-between mb-5 border-b pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-xl">
+            <i class="ph-bold ph-compass"></i>
+          </div>
+          <div>
+            <h2 class="text-lg md:text-xl font-bold text-slate-900">5. Vận dụng thực tế</h2>
+            <p class="text-xs text-slate-500">Bài toán thực tế quy đổi số giây ra ngày, giờ, phút, giây</p>
+          </div>
+        </div>
+        <span class="status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full flex items-center gap-1">
+          <i class="ph-bold ph-check"></i> Đã xem
+        </span>
+      </div>
+
+      <div class="bg-gradient-to-r from-teal-50 to-emerald-50 border border-teal-200 rounded-2xl p-5 mb-5 text-xs md:text-sm text-slate-700 space-y-3">
+        <h4 class="font-bold text-teal-900 text-sm flex items-center gap-1.5">
+          <i class="ph-bold ph-clock"></i> Bài toán quy đổi thời gian thực tế (SBT Bài 17.12)
+        </h4>
+        <p>Cho tổng số giây <code>ss = 684500</code>. Em hãy viết chương trình Python tính và in ra số <strong>ngày</strong>, <strong>giờ</strong>, <strong>phút</strong>, <strong>giây</strong> tương ứng.</p>
+        <p class="text-slate-500"><em>Gợi ý: 1 ngày = 86400 giây; 1 giờ = 3600 giây; 1 phút = 60 giây. Sử dụng các phép toán <code>//</code> (chia lấy phần nguyên) và <code>%</code> (chia lấy phần dư).</em></p>
+      </div>
+
+      <div class="space-y-3">
+        <label class="block text-xs font-bold text-slate-700">Khung viết mã nguồn của em:</label>
+        <textarea id="app-code-input" rows="6" class="w-full bg-slate-900 text-emerald-400 p-3 rounded-xl font-mono text-xs border border-slate-700 focus:outline-none focus:border-emerald-500" placeholder="# Viết code Python quy đổi thời gian tại đây...
+ss = 684500
+songay = ss // 86400
+..."></textarea>
+        
+        <div class="flex items-center gap-2">
+          <button onclick="toggleAnswerApp()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-lightbulb"></i> Xem code mẫu tham khảo & Đáp án
+          </button>
+        </div>
+
+        <div id="app-solution" class="hidden p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-2 border border-slate-800">
+          <div class="text-amber-400 font-bold"># CHƯƠNG TRÌNH PYTHON MẪU THAM KHẢO (ĐÁP ÁN SBT TÁC GIẢ):</div>
+          <div class="text-slate-300">
+            ss = 684500<br>
+            songay = ss // 86400<br>
+            sogiay = ss % 86400<br>
+            sogio = sogiay // 3600<br>
+            sogiay = sogiay % 3600<br>
+            sophut = sogiay // 60<br>
+            sogiay = sogiay % 60<br><br>
+            print(ss, "giây =", songay, "ngày", sogio, "giờ", sophut, "phút", sogiay, "giây")
+          </div>
+          <div class="text-emerald-400 pt-2 border-t border-slate-800">
+            Output hiển thị: 684500 giây = 7 ngày 22 giờ 8 phút 20 giây
+          </div>
+        </div>
+      </div>
+
+      <div class="text-right border-t pt-4 mt-6">
+        <button onclick="toggleSectionDone('sec-vandung')" class="btn-mark px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-slate-100 hover:bg-emerald-600 hover:text-white transition flex items-center gap-1.5 ml-auto">
+          <i class="ph-bold ph-check-circle text-base"></i> <span>Đánh dấu đã xem</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. TÓM TẮT CỐT LÕI -->
+    <section id="sec-tomtat" class="study-card bg-white border-2 border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm transition-all duration-300">
+      <div class="flex items-center justify-between mb-5 border-b pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xl">
+            <i class="ph-bold ph-bookmarks"></i>
+          </div>
+          <div>
+            <h2 class="text-lg md:text-xl font-bold text-slate-900">6. Tóm tắt nội dung cốt lõi</h2>
+            <p class="text-xs text-slate-500">Bảng ghi nhớ nhanh các điểm kiến thức trọng tâm của Bài 17</p>
+          </div>
+        </div>
+        <span class="status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full flex items-center gap-1">
+          <i class="ph-bold ph-check"></i> Đã xem
+        </span>
+      </div>
+
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-xs text-left border-collapse border border-slate-200 rounded-xl">
+          <thead class="bg-emerald-800 text-white">
+            <tr>
+              <th class="p-3 border border-emerald-700 w-1/4">Khái niệm cốt lõi</th>
+              <th class="p-3 border border-emerald-700">Nội dung then chốt cần ghi nhớ</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-bold text-slate-900 border border-slate-200">Biến (Variable)</td>
+              <td class="p-3 text-slate-700 border border-slate-200">Vùng nhớ được đặt tên dùng để lưu trữ dữ liệu; giá trị có thể thay đổi trong quá trình chạy.</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-bold text-slate-900 border border-slate-200">Quy tắc tên biến</td>
+              <td class="p-3 text-slate-700 border border-slate-200">Chỉ gồm chữ cái, chữ số và dấu <code>_</code>; không bắt đầu bằng số; không chứa dấu cách; không trùng từ khóa chuẩn. Phân biệt hoa thường.</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-bold text-slate-900 border border-slate-200">Câu lệnh gán</td>
+              <td class="p-3 text-slate-700 border border-slate-200"><code>&lt;tên biến&gt; = &lt;biểu thức&gt;</code>. Tính toán biểu thức vế phải rồi nạp vào biến ở vế trái.</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-bold text-slate-900 border border-slate-200">Gán đồng thời</td>
+              <td class="p-3 text-slate-700 border border-slate-200">Gán nhiều biến cùng lúc: <code>x, y = 5, 10</code>. Hoán đổi giá trị tức thời: <code>x, y = y, x</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex items-center justify-between border-t pt-4">
+        <a href="../../mindmaps/lop-10/bai-17.md" target="_blank" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1.5">
+          <i class="ph-bold ph-tree-structure text-base"></i> Mở Sơ đồ tư duy Bài 17 (Mermaid Mindmap)
+        </a>
+        <button onclick="toggleSectionDone('sec-tomtat')" class="btn-mark px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-slate-100 hover:bg-emerald-600 hover:text-white transition flex items-center gap-1.5">
+          <i class="ph-bold ph-check-circle text-base"></i> <span>Đánh dấu đã xem</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. HỆ THỐNG ĐÁNH GIÁ MA TRẬN (3 DẠNG) -->
+    <section id="sec-danhgia" class="study-card bg-white border-2 border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm transition-all duration-300">
+      <div class="flex items-center justify-between mb-5 border-b pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xl">
+            <i class="ph-bold ph-exam"></i>
+          </div>
+          <div>
+            <h2 class="text-lg md:text-xl font-bold text-slate-900">7. Hệ thống đánh giá ma trận 3 dạng câu hỏi mới</h2>
+            <p class="text-xs text-slate-500">Chuẩn cấu trúc định dạng đề thi trắc nghiệm Bộ GD&ĐT</p>
+          </div>
+        </div>
+        <span class="status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full flex items-center gap-1">
+          <i class="ph-bold ph-check"></i> Đã xem
+        </span>
+      </div>
+
+      <!-- DẠNG 1: TRẮC NGHIỆM 4 LỰA CHỌN -->
+      <div class="space-y-6 mb-8">
+        <div class="flex items-center justify-between border-b pb-2">
+          <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">1</span>
+            Dạng 1: Trắc nghiệm 4 lựa chọn (Chọn 1 đáp án đúng nhất)
+          </h3>
+          <span id="d1-score" class="text-xs font-bold text-emerald-700">Điểm: 0/4</span>
+        </div>
+
+        <!-- Câu 1 -->
+        <div class="space-y-2 text-xs md:text-sm">
+          <p class="font-semibold text-slate-900">Câu 1. Trong các tên biến sau đây, tên biến nào là KHÔNG hợp lệ trong Python?</p>
+          <div class="grid sm:grid-cols-2 gap-2 text-xs">
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q1" value="A">
+              <span>A. _tong_diem</span>
+            </label>
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q1" value="B">
+              <span>B. diem_toan_1</span>
+            </label>
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q1" value="C">
+              <span>C. 1_ngay_hoc</span>
+            </label>
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q1" value="D">
+              <span>D. chieuDai</span>
+            </label>
+          </div>
+          <div id="d1_q1_fb" class="hidden text-xs"></div>
+        </div>
+
+        <!-- Câu 2 -->
+        <div class="space-y-2 text-xs md:text-sm">
+          <p class="font-semibold text-slate-900">Câu 2. Sau khi thực hiện lệnh: <code>c = 15 / 3</code>, biến <code>c</code> có giá trị và kiểu dữ liệu gì?</p>
+          <div class="grid sm:grid-cols-2 gap-2 text-xs">
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q2" value="A">
+              <span>A. Giá trị 5, kiểu số nguyên (int)</span>
+            </label>
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q2" value="B">
+              <span>B. Giá trị 5.0, kiểu số thực (float)</span>
+            </label>
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q2" value="C">
+              <span>C. Giá trị "5", kiểu xâu (str)</span>
+            </label>
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q2" value="D">
+              <span>D. Báo lỗi cú pháp</span>
+            </label>
+          </div>
+          <div id="d1_q2_fb" class="hidden text-xs"></div>
+        </div>
+
+        <!-- Câu 3 -->
+        <div class="space-y-2 text-xs md:text-sm">
+          <p class="font-semibold text-slate-900">Câu 3. Cú pháp nào sau đây dùng để hoán đổi giá trị 2 biến a và b tức thời trong Python?</p>
+          <div class="grid sm:grid-cols-2 gap-2 text-xs">
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q3" value="A">
+              <span>A. a, b = b, a</span>
+            </label>
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q3" value="B">
+              <span>B. a = b; b = a</span>
+            </label>
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q3" value="C">
+              <span>C. swap(a, b)</span>
+            </label>
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q3" value="D">
+              <span>D. a == b</span>
+            </label>
+          </div>
+          <div id="d1_q3_fb" class="hidden text-xs"></div>
+        </div>
+
+        <!-- Câu 4 -->
+        <div class="space-y-2 text-xs md:text-sm">
+          <p class="font-semibold text-slate-900">Câu 4. Hàm nào sau đây trong Python dùng để kiểm tra kiểu dữ liệu của biến?</p>
+          <div class="grid sm:grid-cols-2 gap-2 text-xs">
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q4" value="A">
+              <span>A. check()</span>
+            </label>
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q4" value="B">
+              <span>B. typeof()</span>
+            </label>
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q4" value="C">
+              <span>C. type()</span>
+            </label>
+            <label class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center gap-2">
+              <input type="radio" name="d1_q4" value="D">
+              <span>D. datatype()</span>
+            </label>
+          </div>
+          <div id="d1_q4_fb" class="hidden text-xs"></div>
+        </div>
+
+        <button onclick="gradeD1()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+          <i class="ph-bold ph-check"></i> Chấm điểm Dạng 1
+        </button>
+      </div>
+
+      <!-- DẠNG 2: ĐÚNG / SAI ĐA Ý -->
+      <div class="space-y-4 mb-8 border-t pt-6">
+        <div class="flex items-center justify-between border-b pb-2">
+          <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">2</span>
+            Dạng 2: Trắc nghiệm Đúng / Sai (Quy chuẩn điểm: 1 ý: 0.1đ | 2 ý: 0.25đ | 3 ý: 0.5đ | 4 ý: 1.0đ)
+          </h3>
+          <span id="d2-score" class="text-xs font-bold text-emerald-700">Điểm: 0 điểm</span>
+        </div>
+
+        <p class="text-xs md:text-sm font-semibold text-slate-900">
+          Câu 1. Xét các nhận định sau đây về biến và câu lệnh gán trong Python:
+        </p>
+
+        <div class="space-y-2 text-xs">
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>a) Trong Python, ta có thể đặt tên biến có dấu cách nếu đặt trong cặp dấu nháy kép.</span>
+            <div class="flex items-center gap-3">
+              <label class="flex items-center gap-1 cursor-pointer font-bold text-emerald-700">
+                <input type="radio" name="d2_q1_a" value="D"> Đúng
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer font-bold text-rose-700">
+                <input type="radio" name="d2_q1_a" value="S"> Sai
+              </label>
+            </div>
+          </div>
+
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>b) Cú pháp câu lệnh gán <tên biến> = <biểu thức> sẽ tính vế phải trước rồi mới nạp vào biến ở vế trái.</span>
+            <div class="flex items-center gap-3">
+              <label class="flex items-center gap-1 cursor-pointer font-bold text-emerald-700">
+                <input type="radio" name="d2_q1_b" value="D"> Đúng
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer font-bold text-rose-700">
+                <input type="radio" name="d2_q1_b" value="S"> Sai
+              </label>
+            </div>
+          </div>
+
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>c) Phép gán x = y sau đó y = x sẽ giúp hoán đổi thành công giá trị của 2 biến x và y.</span>
+            <div class="flex items-center gap-3">
+              <label class="flex items-center gap-1 cursor-pointer font-bold text-emerald-700">
+                <input type="radio" name="d2_q1_c" value="D"> Đúng
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer font-bold text-rose-700">
+                <input type="radio" name="d2_q1_c" value="S"> Sai
+              </label>
+            </div>
+          </div>
+
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>d) Biến trong Python tự động nhận kiểu dữ liệu tương ứng với giá trị được gán cho nó.</span>
+            <div class="flex items-center gap-3">
+              <label class="flex items-center gap-1 cursor-pointer font-bold text-emerald-700">
+                <input type="radio" name="d2_q1_d" value="D"> Đúng
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer font-bold text-rose-700">
+                <input type="radio" name="d2_q1_d" value="S"> Sai
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center gap-3">
+          <button onclick="gradeD2()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-check"></i> Chấm điểm Dạng 2
+          </button>
+          <div id="d2_q1_fb" class="hidden text-xs"></div>
+        </div>
+      </div>
+
+      <!-- DẠNG 3: TRẢ LỜI NGẮN / PHÂN TÍCH LỖI -->
+      <div class="space-y-4 border-t pt-6">
+        <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">3</span>
+          Dạng 3: Câu hỏi tự luận ngắn / Phân tích lỗi chương trình
+        </h3>
+        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs md:text-sm">
+          <p class="font-semibold text-slate-900">
+            Câu hỏi: Một học sinh viết dòng lệnh <code>b = a * 2</code> ở ngay đầu chương trình (chưa hề có lệnh gán cho biến a ở phía trên). Python sẽ thông báo lỗi gì và tại sao?
+          </p>
+          <textarea id="d3_text" rows="3" class="w-full p-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-emerald-600" placeholder="Nhập câu trả lời của em..."></textarea>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleD3Answer()" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition">
+              Xem đáp án & Tiêu chí chấm
+            </button>
+          </div>
+          <div id="d3_answer" class="hidden p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-900 space-y-1">
+            <strong>Gợi ý đáp án:</strong>
+            <p>Python sẽ báo lỗi <code>NameError: name 'a' is not defined</code> vì biến <code>a</code> xuất hiện ở vế phải của phép toán nhưng trước đó chưa hề được khởi tạo hay gán bất kỳ giá trị nào trong bộ nhớ.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-right border-t pt-4 mt-6">
+        <button onclick="toggleSectionDone('sec-danhgia')" class="btn-mark px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-slate-100 hover:bg-emerald-600 hover:text-white transition flex items-center gap-1.5 ml-auto">
+          <i class="ph-bold ph-check-circle text-base"></i> <span>Đánh dấu đã xem</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. BÀI TẬP VỀ NHÀ (SÁCH BÀI TẬP - SBT) -->
+    <section id="sec-sbt" class="study-card bg-white border-2 border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm transition-all duration-300">
+      <div class="flex items-center justify-between mb-5 border-b pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-xl">
+            <i class="ph-bold ph-notebook"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg md:text-xl font-bold text-slate-900">8. Bài tập về nhà (Sách bài tập - SBT)</h2>
+              <span class="bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-orange-200">SBT KNTT 10 • Trang 36-37</span>
+            </div>
+            <p class="text-xs text-slate-500">Đầy đủ 12 bài tập trong SBT. Bấm vào nút "Xem gợi ý & Đáp án tác giả" để đối chiếu lời giải</p>
+          </div>
+        </div>
+        <span class="status-badge hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full flex items-center gap-1">
+          <i class="ph-bold ph-check"></i> Đã xem
+        </span>
+      </div>
+
+      <div class="space-y-6">
+
+        <!-- Bài 17.1 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-slate-900">Bài 17.1 (Trắc nghiệm): Các tên biến nào dưới đây là hợp lệ trong Python?</span>
+            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">SBT Trang 36</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+            <div class="p-2 bg-white rounded border border-slate-200">A. L234</div>
+            <div class="p-2 bg-white rounded border border-slate-200">B. L234T</div>
+            <div class="p-2 bg-white rounded border border-slate-200">C. 1xY</div>
+            <div class="p-2 bg-white rounded border border-slate-200">D. xY 1</div>
+            <div class="p-2 bg-white rounded border border-slate-200">E. xy-a</div>
+            <div class="p-2 bg-white rounded border border-slate-200">F. Ha_Noi</div>
+            <div class="p-2 bg-white rounded border border-slate-200">G. Ha1x2Noi</div>
+          </div>
+          <button onclick="toggleSbtAnswer('sbt_ans_1')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-key"></i> <span>Xem gợi ý / Đáp án tác giả</span>
+          </button>
+          <div id="sbt_ans_1" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs space-y-1">
+            <strong>Đáp án tác giả viết sách (Trang 102):</strong>
+            <p><strong>17.1. Các tên biến hợp lệ là: A, B, D, F, G.</strong></p>
+            <p class="text-slate-600">• Trường hợp C không hợp lệ vì tên biến không được bắt đầu bằng chữ số (1xY).<br>• Trường hợp E không hợp lệ vì tên biến chứa kí tự đặc biệt "-" (dấu trừ).</p>
+          </div>
+        </div>
+
+        <!-- Bài 17.2 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-slate-900">Bài 17.2: Em hãy cho biết kiểu dữ liệu và giá trị của biến c trong các câu lệnh sau:</span>
+            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">SBT Trang 36</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2 text-xs font-mono">
+            <div class="p-2 bg-white rounded border border-slate-200">a) &gt;&gt;&gt; a = 5.5; b = 4; c = a - b</div>
+            <div class="p-2 bg-white rounded border border-slate-200">b) &gt;&gt;&gt; a = 5; b = 4; c = a - b</div>
+            <div class="p-2 bg-white rounded border border-slate-200">c) &gt;&gt;&gt; a = 2.5; b = 4; c = a*b</div>
+            <div class="p-2 bg-white rounded border border-slate-200">d) &gt;&gt;&gt; a = 2; b = 4; c = b/a</div>
+          </div>
+          <button onclick="toggleSbtAnswer('sbt_ans_2')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-key"></i> <span>Xem gợi ý / Đáp án tác giả</span>
+          </button>
+          <div id="sbt_ans_2" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs space-y-1">
+            <strong>Đáp án tác giả viết sách (Trang 102):</strong>
+            <p><strong>a)</strong> c = 1.5 (kiểu số thực - float).</p>
+            <p><strong>b)</strong> c = 1 (kiểu số nguyên - int).</p>
+            <p><strong>c)</strong> c = 10 (kiểu số thực - float: 2.5 * 4 = 10.0).</p>
+            <p><strong>d)</strong> c = 2 (kiểu số thực - float: 4 / 2 = 2.0).</p>
+          </div>
+        </div>
+
+        <!-- Bài 17.3 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-slate-900">Bài 17.3: Sau các lệnh dưới đây, các biến a, b nhận giá trị bao nhiêu?</span>
+            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">SBT Trang 36</span>
+          </div>
+          <div class="p-2.5 bg-slate-900 text-emerald-400 font-mono text-xs rounded-lg">
+            &gt;&gt;&gt; a, b = 2, 3<br>
+            &gt;&gt;&gt; a, b = a + b, a - b
+          </div>
+          <button onclick="toggleSbtAnswer('sbt_ans_3')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-key"></i> <span>Xem gợi ý / Đáp án tác giả</span>
+          </button>
+          <div id="sbt_ans_3" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
+            <strong>Đáp án tác giả viết sách (Trang 102):</strong>
+            <p class="mt-1"><strong>17.3. a = 5, b = -1.</strong> (Giải thích: vế phải tính 2 + 3 = 5 và 2 - 3 = -1 rồi gán đồng thời cho a và b).</p>
+          </div>
+        </div>
+
+        <!-- Bài 17.4 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-slate-900">Bài 17.4: Sau các lệnh dưới đây các biến a, b có giá trị như thế nào?</span>
+            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">SBT Trang 36</span>
+          </div>
+          <div class="p-2.5 bg-slate-900 text-emerald-400 font-mono text-xs rounded-lg">
+            &gt;&gt;&gt; a, b = 2, "OK"<br>
+            &gt;&gt;&gt; a, b = 3*a, a*b
+          </div>
+          <button onclick="toggleSbtAnswer('sbt_ans_4')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-key"></i> <span>Xem gợi ý / Đáp án tác giả</span>
+          </button>
+          <div id="sbt_ans_4" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
+            <strong>Đáp án tác giả viết sách (Trang 102):</strong>
+            <p class="mt-1"><strong>17.4. Giá trị của a, b tương ứng là 6 và 'OKOK'.</strong> (Giải thích: 3*a = 3*2 = 6; a*b = 2 * 'OK' = 'OKOK').</p>
+          </div>
+        </div>
+
+        <!-- Bài 17.5 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-slate-900">Bài 17.5: Sau các lệnh dưới đây các biến a, b có giá trị như thế nào?</span>
+            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">SBT Trang 36</span>
+          </div>
+          <div class="p-2.5 bg-slate-900 text-emerald-400 font-mono text-xs rounded-lg">
+            &gt;&gt;&gt; a, b = 2, "OK"<br>
+            &gt;&gt;&gt; a = 2*a<br>
+            &gt;&gt;&gt; b = a*b
+          </div>
+          <button onclick="toggleSbtAnswer('sbt_ans_5')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-key"></i> <span>Xem gợi ý / Đáp án tác giả</span>
+          </button>
+          <div id="sbt_ans_5" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
+            <strong>Đáp án tác giả viết sách (Trang 102):</strong>
+            <p class="mt-1"><strong>17.5. Giá trị của a, b tương ứng là 4 và 'OKOKOKOK'.</strong> (Giải thích: a được nhân 2 thành 4, sau đó b = 4 * 'OK' = 'OKOKOKOK').</p>
+          </div>
+        </div>
+
+        <!-- Bài 17.6 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-slate-900">Bài 17.6: Viết lệnh gán x = 2, y = 3.1 rồi tính giá trị biểu thức: [(x^2 + y^2 - xy)(x^2 + y^2 - 2y)]^0.5</span>
+            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">SBT Trang 36</span>
+          </div>
+          <button onclick="toggleSbtAnswer('sbt_ans_6')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-key"></i> <span>Xem gợi ý / Đáp án tác giả</span>
+          </button>
+          <div id="sbt_ans_6" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-mono space-y-1">
+            <strong class="font-sans">Đáp án tác giả viết sách (Trang 102):</strong>
+            <div>&gt;&gt;&gt; x, y = 2, 3.1</div>
+            <div>&gt;&gt;&gt; z = x*x + y*y</div>
+            <div>&gt;&gt;&gt; ((z - x*y)*(z - 2*y))**0.5</div>
+          </div>
+        </div>
+
+        <!-- Bài 17.7 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-slate-900">Bài 17.7: Viết câu lệnh tính số tiền (sotien) thanh toán khi mua thiệp mừng năm mới (soluong) với đơn giá dongia đồng.</span>
+            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">SBT Trang 37</span>
+          </div>
+          <button onclick="toggleSbtAnswer('sbt_ans_7')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-key"></i> <span>Xem gợi ý / Đáp án tác giả</span>
+          </button>
+          <div id="sbt_ans_7" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-mono">
+            <strong class="font-sans">Đáp án tác giả viết sách (Trang 102):</strong>
+            <div class="mt-1">sotien = dongia * soluong</div>
+          </div>
+        </div>
+
+        <!-- Bài 17.8 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-slate-900">Bài 17.8: Giả sử đơn giá 1 thiệp là 8500 đồng, mua 15 thiệp. Viết các lệnh Python tính và in số tiền ra màn hình.</span>
+            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">SBT Trang 37</span>
+          </div>
+          <button onclick="toggleSbtAnswer('sbt_ans_8')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-key"></i> <span>Xem gợi ý / Đáp án tác giả</span>
+          </button>
+          <div id="sbt_ans_8" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-mono space-y-1">
+            <strong class="font-sans">Đáp án tác giả viết sách (Trang 102):</strong>
+            <div>dongia = 8500</div>
+            <div>soluong = 15</div>
+            <div>sotien = dongia * soluong</div>
+            <div>print("Số tiền cần thanh toán: ", sotien, "đồng")</div>
+          </div>
+        </div>
+
+        <!-- Bài 17.9 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-slate-900">Bài 17.9: Bạn Bắc viết: S = (a+b)*h/2; Bạn Nam viết: S_hinhthang = (day_tren + day_duoi)*chieucao/2. Cô giáo khuyến cáo nên viết như Nam. Vì sao?</span>
+            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">SBT Trang 37</span>
+          </div>
+          <button onclick="toggleSbtAnswer('sbt_ans_9')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-key"></i> <span>Xem gợi ý / Đáp án tác giả</span>
+          </button>
+          <div id="sbt_ans_9" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
+            <strong>Đáp án tác giả viết sách (Trang 102):</strong>
+            <p class="mt-1">Trong lập trình nói chung, người ta thường khuyến cáo đặt tên biến sát với ý nghĩa, tác dụng của nó để giúp việc đọc hiểu chương trình dễ dàng hơn (nếu dùng được tiếng Anh thì càng tốt, ví dụ đáy trên/đáy dưới có thể thay bằng <code>top_base / bottom_base</code>).</p>
+          </div>
+        </div>
+
+        <!-- Bài 17.10 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-slate-900">Bài 17.10: Hãy xác định các lỗi có thể có trong đoạn chương trình sau:</span>
+            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">SBT Trang 37</span>
+          </div>
+          <div class="p-2.5 bg-slate-900 text-emerald-400 font-mono text-xs rounded-lg">
+            1: a = 2.5<br>
+            2: b = a*b<br>
+            3: b = 3<br>
+            4: c = "a*b"<br>
+            5: a = a - b*c
+          </div>
+          <button onclick="toggleSbtAnswer('sbt_ans_10')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-key"></i> <span>Xem gợi ý / Đáp án tác giả</span>
+          </button>
+          <div id="sbt_ans_10" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs space-y-1">
+            <strong>Đáp án tác giả viết sách (Trang 103):</strong>
+            <p>• <strong>Câu lệnh 2 sai:</strong> Vì giá trị biến <code>b</code> ở vế bên phải chưa xác định (NameError).</p>
+            <p>• <strong>Câu lệnh thứ 5 sai:</strong> Vì vế bên phải biến <code>c</code> là dữ liệu kiểu xâu kí tự nên không thể tham gia trong phép toán số học trừ/nhân với biến <code>b</code> là kiểu số thực.</p>
+          </div>
+        </div>
+
+        <!-- Bài 17.11 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-slate-900">Bài 17.11: Đổi giá trị 2 biến x và y: Bình viết (x = y; y = x), An viết (z = x; x = y; y = z). Bạn nào đúng, bạn nào sai?</span>
+            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">SBT Trang 37</span>
+          </div>
+          <button onclick="toggleSbtAnswer('sbt_ans_11')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-key"></i> <span>Xem gợi ý / Đáp án tác giả</span>
+          </button>
+          <div id="sbt_ans_11" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs space-y-1">
+            <strong>Đáp án tác giả viết sách (Trang 103):</strong>
+            <p><strong>Bình sai, An đúng.</strong></p>
+            <p class="text-slate-600">Sau câu lệnh thứ nhất, giá trị của biến x trong chương trình của Bình bằng giá trị của biến y và do vậy chương trình của Bình cho kết quả cả hai biến x, y cùng có giá trị bằng giá trị biến y được cho từ trước. Trong chương trình của An, sau câu lệnh thứ nhất giá trị của x được lưu lại bằng biến z, sau khi thực hiện câu lệnh thứ hai giá trị của biến y được gán cho biến x; câu lệnh thứ ba trong chương trình của An gán giá trị của biến z (chính là giá trị của x đã được xác định từ trước).</p>
+            <p class="font-bold text-emerald-800">Lưu ý: Trong Python có thể sử dụng câu lệnh gán đồng thời sau để đổi giá trị của hai biến x, y cho trước: <code>x, y = y, x</code>.</p>
+          </div>
+        </div>
+
+        <!-- Bài 17.12 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-slate-900">Bài 17.12: Viết chương trình đổi số giây ss = 684500 sang số ngày, giờ, phút, giây, in kết quả ra màn hình.</span>
+            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">SBT Trang 37</span>
+          </div>
+          <button onclick="toggleSbtAnswer('sbt_ans_12')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-bold ph-key"></i> <span>Xem gợi ý / Đáp án tác giả</span>
+          </button>
+          <div id="sbt_ans_12" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs space-y-1">
+            <strong>Đáp án tác giả viết sách (Trang 103):</strong>
+            <p>Dễ dàng thấy rằng 1 ngày = 86 400 giây; 1 giờ = 3 600 giây; 1 phút = 60 giây. Do vậy, chương trình có thể viết như sau:</p>
+            <pre class="p-2.5 bg-slate-900 text-emerald-400 font-mono rounded mt-1 overflow-x-auto">ss = 684500
+songay = ss // 86400
+sogiay = ss % 86400
+sogio = sogiay // 3600
+sogiay = sogiay % 3600
+sophut = sogiay // 60
+sogiay = sogiay % 60
+print(ss, "giây =", songay, "ngày", sogio, "giờ", sophut, "phút", sogiay, "giây")</pre>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-right border-t pt-4 mt-6">
+        <button onclick="toggleSectionDone('sec-sbt')" class="btn-mark px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-slate-100 hover:bg-emerald-600 hover:text-white transition flex items-center gap-1.5 ml-auto">
+          <i class="ph-bold ph-check-circle text-base"></i> <span>Đánh dấu đã xem</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER TRANG WEB -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-8 mt-12 border-t border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">👨‍🏫</span>
+        <span class="font-bold text-slate-200">VietTeach - Nền tảng học liệu Tin học GDPT 2018</span>
+      </div>
+      <div>
+        Phát triển môn Tin học 10 (Bộ sách Kết nối tri thức với cuộc sống) • Chủ đề 5: Lập trình Python
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT XỬ LÝ TƯƠNG TÁC TOÀN BÀI -->
+  <script>
+    // 1. Quản lý trạng thái hoàn thành và thanh tiến độ (8 mục)
+    const completedSections = new Set();
+    const totalSections = 8;
+
+    function toggleSectionDone(secId) {
+      const section = document.getElementById(secId);
+      const btn = section.querySelector('.btn-mark');
+      const badge = section.querySelector('.status-badge');
+
+      if (completedSections.has(secId)) {
+        completedSections.delete(secId);
+        section.classList.remove('section-completed');
+        if (badge) badge.classList.add('hidden');
+        if (btn) {
+          btn.innerHTML = '<i class="ph-bold ph-check-circle text-base"></i> <span>Đánh dấu đã xem</span>';
+          btn.classList.remove('bg-emerald-600', 'text-white');
+          btn.classList.add('bg-slate-100', 'text-slate-700');
+        }
+      } else {
+        completedSections.add(secId);
+        section.classList.add('section-completed');
+        if (badge) badge.classList.remove('hidden');
+        if (btn) {
+          btn.innerHTML = '<i class="ph-bold ph-check text-base"></i> <span>Đã hoàn thành</span>';
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+          btn.classList.add('bg-emerald-600', 'text-white');
+        }
+      }
+
+      const percent = Math.round((completedSections.size / totalSections) * 100);
+      document.getElementById('progress-bar').style.width = percent + '%';
+      document.getElementById('progress-text').textContent = percent + '%';
+    }
+
+    // 2. Chấm điểm Khởi động
+    function checkWarmup() {
+      const sel = document.querySelector('input[name="warmup_q"]:checked');
+      const fb = document.getElementById('warmup_fb');
+      fb.classList.remove('hidden');
+      if (sel && sel.value === 'B') {
+        fb.className = "text-xs font-bold text-emerald-700";
+        fb.innerHTML = "✅ Chính xác! Biến (Variable) chính là công cụ sinh ra để lưu trữ các dữ liệu có thể thay đổi.";
+      } else {
+        fb.className = "text-xs font-bold text-rose-600";
+        fb.innerHTML = "❌ Chưa chính xác. Đáp án đúng là B (Sử dụng Biến).";
+      }
+    }
+
+    // 3. Trình giả lập Python Shell
+    const simTerminal = document.getElementById('sim-terminal');
+    const simInput = document.getElementById('sim-input');
+
+    if (simInput) {
+      simInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') runSimCommand();
+      });
+    }
+
+    function insertSample(cmd) {
+      simInput.value = cmd;
+      runSimCommand();
+    }
+
+    function clearTerminal() {
+      simTerminal.innerHTML = '<div class="text-slate-500">Python 3.10.8 Shell (Terminal cleared). Type commands below:</div>';
+    }
+
+    function runSimCommand() {
+      const cmd = simInput.value.trim();
+      if (!cmd) return;
+
+      const cmdLine = document.createElement('div');
+      cmdLine.className = 'text-emerald-400 font-mono';
+      cmdLine.textContent = '>>> ' + cmd;
+      simTerminal.appendChild(cmdLine);
+
+      const outLine = document.createElement('div');
+      outLine.className = 'text-slate-100 pl-4 font-mono';
+
+      try {
+        if (cmd.includes('print(')) {
+          const match = cmd.match(/print\((.*)\)/);
+          if (match) {
+            outLine.textContent = match[1].replace(/["']/g, '');
+          }
+        } else {
+          outLine.textContent = 'VietTeach Simulated Execution: OK';
+        }
+      } catch (err) {
+        outLine.className = 'text-rose-400 pl-4 font-mono';
+        outLine.textContent = 'SyntaxError';
+      }
+
+      simTerminal.appendChild(outLine);
+      simTerminal.scrollTop = simTerminal.scrollHeight;
+      simInput.value = '';
+    }
+
+    // 4. Ghép cặp Nối cột
+    let selectedLeft = null;
+    let pairedCount = 0;
+    const totalPairs = 5;
+
+    document.querySelectorAll('.match-left').forEach(el => {
+      el.addEventListener('click', () => {
+        if (el.classList.contains('match-paired')) return;
+        document.querySelectorAll('.match-left').forEach(l => l.classList.remove('match-selected'));
+        el.classList.add('match-selected');
+        selectedLeft = el.getAttribute('data-id');
+      });
+    });
+
+    document.querySelectorAll('.match-right').forEach(el => {
+      el.addEventListener('click', () => {
+        if (el.classList.contains('match-paired') || !selectedLeft) return;
+        const rightId = el.getAttribute('data-id');
+        const leftEl = document.querySelector(`.match-left[data-id="${selectedLeft}"]`);
+        const fb = document.getElementById('match-feedback');
+
+        if (selectedLeft === rightId) {
+          leftEl.classList.remove('match-selected');
+          leftEl.classList.add('match-paired');
+          leftEl.innerHTML += ' <i class="ph-bold ph-check text-white"></i>';
+          el.classList.add('match-paired');
+          el.innerHTML = '<i class="ph-bold ph-check text-white mr-1.5"></i> ' + el.innerHTML;
+          pairedCount++;
+          document.getElementById('match-score').textContent = `${pairedCount}/${totalPairs} Cặp`;
+          selectedLeft = null;
+
+          if (pairedCount === totalPairs) {
+            fb.classList.remove('hidden');
+            fb.className = "p-3 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300";
+            fb.innerHTML = "🎉 Tuyệt vời! Bạn đã ghép nối chính xác 100% tất cả các khái niệm về Biến!";
+          }
+        } else {
+          fb.classList.remove('hidden');
+          fb.className = "p-3 rounded-xl text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300";
+          fb.innerHTML = "❌ Chưa chính xác, hãy đọc kĩ lại định nghĩa và thử lại nhé!";
+          setTimeout(() => fb.classList.add('hidden'), 2500);
+        }
+      });
+    });
+
+    // 5. Kiểm tra điền từ khuyết
+    function checkFillBlanks() {
+      const inputs = document.querySelectorAll('.blank-input');
+      let allCorrect = true;
+      inputs.forEach(inp => {
+        const val = inp.value.trim().toLowerCase();
+        const expected = inp.getAttribute('data-ans').trim().toLowerCase();
+        if (val === expected) {
+          inp.classList.remove('blank-wrong');
+          inp.classList.add('blank-correct');
+        } else {
+          inp.classList.remove('blank-correct');
+          inp.classList.add('blank-wrong');
+          allCorrect = false;
+        }
+      });
+      const fb = document.getElementById('fill-feedback');
+      fb.classList.remove('hidden');
+      if (allCorrect) {
+        fb.className = "text-xs font-bold text-emerald-700";
+        fb.textContent = "🎉 Hoàn hảo! Bạn đã điền chính xác tất cả các từ khóa!";
+      } else {
+        fb.className = "text-xs font-bold text-rose-600";
+        fb.textContent = "❌ Có từ chưa chính xác. Bạn hãy kiểm tra lại nhé!";
+      }
+    }
+
+    // 6. Kiểm tra dự đoán output
+    function checkPredict() {
+      const sel = document.querySelector('input[name="predict_q"]:checked');
+      const fb = document.getElementById('predict_fb');
+      fb.classList.remove('hidden');
+      if (sel && sel.value === 'B') {
+        fb.className = "text-xs font-bold text-emerald-700";
+        fb.innerHTML = "✅ Chính xác! a + b = 2 + 3 = 5; a - b = 2 - 3 = -1. Kết quả là a = 5, b = -1.";
+      } else {
+        fb.className = "text-xs font-bold text-rose-600";
+        fb.innerHTML = "❌ Chưa đúng. Phép gán đồng thời tính cả 2 biểu thức vế phải trước rồi mới gán vào a và b. Đáp án đúng là B.";
+      }
+    }
+
+    // 7. Xem đáp án vận dụng
+    function toggleAnswerApp() {
+      const sol = document.getElementById('app-solution');
+      sol.classList.toggle('hidden');
+    }
+
+    // 8. Chấm điểm Trắc nghiệm Dạng 1
+    const d1_answers = {"d1_q1": "C", "d1_q2": "B", "d1_q3": "A", "d1_q4": "C"};
+    const d1_exps = {
+      "d1_q1": "Tên biến 1_ngay_hoc sai vì bắt đầu bằng chữ số 1.",
+      "d1_q2": "Phép chia / trong Python luôn trả về kiểu số thực (float) 5.0.",
+      "d1_q3": "Cú pháp gán đồng thời a, b = b, a hoán đổi tức thời giá trị 2 biến.",
+      "d1_q4": "Hàm type() dùng để kiểm tra kiểu dữ liệu trong Python."
+    };
+
+    function gradeD1() {
+      let score = 0;
+      for (const [q, correct] of Object.entries(d1_answers)) {
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        const fb = document.getElementById(`${q}_fb`);
+        if (fb) fb.classList.remove('hidden');
+
+        if (selected && selected.value === correct) {
+          score += 1;
+          if (fb) {
+            fb.className = "text-xs mt-2 font-medium text-emerald-700";
+            fb.innerHTML = `✅ Đúng! (${d1_exps[q]})`;
+          }
+        } else {
+          if (fb) {
+            fb.className = "text-xs mt-2 font-medium text-rose-700";
+            fb.innerHTML = `❌ Chưa đúng. Đáp án đúng là <strong>${correct}</strong>. (${d1_exps[q]})`;
+          }
+        }
+      }
+      document.getElementById('d1-score').textContent = `Điểm: ${score}/${Object.keys(d1_answers).length}`;
+    }
+
+    // 9. Chấm điểm Đúng/Sai Dạng 2
+    const d2_answers = {"d2_q1_a": "S", "d2_q1_b": "D", "d2_q1_c": "S", "d2_q1_d": "D"};
+
+    function gradeD2() {
+      let correctCount = 0;
+      for (const [sid, ans] of Object.entries(d2_answers)) {
+        const sel = document.querySelector(`input[name="${sid}"]:checked`);
+        if (sel && sel.value === ans) {
+          correctCount++;
+        }
+      }
+      let score = 0;
+      if (correctCount === 1) score = 0.1;
+      else if (correctCount === 2) score = 0.25;
+      else if (correctCount === 3) score = 0.5;
+      else if (correctCount === 4) score = 1.0;
+
+      const fb = document.getElementById('d2_q1_fb');
+      if (fb) {
+        fb.classList.remove('hidden');
+        fb.className = "text-xs mt-2 font-medium text-emerald-800 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200";
+        fb.innerHTML = `Bạn trả lời đúng <strong>${correctCount}/4 ý</strong>. Điểm đạt được: <strong>${score} điểm</strong>.`;
+      }
+      document.getElementById('d2-score').textContent = `Điểm: ${score} điểm`;
+    }
+
+    // 10. Xem đáp án Dạng 3 & SBT
+    function toggleD3Answer() {
+      document.getElementById('d3_answer').classList.toggle('hidden');
+    }
+
+    function toggleSbtAnswer(ansId) {
+      const el = document.getElementById(ansId);
+      if (el) el.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>

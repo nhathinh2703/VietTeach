@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sổ tay Bài 01: Ngôn ngữ lập trình bậc cao và Python | VietTeach Tin học 10</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Fira+Code:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #FAF6EE;
+      background-image: radial-gradient(#D3C7B5 1.25px, transparent 1.25px);
+      background-size: 16px 16px;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1E293B;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .title-font { font-family: 'Comfortaa', cursive, sans-serif; }
+    .code-font { font-family: 'Consolas', 'Fira Code', monospace; }
+
+    .sketch-card {
+      background: #FFFFFF;
+      border: 2px solid #2D3748;
+      border-radius: 16px 14px 17px 15px / 15px 17px 14px 16px;
+      box-shadow: 3px 3px 0px #2D3748;
+      position: relative;
+    }
+    .sketch-card:hover { box-shadow: 4px 4px 0px #2D3748; }
+
+    /* Washi tape effect on cards */
+    .washi-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 16px;
+      background: rgba(253, 230, 138, 0.7);
+      border-left: 2px dashed rgba(217, 119, 6, 0.4);
+      border-right: 2px dashed rgba(217, 119, 6, 0.4);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      pointer-events: none;
+    }
+
+    .highlighter-yellow {
+      background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.85) 2.4%, rgba(254, 240, 138, 0.6) 98%);
+      border-radius: 4px; padding: 0 4px;
+    }
+    .notebook-table th {
+      background-color: #EDF2F7;
+      border-bottom: 2px solid #2D3748;
+      font-weight: 700;
+    }
+    .notebook-table td { border-bottom: 1px dashed #CBD5E1; }
+    .notebook-table tr:last-child td { border-bottom: none; }
+
+    @media print {
+      body { background-color: #FFFFFF !important; background-image: none !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .washi-tape { display: none !important; }
+      .print-container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
+      .sketch-card { box-shadow: none !important; border-width: 1.5px !important; page-break-inside: avoid; }
+      @page { size: A4 portrait; margin: 8mm 10mm 8mm 10mm; }
+    }
+  </style>
+</head>
+<body class="p-3 md:p-6 min-h-screen flex flex-col items-center">
+
+  <!-- TOOLBAR ĐIỀU HƯỚNG & IN -->
+  <div class="no-print w-full max-w-4xl mb-4 flex items-center justify-between bg-white/90 backdrop-blur border-2 border-slate-700 px-4 py-2.5 rounded-2xl shadow-[3px_3px_0px_#334155]">
+    <div class="flex items-center gap-2">
+      <a href="index.html" class="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-emerald-700 transition">
+        <i class="ph-bold ph-squares-four"></i> Mục lục Sổ tay
+      </a>
+      <span class="text-slate-300">|</span>
+      <a href="../lessons/lop-10/bai-16-*.html" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition hidden sm:inline">
+        Tương ứng SGK Bài 16
+      </a>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-xs text-slate-300 font-bold px-3 py-1.5">Đầu danh sách</span>
+      <button id="btn-toggle-learned" onclick="toggleLearned()" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold rounded-xl shadow-[2px_2px_0px_#b45309] transition flex items-center gap-1.5 cursor-pointer">
+        <i class="ph-bold ph-star text-sm" id="icon-learned"></i> <span id="text-learned">Đánh dấu đã ôn</span>
+      </button>
+      <button onclick="window.print()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-[2px_2px_0px_#065f46] transition flex items-center gap-1.5 cursor-pointer">
+        <i class="ph-bold ph-printer"></i> In A4 / PDF
+      </button>
+      <a href="bai-02-bien-va-lenh-gan.html" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm"><span>Bài 02</span> <i class="ph-bold ph-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- TRANG A4 SỔ TAY -->
+  <main class="print-container w-full max-w-4xl bg-[#FAF6EE] p-5 md:p-7 rounded-3xl border-2 border-slate-800 shadow-[6px_6px_0px_#1e293b] space-y-3.5 relative">
+    
+    <!-- HEADER -->
+    <header class="flex items-center justify-between border-b-2 border-slate-800 pb-3 gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-blue-600 text-white border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] flex items-center justify-center font-black text-xl title-font flex-shrink-0">
+          01
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-300">
+              Nền tảng & Môi trường
+            </span>
+            <span class="text-[11px] font-semibold text-slate-500">SGK Bài 16 KNTT</span>
+            <span id="learned-badge-header" class="hidden text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
+              <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã hoàn thành
+            </span>
+          </div>
+          <h1 class="text-lg md:text-xl font-black text-slate-900 title-font tracking-tight mt-0.5">
+            Ngôn ngữ lập trình bậc cao và Python
+          </h1>
+        </div>
+      </div>
+
+      <div class="text-right flex-shrink-0 flex flex-col items-end">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-black text-slate-900 title-font">VietTeach</span>
+          <span class="text-lg">🐍</span>
+        </div>
+        <span class="text-[10px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
+      </div>
+    </header>
+
+    <!-- CONTENT CARDS -->
+    <div class="space-y-3">
+      
+        <section class="sketch-card p-3.5 space-y-2 relative">
+          <div class="washi-tape"></div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
+              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">1</span>
+              <span class="title-font text-sm uppercase">3 Thế hệ Ngôn ngữ & Chương trình dịch</span>
+            </div>
+            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Lý thuyết cốt lõi</span>
+          </div>
+          
+                <div class="overflow-x-auto mb-2">
+                  <table class="w-full text-[11px] notebook-table border-collapse">
+                    <thead>
+                      <tr class="text-slate-800 text-left">
+                        <th class="py-1 px-2.5">Thế hệ ngôn ngữ</th>
+                        <th class="py-1 px-2.5">Cú pháp & Bản chất</th>
+                        <th class="py-1 px-2.5">Khả năng thực thi</th>
+                        <th class="py-1 px-2.5">Đại diện</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="py-1 px-2.5 font-bold">1. Ngôn ngữ máy</td>
+                        <td class="py-1 px-2.5">Toàn dãy bit <code class="code-font text-rose-600 font-bold">0</code> và <code class="code-font text-rose-600 font-bold">1</code></td>
+                        <td class="py-1 px-2.5 text-emerald-700 font-semibold">Máy tính hiểu & chạy trực tiếp</td>
+                        <td class="py-1 px-2.5 text-slate-500">Mã máy CPU</td>
+                      </tr>
+                      <tr>
+                        <td class="py-1 px-2.5 font-bold">2. Hợp ngữ (Assembly)</td>
+                        <td class="py-1 px-2.5">Từ viết tắt (<code class="code-font text-blue-700">ADD, SUB, MOV</code>)</td>
+                        <td class="py-1 px-2.5 text-slate-600">Cần trình dịch Assembler</td>
+                        <td class="py-1 px-2.5 text-slate-500">x86, ARM</td>
+                      </tr>
+                      <tr class="bg-emerald-50/50">
+                        <td class="py-1 px-2.5 font-bold text-emerald-900">3. Ngôn ngữ bậc cao</td>
+                        <td class="py-1 px-2.5">Gần <span class="highlighter-yellow font-bold">tiếng Anh & toán học</span></td>
+                        <td class="py-1 px-2.5 font-bold text-blue-800">Độc lập phần cứng (Viết 1 lần, chạy mọi nơi)</td>
+                        <td class="py-1 px-2.5 font-bold text-emerald-800">Python, C++, Java</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
+                  <div class="p-2 rounded-lg bg-slate-100 border border-slate-300">
+                    <span class="font-bold text-slate-900">⚙️ Trình biên dịch (Compiler):</span> Dịch <span class="underline font-bold">toàn bộ mã nguồn</span> thành file .exe trước khi chạy. Lỗi 1 dòng là dừng cả bài. <em>(C/C++, Pascal)</em>
+                  </div>
+                  <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-300">
+                    <span class="font-bold text-emerald-900">🐍 Trình thông dịch (Interpreter):</span> Dịch & thực thi <span class="underline font-bold">tuần tự từng dòng lệnh</span>. Lỗi ở đâu báo ngay ở đó ➔ Dễ học, tiện debug! <em>(Python)</em>
+                  </div>
+                </div>
+                
+        </section>
+        
+        <section class="sketch-card p-3.5 space-y-2 relative">
+          <div class="washi-tape"></div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
+              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">2</span>
+              <span class="title-font text-sm uppercase">2 Chế độ làm việc trong Python IDLE</span>
+            </div>
+            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Môi trường IDLE</span>
+          </div>
+          
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
+                  <div class="p-2.5 rounded-xl border border-slate-700 bg-slate-900 text-slate-100 space-y-1">
+                    <div class="flex items-center justify-between font-bold text-amber-300">
+                      <span>1. Chế độ tương tác (Shell)</span>
+                      <span class="code-font text-[10px] text-emerald-400">Dấu nhắc >>></span>
+                    </div>
+                    <p class="text-slate-300 text-[10.5px]">Gõ lệnh trực tiếp sau dấu <code>>>></code> rồi nhấn <strong>Enter</strong> để xem kết quả tức thì. Dùng tính nhanh, kiểm tra cú pháp.</p>
+                    <div class="bg-black/60 p-1.5 rounded code-font text-[10.5px] text-emerald-400">
+                      <div>>>> print("Xin chao!")</div>
+                      <div class="text-white pl-2">Xin chao!</div>
+                      <div>>>> 2026 + 24</div>
+                      <div class="text-white pl-2">2050</div>
+                    </div>
+                  </div>
+                  <div class="p-2.5 rounded-xl border border-blue-400 bg-blue-50/80 space-y-1">
+                    <div class="flex items-center justify-between font-bold text-blue-900">
+                      <span>2. Chế độ tệp (Script Mode)</span>
+                      <span class="code-font text-[10px] text-blue-700">Phím F5</span>
+                    </div>
+                    <p class="text-slate-700 text-[10.5px]">Vào <code class="bg-white px-1 rounded border">File > New File</code> (Ctrl+N). Soạn nhiều dòng lệnh, lưu tệp có đuôi <code class="code-font font-bold text-rose-700">.py</code> rồi nhấn <strong>F5</strong> để chạy.</p>
+                    <div class="bg-white p-1.5 rounded code-font text-[10.5px] text-slate-800 border border-slate-300">
+                      <div class="text-slate-400"># Tệp: chao.py</div>
+                      <div>ten = "Nam"</div>
+                      <div>print("Hello", ten)</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-[10px] bg-amber-50 border border-amber-200 p-1.5 rounded text-amber-900 mt-2">
+                  💡 <strong>Mẹo Shell:</strong> Nhấn <kbd class="bg-white px-1 border rounded font-bold">Alt + P</kbd> để lấy lại lệnh vừa gõ; <kbd class="bg-white px-1 border rounded font-bold">Alt + N</kbd> để chuyển sang lệnh kế tiếp.
+                </div>
+                
+        </section>
+        
+        <section class="sketch-card p-3.5 space-y-2 relative">
+          <div class="washi-tape"></div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
+              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">3</span>
+              <span class="title-font text-sm uppercase">4 Quy tắc cú pháp sống còn</span>
+            </div>
+            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Bắt buộc tuân thủ</span>
+          </div>
+          
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                  <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="font-bold text-slate-900">🔠 1. Phân biệt chữ hoa / thường:</span>
+                    <p class="text-slate-600 text-[10.5px]">Python phân biệt hoa - thường: <code class="code-font text-emerald-700 font-bold">print()</code> đúng, <code class="code-font text-rose-600 font-bold">Print()</code> báo lỗi! <code class="code-font">x</code> và <code class="code-font">X</code> là 2 biến khác nhau.</p>
+                  </div>
+                  <div class="p-2 rounded-lg bg-emerald-50/50 border border-emerald-200">
+                    <span class="font-bold text-emerald-950">📐 2. Thụt lề (Indentation):</span>
+                    <p class="text-slate-600 text-[10.5px]">Quy chuẩn <span class="font-bold text-emerald-800">4 dấu cách (Space)</span> để tạo khối lệnh bên trong if, for, def. Không dùng ngoặc <code>{ }</code>!</p>
+                  </div>
+                  <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="font-bold text-slate-900">📝 3. Chú thích (Comment):</span>
+                    <p class="text-slate-600 text-[10.5px]">Dùng <code class="code-font text-blue-700 font-bold">#</code> cho 1 dòng; dùng cặp <code class="code-font text-blue-700 font-bold">'''</code> hoặc <code class="code-font text-blue-700 font-bold">"""</code> cho nhiều dòng. Trình thông dịch sẽ bỏ qua.</p>
+                  </div>
+                  <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="font-bold text-slate-900">⭕ 4. Lệnh gọi hàm luôn có ngoặc ( ):</span>
+                    <p class="text-slate-600 text-[10.5px]">Bắt buộc viết <code class="code-font text-emerald-700 font-bold">print(...)</code>, viết <code class="code-font text-rose-600">print "Hello"</code> sẽ báo lỗi cú pháp lập tức.</p>
+                  </div>
+                </div>
+                
+        </section>
+        
+        <section class="sketch-card p-3.5 space-y-2 relative">
+          <div class="washi-tape"></div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
+              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">4</span>
+              <span class="title-font text-sm uppercase">Bảng Lệnh Thử Nghiệm Nhanh & 4 Bẫy Lỗi Vỡ Lòng</span>
+            </div>
+            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Tra cứu & Bẫy lỗi</span>
+          </div>
+          
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
+                  <div class="p-2 bg-white rounded-lg border border-slate-200">
+                    <span class="font-bold text-slate-900">💻 Lệnh print() & Phép tính Shell:</span>
+                    <div class="code-font text-[10.5px] space-y-0.5 mt-1">
+                      <div>print("Xin chao!") <span class="text-slate-400">➔ Xin chao!</span></div>
+                      <div>print("Tuoi:", 16) <span class="text-slate-400">➔ Tuoi: 16</span></div>
+                      <div>7 / 2 <span class="text-slate-400">➔ 3.5 (chia thực luôn ra float)</span></div>
+                      <div>7 // 2 <span class="text-slate-400">➔ 3 (chia lấy nguyên) | 7 % 2 ➔ 1 (chia dư)</span></div>
+                    </div>
+                  </div>
+                  <div class="p-2 bg-rose-50/70 rounded-lg border border-rose-200 text-rose-950">
+                    <span class="font-bold text-rose-700">⚠️ 4 Bẫy lỗi vỡ lòng:</span>
+                    <ul class="list-disc list-inside text-[10.5px] space-y-0.5 mt-1">
+                      <li><strong>NameError:</strong> Gõ hoa chữ P (<code class="code-font">Print</code>) ➔ Viết thường <code class="code-font">print</code>!</li>
+                      <li><strong>SyntaxError:</strong> Quên đóng nháy (<code class="code-font">print("Hi)</code>) ➔ Đóng nháy đủ!</li>
+                      <li><strong>IndentationError:</strong> Tự ý thụt lề dòng đầu ➔ Viết sát lề trái!</li>
+                      <li><strong>Missing ():</strong> Viết <code class="code-font">print "A"</code> ➔ Thêm ngoặc <code class="code-font">print("A")</code>!</li>
+                    </ul>
+                  </div>
+                </div>
+                
+        </section>
+        
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="pt-2 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-600 font-semibold gap-1">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
+        <span>Học liệu Trực tuyến VietTeach • Tin học GDPT 2018</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span>Sổ tay tra cứu nhanh</span>
+        <span class="bg-slate-800 text-white px-2 py-0.5 rounded text-[10px] font-mono">Bài 01 / 16</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl border border-slate-700 z-50 transition-all duration-300 opacity-0 pointer-events-none transform translate-y-4 flex items-center gap-2">
+    <i class="ph-fill ph-bell-simple-ringing text-amber-400 text-base"></i>
+    <span id="toast-text">Thông báo</span>
+  </div>
+
+  <script>
+    const LESSON_ID = "01";
+
+    function initLearned() {
+      try {
+        const learned = JSON.parse(localStorage.getItem('viet_teach_so_tay_learned') || '[]');
+        updateLearnedUI(learned.includes(LESSON_ID));
+      } catch(e) {}
+    }
+
+    function toggleLearned() {
+      try {
+        let learned = JSON.parse(localStorage.getItem('viet_teach_so_tay_learned') || '[]');
+        const idx = learned.indexOf(LESSON_ID);
+        let isLearned = false;
+        if (idx > -1) {
+          learned.splice(idx, 1);
+          isLearned = false;
+          showToast('Đã bỏ đánh dấu hoàn thành bài này.');
+        } else {
+          learned.push(LESSON_ID);
+          isLearned = true;
+          showToast('Tuyệt vời! Đã ghi nhận bạn hoàn thành bài này 🎉');
+        }
+        localStorage.setItem('viet_teach_so_tay_learned', JSON.stringify(learned));
+        updateLearnedUI(isLearned);
+      } catch(e) {}
+    }
+
+    function updateLearnedUI(isLearned) {
+      const btn = document.getElementById('btn-toggle-learned');
+      const icon = document.getElementById('icon-learned');
+      const text = document.getElementById('text-learned');
+      const badge = document.getElementById('learned-badge-header');
+      if (!btn) return;
+
+      if (isLearned) {
+        btn.className = "px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-[2px_2px_0px_#065f46] transition flex items-center gap-1.5 cursor-pointer";
+        icon.className = "ph-fill ph-check-circle text-sm text-white";
+        text.textContent = "Đã hoàn thành";
+        if (badge) badge.classList.remove('hidden');
+      } else {
+        btn.className = "px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold rounded-xl shadow-[2px_2px_0px_#b45309] transition flex items-center gap-1.5 cursor-pointer";
+        icon.className = "ph-bold ph-star text-sm text-slate-900";
+        text.textContent = "Đánh dấu đã ôn";
+        if (badge) badge.classList.add('hidden');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const toastText = document.getElementById('toast-text');
+      if (!toast || !toastText) return;
+      toastText.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }, 2400);
+    }
+
+    // Tự động thêm nút Copy cho các khối code
+    document.addEventListener('DOMContentLoaded', () => {
+      initLearned();
+
+      document.querySelectorAll('.code-font').forEach(el => {
+        if (el.tagName === 'DIV' && el.innerText.trim().length > 5 && !el.querySelector('button')) {
+          el.classList.add('relative', 'group');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'no-print absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/80 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
+          btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const textToCopy = el.innerText.replace(/Copy$/, '').trim();
+            navigator.clipboard.writeText(textToCopy).then(() => {
+              btn.innerHTML = '<i class="ph-bold ph-check text-emerald-400"></i> Đã chép!';
+              showToast('Đã sao chép đoạn mã!');
+              setTimeout(() => {
+                btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
+              }, 1800);
+            });
+          };
+          el.appendChild(btn);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

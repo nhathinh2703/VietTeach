@@ -86,6 +86,11 @@ ehthumbs_vista.db
 *.bak
 temp/
 tmp/
+materials/**/rendered_pages/
+materials/**/*.png
+test_*.pptx
+bai_giang_mau_*.pptx
+cẩm nang.jpg
 
 # --- Web & Node.js (dành cho các công cụ mở rộng tương lai) ---
 node_modules/

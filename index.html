@@ -45,6 +45,9 @@
         <a href="index.html" class="px-3.5 py-2 rounded-xl bg-white text-emerald-950 font-bold shadow-sm transition flex items-center gap-1.5">
           <i class="ph-bold ph-book-open text-emerald-700"></i> Bài giảng tương tác
         </a>
+        <a href="so-tay-python/index.html" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold transition flex items-center gap-1.5 shadow-sm" title="Sổ tay Cẩm nang tra cứu Python 10">
+          <i class="ph-bold ph-notebook text-slate-950"></i> Sổ tay Python 10
+        </a>
         <a href="mindmaps.html" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium transition flex items-center gap-1.5" title="Chuyển sang chuyên trang Sơ đồ tư duy">
           <i class="ph-bold ph-tree-structure text-amber-300"></i> Sơ đồ tư duy
         </a>
@@ -68,11 +71,14 @@
         Hệ thống bài học trực tuyến tương tác theo quy trình sư phạm: Mục tiêu, Khởi động, Khám phá kiến thức, Luyện tập, Vận dụng, Tóm tắt cốt lõi và Đánh giá 3 dạng trắc nghiệm.
       </p>
 
-      <!-- VIEW MODE SWITCHER (TÁCH BÀI GIẢNG & SƠ ĐỒ TƯ DUY) -->
+      <!-- VIEW MODE SWITCHER (TÁCH BÀI GIẢNG & SƠ ĐỒ TƯ DUY & SỔ TAY PYTHON) -->
       <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
         <div class="inline-flex p-1 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-md">
           <a href="index.html" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shadow flex items-center gap-1.5">
             <i class="ph-bold ph-chalkboard-teacher"></i> <span>Chế độ Bài giảng tương tác</span>
+          </a>
+          <a href="so-tay-python/index.html" class="px-4 py-2 rounded-xl text-amber-300 hover:text-white font-bold text-xs transition flex items-center gap-1.5">
+            <i class="ph-bold ph-notebook"></i> <span>Sổ tay Python 10 (16 bài) ➔</span>
           </a>
           <a href="mindmaps.html" class="px-4 py-2 rounded-xl text-emerald-100 hover:text-white font-medium text-xs transition flex items-center gap-1.5">
             <i class="ph-bold ph-tree-structure"></i> <span>Xem chuyên trang Sơ đồ tư duy ➔</span>
@@ -98,18 +104,250 @@
         <!-- Grade filter buttons -->
         <div class="flex items-center gap-1.5 overflow-x-auto pb-2 md:pb-0">
           <button onclick="filterGrade('all', this)" data-grade="all" class="grade-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">Tất cả</button>
-          <button onclick="filterGrade('6', this)" data-grade="6" class="grade-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">Lớp 6</button>
-          <button onclick="filterGrade('7', this)" data-grade="7" class="grade-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">Lớp 7</button>
-          <button onclick="filterGrade('8', this)" data-grade="8" class="grade-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">Lớp 8</button>
-          <button onclick="filterGrade('9', this)" data-grade="9" class="grade-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">Lớp 9</button>
-          <button onclick="filterGrade('10', this)" data-grade="10" class="grade-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">Lớp 10 (7 bài)</button>
-          <button onclick="filterGrade('11', this)" data-grade="11" class="grade-btn active px-3 py-1.5 rounded-xl border border-emerald-600 bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition whitespace-nowrap">Lớp 11 (5 bài)</button>
-          <button onclick="filterGrade('12', this)" data-grade="12" class="grade-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">Lớp 12</button>
+          <button onclick="filterGrade('10', this)" data-grade="10" class="grade-btn active px-3.5 py-1.5 rounded-xl border border-emerald-600 bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition whitespace-nowrap shadow-sm">
+            ⭐ Lớp 10 • Python (27 bài)
+          </button>
+          <button onclick="filterGrade('6', this)" data-grade="6" class="grade-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap opacity-75">Lớp 6 <span class="text-[10px] text-amber-600">🔒</span></button>
+          <button onclick="filterGrade('7', this)" data-grade="7" class="grade-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap opacity-75">Lớp 7 <span class="text-[10px] text-amber-600">🔒</span></button>
+          <button onclick="filterGrade('8', this)" data-grade="8" class="grade-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap opacity-75">Lớp 8 <span class="text-[10px] text-amber-600">🔒</span></button>
+          <button onclick="filterGrade('9', this)" data-grade="9" class="grade-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap opacity-75">Lớp 9 <span class="text-[10px] text-amber-600">🔒</span></button>
+          <button onclick="filterGrade('11', this)" data-grade="11" class="grade-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap opacity-75">Lớp 11 <span class="text-[10px] text-amber-600">🔒</span></button>
+          <button onclick="filterGrade('12', this)" data-grade="12" class="grade-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap opacity-75">Lớp 12 <span class="text-[10px] text-amber-600">🔒</span></button>
         </div>
+      </div>
+
+      <!-- BANNER THÔNG BÁO CHO CÁC KHỐI ĐANG RÀ SOÁT -->
+      <div id="unreviewed-notice" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <i class="ph-fill ph-warning-circle text-2xl text-amber-600 flex-shrink-0"></i>
+          <div>
+            <strong>Lưu ý bản phát hành:</strong> Khối lớp này hiện đang trong quá trình ban biên tập rà soát và chuẩn hóa học liệu theo GDPT 2018 (chưa phát hành chính thức).
+            <span class="block mt-0.5 text-slate-600">Thầy cô và các em vui lòng trải nghiệm chuyên đề <strong>Lập trình Python 10</strong> đã sẵn sàng 100%!</span>
+          </div>
+        </div>
+        <button onclick="filterGrade('10')" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold rounded-xl whitespace-nowrap transition flex items-center gap-1 self-end sm:self-auto">
+          Xem Python 10 ➔
+        </button>
       </div>
 
       <!-- CARDS GRID -->
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="lesson-cards">
+
+        <!-- PINNED HERO CARD: SỔ TAY PYTHON 10 -->
+        <div class="lesson-card grade-10 col-span-1 md:col-span-2 lg:col-span-3 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-300 border-2 border-slate-800 rounded-3xl p-6 shadow-[5px_5px_0px_#1e293b] flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-white border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] flex items-center justify-center text-3xl flex-shrink-0">
+              📒
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="bg-slate-900 text-amber-300 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                  Tài nguyên đặc biệt • Tin học 10
+                </span>
+                <span class="text-slate-900 text-xs font-bold">16 Bài cẩm nang thực chiến</span>
+              </div>
+              <h3 class="text-xl md:text-2xl font-black text-slate-950 tracking-tight">
+                Sổ Tay Cẩm Nang Tra Cứu Nhanh Lập Trình Python 10
+              </h3>
+              <p class="text-xs md:text-sm text-slate-800 font-medium max-w-2xl">
+                Thiết kế theo phong cách sổ tay ghi chép (Dot-grid), mật độ thông tin cao, hỗ trợ sao chép mã 1 chạm, theo dõi tiến độ tự học và tối ưu in ấn khổ A4.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-2.5 flex-shrink-0 w-full md:w-auto">
+            <a href="so-tay-python/index.html" class="w-full sm:w-auto px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-2xl border-2 border-slate-900 shadow-[2px_2px_0px_#1e293b] transition flex items-center justify-center gap-2 whitespace-nowrap">
+              <i class="ph-bold ph-arrow-up-right text-amber-400 text-base"></i> Mở Sổ tay Python ngay
+            </a>
+            <a href="lessons/lop-10/cam-nang-tra-cuu-nhanh-python-chu-de-5-bai-16-32.docx" download class="w-full sm:w-auto px-4 py-3 bg-white/90 hover:bg-white text-slate-900 text-xs font-bold rounded-2xl border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <i class="ph-bold ph-file-doc text-blue-700 text-base"></i> Tải bản Word
+            </a>
+          </div>
+        </div>
+
+        <!-- LỚP 7 - BÀI 1 -->
+        <div class="lesson-card grade-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 7 • Chủ đề 1 (Máy tính & Cộng đồng)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 1: Thiết bị vào – ra
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Phân biệt thiết bị vào, ra, thiết bị lưu trữ và thiết bị đa năng; mô phỏng cắm dây các cổng kết nối PC Case; quy tắc an toàn điện và trọn bộ 15 bài tập SBT.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">15 Bài tập SBT</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Mô phỏng PC Case</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">KNTT 7</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-07/bai-01-thiet-bi-vao-ra.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+        <!-- LỚP 7 - BÀI 2 -->
+        <div class="lesson-card grade-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 7 • Chủ đề 1 (Máy tính & Cộng đồng)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 2: Phần mềm máy tính
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Hệ điều hành và phần mềm ứng dụng; mô hình phân tầng kiến trúc 4 lớp và tính phụ thuộc; giải mã các phần mở rộng tệp tin thông dụng và trọn bộ 16 bài tập SBT.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">16 Bài tập SBT</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Simulator Phân tầng</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">KNTT 7</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-07/bai-02-phan-mem-may-tinh.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+        <!-- LỚP 7 - BÀI 3 -->
+        <div class="lesson-card grade-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 7 • Chủ đề 1 (Máy tính & Cộng đồng)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 3: Quản lí dữ liệu trong máy tính
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Cây thư mục, tệp và thư mục; các thao tác sao chép, di chuyển, đổi tên, xóa; bảo vệ dữ liệu với mật khẩu mạnh, sao lưu dự phòng, antivirus và trọn bộ 10 bài tập SBT.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">10 Bài tập SBT</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Sandbox File Explorer</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">KNTT 7</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-07/bai-03-quan-li-du-lieu-trong-may-tinh.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+        <!-- LỚP 9 - BÀI 1 -->
+        <div class="lesson-card grade-9 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 9 • Chủ đề 1 (Máy tính & Cộng đồng)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 1: Thế giới kĩ thuật số
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Sự hiện diện của bộ xử lí trong đời sống; sức mạnh vượt trội của máy tính điện tử và siêu máy tính; tác động của CNTT lên giáo dục và trách nhiệm công dân số.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">9 Câu hỏi SGK/SGV</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Bản đồ thiết bị số</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">KNTT 9</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-09/bai-01-the-gioi-ki-thuat-so.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+        <!-- LỚP 9 - BÀI 2 -->
+        <div class="lesson-card grade-9 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 9 • Chủ đề 2 (Tổ chức lưu trữ, tìm kiếm & trao đổi)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 2: Thông tin trong giải quyết vấn đề
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Vai trò của chất lượng thông tin trong việc ra quyết định; 4 tiêu chí cốt lõi: Tính mới, chính xác, đầy đủ, sử dụng được; phân biệt chất lượng thông tin với độ tin cậy nguồn tin.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">6 Bài tập SGK/SGV</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">KNTT 9</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-09/bai-02-thong-tin-trong-giai-quyet-van-de.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+        <!-- LỚP 9 - BÀI 3 -->
+        <div class="lesson-card grade-9 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 9 • Chủ đề 2 (Tổ chức lưu trữ, tìm kiếm & trao đổi)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 3: Thực hành: Đánh giá chất lượng thông tin trong giải quyết vấn đề
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Quy trình thu thập thông tin đa nguồn (Google, AI Chatbot, Website .edu.vn); áp dụng 4 tiêu chí cốt lõi đánh giá thông tin tuyển sinh lớp 10; chiến lược 3 nguyện vọng bậc thang an toàn.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">6 Bài tập SGK/SGV</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Sandbox Evaluator & AI Prompting</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">KNTT 9</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-09/bai-03-thuc-hanh-danh-gia-chat-luong-thong-tin.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
 
         <!-- LỚP 10 - BÀI 1 -->
         <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
@@ -314,6 +552,598 @@
         </div>
     
 
+                <!-- LỚP 10 - BÀI 8 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 2 (Mạng & Internet)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 8: Mạng máy tính trong cuộc sống hiện đại
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Phân biệt mạng LAN, WAN và Internet; khám phá Điện toán đám mây (Cloud Computing) và Internet vạn vật (IoT); trình mô phỏng IP Camera thông minh và trọn bộ 10 bài tập SBT.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">10 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">IoT Simulator</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Cloud Computing</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-08-mang-may-tinh-trong-cuoc-song-hien-dai.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+        <!-- LỚP 10 - BÀI 16 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 16: Ngôn ngữ lập trình bậc cao và Python
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              3 thế hệ ngôn ngữ lập trình, so sánh trình biên dịch và thông dịch, làm quen ngôn ngữ Python, chế độ tương tác (Shell &gt;&gt;&gt;) và chế độ soạn thảo (.py).
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded font-bold">⭐ Sổ tay tra cứu Bài 16</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Trình giả lập Shell</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-16-ngon-ngu-lap-trinh-bac-cao-va-python.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+            <a href="lessons/lop-10/cam-nang-bai-16-so-tay-python.html" target="_blank" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5 whitespace-nowrap" title="Xem Sổ tay tra cứu nhanh Bài 16">
+              <i class="ph-bold ph-notebook"></i> Sổ tay Bài 16
+            </a>
+          </div>
+        </div>
+
+        <!-- LỚP 10 - BÀI 17 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 17: Biến và lệnh gán
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Khái niệm biến, 4 quy tắc đặt tên biến, câu lệnh gán và gán đồng thời x, y = y, x, 4 kiểu dữ liệu cơ bản (int, float, str, bool), hàm type(). Kèm đầy đủ 12 bài tập SBT.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-orange-50 text-orange-700 border border-orange-200 px-2 py-0.5 rounded font-bold">12 Bài tập SBT</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-17-bien-va-lenh-gan.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 18 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 18: Các lệnh vào ra đơn giản
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Lệnh xuất print(sep, end), lệnh nhập input(), ép kiểu int()/float()/str(), các phép toán số học (+, -, *, /, //, %, **). Kèm đầy đủ 11 bài tập SBT.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">11 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Shell Simulator</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-18-cac-lenh-vao-ra-don-gian.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 19 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 19: Câu lệnh rẽ nhánh if
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Biểu thức logic, toán tử so sánh (==, !=, <, <=, >, >=), and/or/not, câu lệnh if dạng thiếu và if - else dạng đủ, quy tắc thụt lề Indentation. Kèm đầy đủ 12 bài tập SBT.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">12 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Shell Simulator</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-19-cau-lenh-re-nhanh-if.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 20 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 20: Câu lệnh lặp for
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Hàm range(n) và range(m, n), cấu trúc lặp for với biến chạy, quy tắc thụt lề, kỹ thuật biến tích lũy (tổng, tích), giải bài toán dân gian Vừa gà vừa chó, Trăm trâu trăm cỏ. Kèm đầy đủ 12 bài tập SBT.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">12 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Shell Simulator</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-20-cau-lenh-lap-for.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 21 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 21: Câu lệnh lặp while
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Cú pháp vòng lặp while, điều kiện lặp, số lần lặp chưa biết trước, lặp vô tận và lệnh ngắt break, so sánh while và for. Kèm đầy đủ 14 bài tập SBT có đáp án.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">14 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Python While</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Shell Simulator</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-21-cau-lenh-lap-while.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 22 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 22: Kiểu dữ liệu danh sách (List)
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Khái niệm list, chỉ số index dương và âm, hàm len(), các thao tác gán lại, xoá del, nối (+), append, 2 cách duyệt for và thuật toán Max/Min. Kèm toàn bộ 10 bài tập SBT.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">10 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Python List</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Shell Simulator</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-22-kieu-du-lieu-danh-sach.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 23 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 23: Một số lệnh làm việc với dữ liệu danh sách
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Toán tử in kiểm tra phần tử, các phương thức append(), insert(), remove(), clear(), phân biệt del và remove, giải thuật dãy Fibonacci và lọc xoá trùng lặp. Kèm toàn bộ 10 bài tập SBT.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">10 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Python Methods</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Fibonacci</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-23-mot-so-lenh-lam-viec-voi-du-lieu-danh-sach.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 24 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 24: Xâu kí tự (String)
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Kiểu dữ liệu xâu kí tự, chuẩn bảng mã Unicode, hàm len(), cắt lát s[start:stop], đặc điểm tính bất biến (Immutable), toán tử in và thuật toán tiền tố chung. Kèm toàn bộ 12 bài tập SBT.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">12 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Python String</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Immutable</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-24-xau-ki-tu.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 25 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 25: Một số lệnh làm việc với xâu kí tự
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Phương thức find() tìm kiếm vị trí, split() tách từ đơn và lọc khoảng trắng thừa, join() ghép nối chuỗi, bí quyết chuẩn hoá xâu và tách Họ - Đệm - Tên. Kèm toàn bộ 12 bài tập SBT.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">12 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">find split join</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Data Cleaning</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-25-mot-so-lenh-lam-viec-voi-xau-ki-tu.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 26 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 26: Hàm trong Python
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Khái niệm hàm và thủ tục (đồng nhất trong Python), cú pháp def, lệnh return, hàm void trả về None. Kèm đầy đủ 12 bài tập SBT (26.1 - 26.12) có lời giải chi tiết.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">12 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Hàm & Thủ tục</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-26-ham-trong-python.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 27 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 27: Tham số của hàm
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Phân biệt Tham số và Đối số, cơ chế truyền đối số theo vị trí, tính chỉ số BMI, thuật toán Euclid tìm UCLN và hàm kiểm tra số nguyên tố. Kèm 12 bài tập SBT chi tiết.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">12 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Tham số & Đối số</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-27-tham-so-cua-ham.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 28 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 28: Phạm vi của biến
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Biến cục bộ (local), biến toàn cục (global), hiện tượng che khuất biến, từ khoá global và khắc phục lỗi UnboundLocalError. Kèm 12 bài tập SBT chi tiết.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">12 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Phạm vi biến</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-28-pham-vi-cua-bien.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 29 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 29: Nhận biết lỗi chương trình
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Phân loại 3 nhóm lỗi: Lỗi cú pháp (SyntaxError), Lỗi ngoại lệ (TypeError, NameError, IndexError, ValueError, ZeroDivisionError) và Lỗi logic/ngữ nghĩa. Kèm 11 bài tập SBT chi tiết.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">11 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Nhận biết lỗi</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-29-nhan-biet-loi-chuong-trinh.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 30 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 30: Kiểm thử và gỡ lỗi chương trình
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Nguyên lý kiểm thử Dijkstra, thiết kế bộ test case vùng biên, kỹ thuật gỡ lỗi Printline và Breakpoint trong IDE. Kèm 10 bài tập SBT chi tiết.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">10 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Kiểm thử & Gỡ lỗi</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-30-kiem-thu-va-go-loi-chuong-trinh.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 31 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 31: Thực hành: Viết chương trình đơn giản
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Kỹ thuật kiểm soát đầu vào (Input Validation), định dạng ma trận bảng cửu chương, sắp xếp chèn (Insertion Sort) và giải thuật tối ưu. Kèm 10 bài tập SBT chi tiết.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">10 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Thực hành thuật toán</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-31-thuc-hanh-viet-chuong-trinh-don-gian.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 32 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 32: Ôn tập lập trình Python
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Tổng kết toàn bộ Chủ đề 5: Lập trình Python (Bài 16-32). Tối ưu hóa thuật toán số học, sắp xếp tiếng Việt và mô phỏng ném xiên liên môn Vật lý. Kèm 10 bài tập SBT chi tiết.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded font-bold">⭐ Cẩm nang tra cứu Word (Bài 16–32)</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">10 Bài tập SBT</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Tổng kết Chủ đề 5</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-32-on-tap-lap-trinh-python.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+            <a href="lessons/lop-10/cam-nang-tra-cuu-nhanh-python-chu-de-5-bai-16-32.docx" download class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5 whitespace-nowrap" title="Tải Cẩm nang tra cứu nhanh Python Chủ đề 5 (Bài 16 - 32) file Word">
+              <i class="ph-bold ph-file-doc"></i> Cẩm nang Word
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 33 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 33: Nghề thiết kế đồ hoạ máy tính
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Khám phá thế giới sáng tạo thị giác, các công cụ đồ họa mã nguồn mở (Inkscape, GIMP, Blender, Krita) và lộ trình tuyển sinh đại học khối H, V. Kèm 5 bài tập SBT chi tiết.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">5 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Hướng nghiệp</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-33-nghe-thiet-ke-do-hoa-may-tinh.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
+                <!-- LỚP 10 - BÀI 34 -->
+        <div class="lesson-card grade-10 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 10 • Chủ đề 5 (Python)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 34: Nghề phát triển phần mềm
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Khám phá thế giới kỹ thuật phần mềm (SDLC), các vai trò Developer, Tester, BA, PM, các khối thi A00, A01, D01 và Top 10 doanh nghiệp CNTT. Kèm 4 bài tập SBT chi tiết.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">4 Bài tập SBT</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 10</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Hướng nghiệp</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-10/bai-34-nghe-phat-trien-phan-mem.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
         <!-- LỚP 11 - BÀI 1 -->
         <div class="lesson-card grade-11 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
           <div>
@@ -329,10 +1159,13 @@
               Bài 1: Hệ điều hành
             </h3>
             <p class="text-xs text-slate-600 mt-2 line-clamp-3">
-              Khái niệm và 5 nhóm chức năng của HĐH, lịch sử HĐH máy tính cá nhân (DOS, Windows, macOS, Linux), cơ chế Plug and Play, HĐH di động (Android, iOS).
+              Khái niệm và 5 nhóm chức năng của HĐH, lịch sử HĐH máy tính cá nhân (DOS, Windows, macOS, Linux), cơ chế Plug and Play, HĐH di động (Android, iOS) và trọn bộ 8 bài tập SBT.
             </p>
             <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
-              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">7 mục sư phạm</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Điền khuyết & Nối cột</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 11</span>
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">8 Bài tập SBT</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Mô phỏng 3 tầng & DOS CLI</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">KNTT 11</span>
             </div>
           </div>
           <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
@@ -348,7 +1181,7 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                Lớp 11 • Chủ đề 1
+                Lớp 11 • Chủ đề 1 (Máy tính & Xã hội tri thức)
               </span>
               <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
                 <i class="ph-fill ph-check-circle"></i> Sẵn sàng
@@ -358,10 +1191,13 @@
               Bài 2: Thực hành sử dụng hệ điều hành
             </h3>
             <p class="text-xs text-slate-600 mt-2 line-clamp-3">
-              Quản lí tệp và thư mục nâng cao với kí tự đại diện (*, ?), nén zip, theo dõi hiệu năng và đóng ứng dụng treo bằng Task Manager, tùy biến Settings.
+              Chức năng cơ bản HĐH PC và di động, cây thư mục phân cấp File Explorer, cấu trúc đĩa từ (Track, Sector, Cluster), kiểm tra lỗi đĩa & hợp mảnh Defragment, 7 cảm biến di động và trọn bộ 7 bài tập SBT.
             </p>
             <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
-              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">7 mục sư phạm</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Điền khuyết & Nối cột</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 11</span>
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">7 Bài tập SBT</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Mô phỏng Defrag & Cảm biến</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">KNTT 11</span>
             </div>
           </div>
           <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
@@ -377,7 +1213,7 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                Lớp 11 • Chủ đề 1
+                Lớp 11 • Chủ đề 1 (Máy tính & Xã hội tri thức)
               </span>
               <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
                 <i class="ph-fill ph-check-circle"></i> Sẵn sàng
@@ -387,10 +1223,13 @@
               Bài 3: Phần mềm nguồn mở và phần mềm chạy trên Internet
             </h3>
             <p class="text-xs text-slate-600 mt-2 line-clamp-3">
-              So sánh phần mềm đóng nguồn thương mại và phần mềm nguồn mở (OSS), các giấy phép GNU GPL/MIT/Apache, mô hình phần mềm dịch vụ SaaS trên đám mây.
+              Phân loại phần mềm thương mại, tự do và nguồn mở (FOSS); giải mã giấy phép GNU GPL v3 với nguyên tắc Copyleft; ưu thế vượt trội của phần mềm chạy trên Internet (SaaS); tình huống máy ATM và trọn bộ 8 bài tập SBT.
             </p>
             <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
-              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">7 mục sư phạm</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Điền khuyết & Nối cột</span><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">KNTT 11</span>
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">8 Bài tập SBT</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Sandbox GNU GPL & Cloud Office</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">KNTT 11</span>
             </div>
           </div>
           <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
@@ -833,8 +1672,71 @@
               <i class="ph-bold ph-play"></i> Vào học ngay
             </a>
           </div>
+        <!-- LỚP 12 - BÀI 1 -->
+        <div class="lesson-card grade-12 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 12 • Chủ đề 1 (Máy tính & Xã hội tri thức)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 1: Làm quen với Trí tuệ nhân tạo
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Khái niệm AI, 5 đặc trưng trí tuệ cốt lõi, phân biệt cấp độ Narrow AI vs AGI, phân biệt AI với tự động hoá cơ học, ứng dụng lịch sử MYCIN, Asimo và mô phỏng mạng nơ-ron nhận dạng chữ số viết tay OCR.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">8 Bài tập SGK/SGV</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Mô phỏng OCR & Turing</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">KNTT 12</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-12/bai-01-lam-quen-voi-tri-tue-nhan-tao.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+            <a href="lessons/lop-12/bai-01-lam-quen-voi-tri-tue-nhan-tao.pptx" download class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold py-2.5 px-3 rounded-xl text-center transition flex items-center justify-center gap-1.5" title="Tải bài giảng PowerPoint Morph & Modal Dialogs">
+              <i class="ph-bold ph-presentation"></i> PPTX Morph
+            </a>
+          </div>
         </div>
-    
+
+        <!-- LỚP 12 - BÀI 2 -->
+        <div class="lesson-card grade-12 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Lớp 12 • Chủ đề 1 (Máy tính & Xã hội tri thức)
+              </span>
+              <span class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+                <i class="ph-fill ph-check-circle"></i> Sẵn sàng
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
+              Bài 2: Trí tuệ nhân tạo trong khoa học và đời sống
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3">
+              Ứng dụng AI đột phá trong Y tế, Giao thông, Sản xuất, Tài chính, Giáo dục và Nghệ thuật; phân tích năng lực ChatGPT có tri thức, suy luận logic và tự học; nhận diện 4 nguy cơ cảnh báo, ngăn cấm vũ khí tự hành và giải mã thuật toán Google Maps.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 text-[10px]">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">Word + PPTX + HTML</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">9 Lời giải SGK/SGV</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Sandbox ChatGPT & Maps AI</span>
+              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">KNTT 12</span>
+            </div>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 flex items-center gap-2">
+            <a href="lessons/lop-12/bai-02-tri-tue-nhan-tao-trong-khoa-hoc-va-doi-song.html" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-play"></i> Vào học ngay
+            </a>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -870,6 +1772,16 @@
         activeBtn.classList.remove('border-slate-300', 'text-slate-700');
       }
 
+      // Thông báo cho các khối đang rà soát
+      const noticeEl = document.getElementById('unreviewed-notice');
+      if (noticeEl) {
+        if (grade !== '10' && grade !== 'all') {
+          noticeEl.classList.remove('hidden');
+        } else {
+          noticeEl.classList.add('hidden');
+        }
+      }
+
       const cards = document.querySelectorAll('.lesson-card');
       cards.forEach(card => {
         if (grade === 'all') {
@@ -883,8 +1795,18 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      const g11Btn = document.querySelector('.grade-btn[data-grade="11"]');
-      filterGrade('11', g11Btn);
+      let targetGrade = '10';
+      const hash = window.location.hash.toLowerCase();
+      if (hash.includes('12')) targetGrade = '12';
+      else if (hash.includes('11')) targetGrade = '11';
+      else if (hash.includes('10')) targetGrade = '10';
+      else if (hash.includes('9')) targetGrade = '9';
+      else if (hash.includes('8')) targetGrade = '8';
+      else if (hash.includes('7')) targetGrade = '7';
+      else if (hash.includes('6')) targetGrade = '6';
+
+      const targetBtn = document.querySelector(`.grade-btn[data-grade="${targetGrade}"]`);
+      filterGrade(targetGrade, targetBtn);
     });
   </script>
 </body>

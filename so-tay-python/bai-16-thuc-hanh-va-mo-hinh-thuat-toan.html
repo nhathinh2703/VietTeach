@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sổ tay Bài 16: Thực hành & 6 Mô hình Thuật toán Kinh điển | VietTeach Tin học 10</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Fira+Code:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #FAF6EE;
+      background-image: radial-gradient(#D3C7B5 1.25px, transparent 1.25px);
+      background-size: 16px 16px;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1E293B;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .title-font { font-family: 'Comfortaa', cursive, sans-serif; }
+    .code-font { font-family: 'Consolas', 'Fira Code', monospace; }
+
+    .sketch-card {
+      background: #FFFFFF;
+      border: 2px solid #2D3748;
+      border-radius: 16px 14px 17px 15px / 15px 17px 14px 16px;
+      box-shadow: 3px 3px 0px #2D3748;
+      position: relative;
+    }
+    .sketch-card:hover { box-shadow: 4px 4px 0px #2D3748; }
+
+    /* Washi tape effect on cards */
+    .washi-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 16px;
+      background: rgba(253, 230, 138, 0.7);
+      border-left: 2px dashed rgba(217, 119, 6, 0.4);
+      border-right: 2px dashed rgba(217, 119, 6, 0.4);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      pointer-events: none;
+    }
+
+    .highlighter-yellow {
+      background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.85) 2.4%, rgba(254, 240, 138, 0.6) 98%);
+      border-radius: 4px; padding: 0 4px;
+    }
+    .notebook-table th {
+      background-color: #EDF2F7;
+      border-bottom: 2px solid #2D3748;
+      font-weight: 700;
+    }
+    .notebook-table td { border-bottom: 1px dashed #CBD5E1; }
+    .notebook-table tr:last-child td { border-bottom: none; }
+
+    @media print {
+      body { background-color: #FFFFFF !important; background-image: none !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .washi-tape { display: none !important; }
+      .print-container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
+      .sketch-card { box-shadow: none !important; border-width: 1.5px !important; page-break-inside: avoid; }
+      @page { size: A4 portrait; margin: 8mm 10mm 8mm 10mm; }
+    }
+  </style>
+</head>
+<body class="p-3 md:p-6 min-h-screen flex flex-col items-center">
+
+  <!-- TOOLBAR ĐIỀU HƯỚNG & IN -->
+  <div class="no-print w-full max-w-4xl mb-4 flex items-center justify-between bg-white/90 backdrop-blur border-2 border-slate-700 px-4 py-2.5 rounded-2xl shadow-[3px_3px_0px_#334155]">
+    <div class="flex items-center gap-2">
+      <a href="index.html" class="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-emerald-700 transition">
+        <i class="ph-bold ph-squares-four"></i> Mục lục Sổ tay
+      </a>
+      <span class="text-slate-300">|</span>
+      <a href="../lessons/lop-10/bai-31-thuc-hanh-viet-chuong-trinh-don-gian.html" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition hidden sm:inline">
+        Tương ứng SGK Bài 31 & 32
+      </a>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="bai-15-kiem-thu-va-go-loi-chuong-trinh.html" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-xs font-bold transition"><i class="ph-bold ph-arrow-left"></i> <span>Bài 15</span></a>
+      <button id="btn-toggle-learned" onclick="toggleLearned()" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold rounded-xl shadow-[2px_2px_0px_#b45309] transition flex items-center gap-1.5 cursor-pointer">
+        <i class="ph-bold ph-star text-sm" id="icon-learned"></i> <span id="text-learned">Đánh dấu đã ôn</span>
+      </button>
+      <button onclick="window.print()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-[2px_2px_0px_#065f46] transition flex items-center gap-1.5 cursor-pointer">
+        <i class="ph-bold ph-printer"></i> In A4 / PDF
+      </button>
+      <span class="text-xs text-slate-300 font-bold px-3 py-1.5">Hết danh sách</span>
+    </div>
+  </div>
+
+  <!-- TRANG A4 SỔ TAY -->
+  <main class="print-container w-full max-w-4xl bg-[#FAF6EE] p-5 md:p-7 rounded-3xl border-2 border-slate-800 shadow-[6px_6px_0px_#1e293b] space-y-3.5 relative">
+    
+    <!-- HEADER -->
+    <header class="flex items-center justify-between border-b-2 border-slate-800 pb-3 gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-blue-600 text-white border-2 border-slate-800 shadow-[2px_2px_0px_#1e293b] flex items-center justify-center font-black text-xl title-font flex-shrink-0">
+          16
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-300">
+              Kiểm thử & Thuật toán
+            </span>
+            <span class="text-[11px] font-semibold text-slate-500">SGK Bài 31 & 32 KNTT</span>
+            <span id="learned-badge-header" class="hidden text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
+              <i class="ph-fill ph-check-circle text-emerald-600"></i> Đã hoàn thành
+            </span>
+          </div>
+          <h1 class="text-lg md:text-xl font-black text-slate-900 title-font tracking-tight mt-0.5">
+            Thực hành & 6 Mô hình Thuật toán Kinh điển
+          </h1>
+        </div>
+      </div>
+
+      <div class="text-right flex-shrink-0 flex flex-col items-end">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-black text-slate-900 title-font">VietTeach</span>
+          <span class="text-lg">🐍</span>
+        </div>
+        <span class="text-[10px] text-slate-500 font-bold tracking-tight">SỔ TAY TRA CỨU NHANH</span>
+      </div>
+    </header>
+
+    <!-- CONTENT CARDS -->
+    <div class="space-y-3">
+      
+        <section class="sketch-card p-3.5 space-y-2 relative">
+          <div class="washi-tape"></div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
+              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">1</span>
+              <span class="title-font text-sm uppercase">Quy trình 4 bước giải bài toán tin học</span>
+            </div>
+            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Phương pháp luận</span>
+          </div>
+          
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-[11px] text-center">
+                  <div class="p-2 bg-blue-50 rounded-lg border border-blue-200">
+                    <div class="font-bold text-blue-900">1. Xác định bài toán</div>
+                    <div class="text-[10px] text-slate-600">Đọc kĩ Input và Output cần xuất</div>
+                  </div>
+                  <div class="p-2 bg-emerald-50 rounded-lg border border-emerald-200">
+                    <div class="font-bold text-emerald-900">2. Thiết kế thuật toán</div>
+                    <div class="text-[10px] text-slate-600">Chọn List, xâu; vạch logic xử lý</div>
+                  </div>
+                  <div class="p-2 bg-purple-50 rounded-lg border border-purple-200">
+                    <div class="font-bold text-purple-900">3. Cài đặt mã nguồn</div>
+                    <div class="text-[10px] text-slate-600">Viết code Python chuẩn, chia hàm</div>
+                  </div>
+                  <div class="p-2 bg-amber-50 rounded-lg border border-amber-200">
+                    <div class="font-bold text-amber-900">4. Kiểm thử & Tối ưu</div>
+                    <div class="text-[10px] text-slate-600">Chạy test biên, bắt lỗi ngoại lệ</div>
+                  </div>
+                </div>
+                
+        </section>
+        
+        <section class="sketch-card p-3.5 space-y-2 relative">
+          <div class="washi-tape"></div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
+              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">2</span>
+              <span class="title-font text-sm uppercase">6 Mô hình Thuật toán Kinh điển Thi Học Kì & HSG</span>
+            </div>
+            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Thuật toán trọng tâm</span>
+          </div>
+          
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[10.5px]">
+                  <!-- MH 1 -->
+                  <div class="p-2 bg-white rounded-lg border border-slate-200 code-font">
+                    <span class="font-bold text-blue-800">1. Tích lũy dồn (Tổng & Đếm số chẵn):</span><br>
+                    dem = 0; tong = 0<br>
+                    for x in a:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if x % 2 == 0: dem += 1; tong += x
+                  </div>
+                  <!-- MH 2 -->
+                  <div class="p-2 bg-white rounded-lg border border-slate-200 code-font">
+                    <span class="font-bold text-blue-800">2. Tìm Max / Min thủ công:</span><br>
+                    max_val = a[0]<br>
+                    for x in a:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if x > max_val: max_val = x
+                  </div>
+                  <!-- MH 3 -->
+                  <div class="p-2 bg-white rounded-lg border border-slate-200 code-font">
+                    <span class="font-bold text-blue-800">3. Cờ hiệu lính canh (Linear Search Flag):</span><br>
+                    tim_thay = False<br>
+                    for x in a:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if dieu_kien(x): tim_thay = True; break
+                  </div>
+                  <!-- MH 4 -->
+                  <div class="p-2 bg-white rounded-lg border border-slate-200 code-font">
+                    <span class="font-bold text-blue-800">4. Lọc danh sách con (Filtering):</span><br>
+                    b = [x for x in a if x > 0]  # Lọc số dương
+                  </div>
+                  <!-- MH 5 -->
+                  <div class="p-2 bg-emerald-50 rounded-lg border border-emerald-300 code-font">
+                    <span class="font-bold text-emerald-900">5. Kiểm tra số nguyên tố tối ưu O(√n):</span><br>
+                    def la_nt(n):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if n < 2: return False<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;for i in range(2, int(n**0.5) + 1):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if n % i == 0: return False<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return True
+                  </div>
+                  <!-- MH 6 -->
+                  <div class="p-2 bg-amber-50 rounded-lg border border-amber-300 code-font">
+                    <span class="font-bold text-amber-950">6. Bóc tách & Tính tổng chữ số của n:</span><br>
+                    tong_cs = 0<br>
+                    while n > 0:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;tong_cs += n % 10<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;n //= 10
+                  </div>
+                </div>
+                
+        </section>
+        
+        <section class="sketch-card p-3.5 space-y-2 relative">
+          <div class="washi-tape"></div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
+              <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">3</span>
+              <span class="title-font text-sm uppercase">Bảng Tổng Kết Các Hàm Tích Hợp Sẵn Cốt Lõi</span>
+            </div>
+            <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">Hàm built-in</span>
+          </div>
+          
+                <div class="overflow-x-auto">
+                  <table class="w-full text-[11px] notebook-table border-collapse">
+                    <thead>
+                      <tr class="text-left text-slate-800">
+                        <th class="py-1 px-2">Hàm</th>
+                        <th class="py-1 px-2">Cú pháp mẫu</th>
+                        <th class="py-1 px-2">Ý nghĩa trả về</th>
+                        <th class="py-1 px-2">Ví dụ</th>
+                      </tr>
+                    </thead>
+                    <tbody class="text-slate-700">
+                      <tr><td class="font-bold code-font">len()</td><td class="code-font">len(x)</td><td>Độ dài xâu hoặc số phần tử list</td><td class="code-font">len([1, 2]) ➔ 2</td></tr>
+                      <tr><td class="font-bold code-font">abs()</td><td class="code-font">abs(x)</td><td>Giá trị tuyệt đối</td><td class="code-font">abs(-5) ➔ 5</td></tr>
+                      <tr><td class="font-bold code-font">round()</td><td class="code-font">round(x, n)</td><td>Làm tròn n chữ số thập phân</td><td class="code-font">round(3.1415, 2) ➔ 3.14</td></tr>
+                      <tr><td class="font-bold code-font">sum()</td><td class="code-font">sum(a)</td><td>Tổng các số trong danh sách</td><td class="code-font">sum([1, 2, 3]) ➔ 6</td></tr>
+                      <tr><td class="font-bold code-font">min(), max()</td><td class="code-font">min(a), max(a)</td><td>Phần tử nhỏ nhất, lớn nhất</td><td class="code-font">max([3, 9, 2]) ➔ 9</td></tr>
+                      <tr><td class="font-bold code-font">sorted()</td><td class="code-font">sorted(a)</td><td>Trả về danh sách mới đã sắp xếp tăng dần</td><td class="code-font">sorted([3, 1]) ➔ [1, 3]</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                
+        </section>
+        
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="pt-2 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-600 font-semibold gap-1">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
+        <span>Học liệu Trực tuyến VietTeach • Tin học GDPT 2018</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span>Sổ tay tra cứu nhanh</span>
+        <span class="bg-slate-800 text-white px-2 py-0.5 rounded text-[10px] font-mono">Bài 16 / 16</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl border border-slate-700 z-50 transition-all duration-300 opacity-0 pointer-events-none transform translate-y-4 flex items-center gap-2">
+    <i class="ph-fill ph-bell-simple-ringing text-amber-400 text-base"></i>
+    <span id="toast-text">Thông báo</span>
+  </div>
+
+  <script>
+    const LESSON_ID = "16";
+
+    function initLearned() {
+      try {
+        const learned = JSON.parse(localStorage.getItem('viet_teach_so_tay_learned') || '[]');
+        updateLearnedUI(learned.includes(LESSON_ID));
+      } catch(e) {}
+    }
+
+    function toggleLearned() {
+      try {
+        let learned = JSON.parse(localStorage.getItem('viet_teach_so_tay_learned') || '[]');
+        const idx = learned.indexOf(LESSON_ID);
+        let isLearned = false;
+        if (idx > -1) {
+          learned.splice(idx, 1);
+          isLearned = false;
+          showToast('Đã bỏ đánh dấu hoàn thành bài này.');
+        } else {
+          learned.push(LESSON_ID);
+          isLearned = true;
+          showToast('Tuyệt vời! Đã ghi nhận bạn hoàn thành bài này 🎉');
+        }
+        localStorage.setItem('viet_teach_so_tay_learned', JSON.stringify(learned));
+        updateLearnedUI(isLearned);
+      } catch(e) {}
+    }
+
+    function updateLearnedUI(isLearned) {
+      const btn = document.getElementById('btn-toggle-learned');
+      const icon = document.getElementById('icon-learned');
+      const text = document.getElementById('text-learned');
+      const badge = document.getElementById('learned-badge-header');
+      if (!btn) return;
+
+      if (isLearned) {
+        btn.className = "px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-[2px_2px_0px_#065f46] transition flex items-center gap-1.5 cursor-pointer";
+        icon.className = "ph-fill ph-check-circle text-sm text-white";
+        text.textContent = "Đã hoàn thành";
+        if (badge) badge.classList.remove('hidden');
+      } else {
+        btn.className = "px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold rounded-xl shadow-[2px_2px_0px_#b45309] transition flex items-center gap-1.5 cursor-pointer";
+        icon.className = "ph-bold ph-star text-sm text-slate-900";
+        text.textContent = "Đánh dấu đã ôn";
+        if (badge) badge.classList.add('hidden');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const toastText = document.getElementById('toast-text');
+      if (!toast || !toastText) return;
+      toastText.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }, 2400);
+    }
+
+    // Tự động thêm nút Copy cho các khối code
+    document.addEventListener('DOMContentLoaded', () => {
+      initLearned();
+
+      document.querySelectorAll('.code-font').forEach(el => {
+        if (el.tagName === 'DIV' && el.innerText.trim().length > 5 && !el.querySelector('button')) {
+          el.classList.add('relative', 'group');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'no-print absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/80 hover:bg-slate-900 text-slate-200 hover:text-white px-2 py-0.5 rounded text-[10px] font-sans flex items-center gap-1 border border-slate-600 shadow-sm cursor-pointer';
+          btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const textToCopy = el.innerText.replace(/Copy$/, '').trim();
+            navigator.clipboard.writeText(textToCopy).then(() => {
+              btn.innerHTML = '<i class="ph-bold ph-check text-emerald-400"></i> Đã chép!';
+              showToast('Đã sao chép đoạn mã!');
+              setTimeout(() => {
+                btn.innerHTML = '<i class="ph-bold ph-copy"></i> Copy';
+              }, 1800);
+            });
+          };
+          el.appendChild(btn);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

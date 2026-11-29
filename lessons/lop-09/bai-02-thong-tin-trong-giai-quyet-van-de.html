@@ -47,7 +47,10 @@
         <a href="#sec-luyentap" class="px-3 py-1.5 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white transition">4. Luyện tập</a>
         <a href="#sec-vandung" class="px-3 py-1.5 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white transition">5. Vận dụng</a>
         <a href="#sec-tomtat" class="px-3 py-1.5 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white transition">6. Tóm tắt cốt lõi</a>
-        <a href="#sec-danhgia" class="px-3 py-1.5 rounded-lg bg-amber-400/90 text-slate-950 font-bold hover:bg-amber-300 transition">7. Đánh giá 3 dạng</a>
+        <a href="#sec-danhgia" class="px-3 py-1.5 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white transition">7. Đánh giá 3 dạng</a>
+        <a href="#sec-sbt" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold hover:bg-emerald-500/30 transition flex items-center gap-1">
+          <i class="ph-bold ph-check-circle"></i> 8. Giải bài tập SGK/SGV
+        </a>
       </div>
     </nav>
   </header>
@@ -791,6 +794,151 @@
       </div>
     </section>
 
+    <!-- 8. HƯỚNG DẪN GIẢI TOÀN BỘ CÂU HỎI & BÀI TẬP SGK/SGV (COLLAPSIBLE) -->
+    <section id="sec-sbt" class="study-card bg-white border-2 border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm transition-all duration-300 space-y-6">
+      <div class="flex items-center justify-between border-b pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl">
+            <i class="ph-bold ph-book-bookmark"></i>
+          </div>
+          <div>
+            <h2 class="text-lg md:text-xl font-bold text-slate-900">8. Hướng dẫn giải toàn bộ bài tập & câu hỏi SGK/SGV</h2>
+            <p class="text-xs text-slate-500">Lời giải chi tiết chuẩn tác giả từ Sách Giáo Viên Tin học 9 (KNTT Trang 24 – 28)</p>
+          </div>
+        </div>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          SGK Trang 9 – 11
+        </span>
+      </div>
+
+      <div class="space-y-4 text-xs md:text-sm">
+
+        <!-- BÀI 2.1: HĐ 1 SGK TRANG 9 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-teal-900">Hoạt động 1 (Trang 9): Tìm hiểu thông tin chọn trường của bạn An</span>
+            <button onclick="toggleSbtAnswer('sbt2_1')" class="px-2.5 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold border border-teal-200 transition">
+              Xem lời giải
+            </button>
+          </div>
+          <p class="text-slate-600 text-xs">
+            Minh gửi cho An địa chỉ trang web giới thiệu một trường THPT. Thấy nhiều chi tiết ấn tượng, An quyết định chọn làm nguyện vọng duy nhất mà không tìm hiểu thêm. Việc Minh chia sẻ và An vội vàng tin tưởng có thể xảy ra vấn đề gì?
+          </p>
+          <div id="sbt2_1" class="hidden p-3 bg-white rounded-lg border border-teal-200 text-xs text-slate-700 space-y-1.5">
+            <p><strong>Đáp án chuẩn SGV Tin học 9 Trang 25:</strong></p>
+            <p>- Thông tin trên website là của năm học 2001 - 2002, đã lỗi thời hơn 20 năm nên có thể không còn phản ánh đúng chất lượng hiện tại.</p>
+            <p>- Trang web thiếu các thông tin sống còn: mức học phí hiện hành, chất lượng đội ngũ giáo viên, kết quả thi tốt nghiệp và điểm chuẩn đầu vào gần đây.</p>
+            <p>- Do dựa trên thông tin chưa được kiểm chứng và thiếu cập nhật, An có nguy cơ đưa ra quyết định sai lầm (ví dụ học phí quá đắt so với tài chính gia đình).</p>
+            <p>- Việc chỉ đăng kí duy nhất 1 nguyện vọng khiến An đối mặt với rủi ro bị loại và không còn cơ hội xét tuyển các trường THPT khác.</p>
+          </div>
+        </div>
+
+        <!-- BÀI 2.2: CỦNG CỐ 1 SGK TRANG 10 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-teal-900">Câu hỏi củng cố 1 (Trang 10): Hiện tượng KOL quảng cáo sản phẩm</span>
+            <button onclick="toggleSbtAnswer('sbt2_2')" class="px-2.5 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold border border-teal-200 transition">
+              Xem lời giải
+            </button>
+          </div>
+          <p class="text-slate-600 text-xs">
+            KOL (Key Opinion Leader) là người dẫn dắt dư luận hay người có ảnh hưởng. Khi em thấy một KOL quảng cáo sản phẩm trên mạng, em sẽ ứng xử thế nào?
+          </p>
+          <div id="sbt2_2" class="hidden p-3 bg-white rounded-lg border border-teal-200 text-xs text-slate-700 space-y-1.5">
+            <p><strong>Đáp án chuẩn SGV Tin học 9 Trang 26:</strong></p>
+            <p>👉 <strong>Đáp án đúng: C. Cân nhắc, đánh giá chất lượng thông tin trước khi sử dụng sản phẩm.</strong></p>
+            <p><em>Phân tích sư phạm:</em> KOL nhận thù lao quảng cáo từ nhãn hàng nên thông tin thường mang tính thương mại một chiều, có thể phóng đại tính năng. Học sinh cần rèn luyện tư duy phản biện, kiểm tra giấy phép chứng nhận an toàn và đánh giá độc lập trước khi mua sản phẩm.</p>
+          </div>
+        </div>
+
+        <!-- BÀI 2.3: HĐ 2 SGK TRANG 10 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-teal-900">Hoạt động 2 (Trang 10): Thông tin hữu ích giúp chọn trường THPT</span>
+            <button onclick="toggleSbtAnswer('sbt2_3')" class="px-2.5 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold border border-teal-200 transition">
+              Xem lời giải
+            </button>
+          </div>
+          <p class="text-slate-600 text-xs">
+            1. Hãy tìm kiếm và lựa chọn thông tin mà theo em là hữu ích giúp em chọn trường THPT. 2. Tại sao thông tin đó là hữu ích đối với việc giải quyết vấn đề chọn trường của em?
+          </p>
+          <div id="sbt2_3" class="hidden p-3 bg-white rounded-lg border border-teal-200 text-xs text-slate-700 space-y-1.5">
+            <p><strong>Đáp án chuẩn SGV Tin học 9 Trang 26:</strong></p>
+            <p>1. Thông tin hữu ích cần tìm: Bảng điểm chuẩn xét tuyển vào lớp 10 của các trường trong 3 năm gần nhất; chỉ tiêu tuyển sinh; mức học phí và các khoản đóng góp; khoảng cách từ nhà đến trường; các môn học chuyên hoặc tổ hợp môn thế mạnh của trường.</p>
+            <p>2. Giải thích tính hữu ích: Các thông tin này giúp học sinh đánh giá chính xác khả năng trúng tuyển của bản thân, cân đối điều kiện tài chính gia đình và chọn đúng trường phù hợp với định hướng nghề nghiệp tương lai.</p>
+          </div>
+        </div>
+
+        <!-- BÀI 2.4: CỦNG CỐ 2 SGK TRANG 11 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-teal-900">Câu hỏi củng cố 2 (Trang 11): Sơ suất về thời hạn nộp nguyện vọng của bạn An</span>
+            <button onclick="toggleSbtAnswer('sbt2_4')" class="px-2.5 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold border border-teal-200 transition">
+              Xem lời giải
+            </button>
+          </div>
+          <p class="text-slate-600 text-xs">
+            Trong khi tìm thông tin về các trường THPT, bạn An đã không để ý đến thời gian đăng kí nguyện vọng dự thi và xét tuyển vào lớp 10 các trường THPT công lập. Theo em: a) Sơ suất này vi phạm tiêu chí nào về chất lượng thông tin? b) Điều đó có thể dẫn đến khó khăn gì cho bạn An?
+          </p>
+          <div id="sbt2_4" class="hidden p-3 bg-white rounded-lg border border-teal-200 text-xs text-slate-700 space-y-1.5">
+            <p><strong>Đáp án chuẩn SGV Tin học 9 Trang 27:</strong></p>
+            <p><strong>a) Tiêu chí vi phạm:</strong> Vi phạm <strong>TÍNH ĐẦY ĐỦ</strong> của thông tin đối với việc đăng kí nguyện vọng xét tuyển (thông tin An thu thập thiếu một khía cạnh sống còn là thời hạn nộp hồ sơ).</p>
+            <p><strong>b) Khó khăn:</strong> An có thể bị quá hạn nộp hồ sơ, cổng thông tin tuyển sinh khóa dữ liệu, dẫn đến mất quyền dự thi và mất cơ hội trúng tuyển vào ngôi trường mà bạn mong muốn.</p>
+          </div>
+        </div>
+
+        <!-- BÀI 2.5: HOẠT ĐỘNG LUYỆN TẬP SGK TRANG 11 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-teal-900">Hoạt động Luyện tập (Trang 11): Phân tích chất lượng thông tin tham quan nông trại</span>
+            <button onclick="toggleSbtAnswer('sbt2_5')" class="px-2.5 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold border border-teal-200 transition">
+              Xem lời giải
+            </button>
+          </div>
+          <p class="text-slate-600 text-xs">
+            Để chuẩn bị cho chuyến tham quan nông trại, An gọi đến số điện thoại trên web nông trại nhưng không liên lạc được. Minh phán đoán đầu số đã thay đổi nhưng web chưa cập nhật nên tìm kiếm trên website nhà mạng viễn thông và liên hệ thành công. Em hãy nhận xét về chất lượng thông tin mỗi bạn thu nhận được theo 4 tiêu chí ở Hình 2.2.
+          </p>
+          <div id="sbt2_5" class="hidden p-3 bg-white rounded-lg border border-teal-200 text-xs text-slate-700 space-y-1.5">
+            <p><strong>Đáp án chuẩn SGV Tin học 9 Trang 27:</strong></p>
+            <p>• <strong>Thông tin của bạn An:</strong></p>
+            <p>- Nguồn gốc: Lấy từ nguồn đáng tin cậy (website chính thức của nông trại).</p>
+            <p>- Tính mới (cập nhật): <strong>KHÔNG ĐẠT</strong> vì đầu số đã đổi nhưng web chưa cập nhật, thông tin đã bị lỗi thời.</p>
+            <p>- Tính chính xác: <strong>KHÔNG ĐẠT</strong> tại thời điểm gọi.</p>
+            <p>- Tính sử dụng được: <strong>KHÔNG ĐẠT</strong> vì không liên hệ được, thông tin trở nên vô ích.</p>
+            <p>• <strong>Thông tin của bạn Minh:</strong></p>
+            <p>- Tính mới: <strong>ĐẠT</strong> vì lấy từ cơ sở dữ liệu mới nhất của nhà mạng viễn thông.</p>
+            <p>- Tính chính xác: <strong>ĐẠT</strong> (số điện thoại đúng sự thật, đổ chuông liên hệ thành công).</p>
+            <p>- Tính đầy đủ & sử dụng được: <strong>ĐẠT</strong> vì đáp ứng hoàn hảo mục tiêu liên hệ đặt lịch tham quan nông trại.</p>
+            <p>=> <em>Bài học:</em> Không ỷ lại một nguồn duy nhất; chủ động tìm kiếm nguồn chéo để cập nhật khi thông tin có dấu hiệu lỗi thời.</p>
+          </div>
+        </div>
+
+        <!-- BÀI 2.6: HOẠT ĐỘNG VẬN DỤNG SGK TRANG 11 -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-teal-900">Hoạt động Vận dụng (Trang 11): Chiếc máy tính điện tử đầu tiên trên thế giới</span>
+            <button onclick="toggleSbtAnswer('sbt2_6')" class="px-2.5 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold border border-teal-200 transition">
+              Xem lời giải
+            </button>
+          </div>
+          <p class="text-slate-600 text-xs">
+            Em hãy tìm trên Internet thông tin về chiếc máy tính điện tử kĩ thuật số đầu tiên trên thế giới. Đánh giá chất lượng thông tin tìm được.
+          </p>
+          <div id="sbt2_6" class="hidden p-3 bg-white rounded-lg border border-teal-200 text-xs text-slate-700 space-y-1.5">
+            <p><strong>Đáp án chuẩn SGV Tin học 9 Trang 27 – 28:</strong></p>
+            <p>1. Kết quả tìm kiếm trên Internet thường đưa ra nhiều đáp án khác nhau:</p>
+            <p>- <strong>ENIAC (1946 tại Mỹ):</strong> Thường được coi là máy tính điện tử số đa năng đầu tiên có thể lập trình được.</p>
+            <p>- <strong>ABC (Atanasoff–Berry Computer, 1942 tại Mỹ):</strong> Máy tính điện tử số đầu tiên nhưng giải hệ phương trình tuyến tính chuyên biệt, không thể lập trình.</p>
+            <p>- <strong>Colossus (1943 tại Anh):</strong> Máy tính điện tử giải mã mật mã Lorenz của Đức trong Thế chiến 2, giải mật muộn nên thông tin xuất hiện sau.</p>
+            <p>2. Đánh giá chất lượng thông tin:</p>
+            <p>- Sự khác biệt bắt nguồn từ các giai đoạn phát triển lịch sử: từ mốc ý tưởng sáng chế, chế tạo thử nghiệm bí mật quân sự đến khi được giải mật và công bố đại chúng.</p>
+            <p>- Bài tập giúp học sinh rèn luyện tư duy xét đoán: Khi thông tin trên mạng không thống nhất, cần đối chiếu với các nguồn tài liệu học thuật chính thống (bách khoa toàn thư Britannica, bảo tàng lịch sử máy tính) để có kết luận toàn diện, chính xác.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <!-- FOOTER -->
@@ -899,8 +1047,14 @@
       if (el) el.classList.toggle('hidden');
     }
 
+    // Toggle SBT Answers
+    function toggleSbtAnswer(elId) {
+      const el = document.getElementById(elId);
+      if (el) el.classList.toggle('hidden');
+    }
+
     // Quản lý hoàn thành bài học
-    const allSectionIds = ['sec-muctieu', 'sec-khoidong', 'sec-kienthuc', 'sec-luyentap', 'sec-vandung', 'sec-tomtat', 'sec-danhgia'];
+    const allSectionIds = ['sec-muctieu', 'sec-khoidong', 'sec-kienthuc', 'sec-luyentap', 'sec-vandung', 'sec-tomtat', 'sec-danhgia', 'sec-sbt'];
     let completedSections = new Set();
 
     function updateProgressBar() {
