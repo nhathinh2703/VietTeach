@@ -5,8 +5,8 @@ VietTeach - Export Sổ Tay Python 10 (11 Chuyên đề) sang file Word (.docx) 
 - Đầu ra:
   1. D:\GitHub\VietTeach\so-tay-python\so-tay-python-10.docx
   2. D:\GitHub\VietTeach\lessons\lop-10\cam-nang-tra-cuu-nhanh-python-chu-de-5-bai-16-32.docx
-- Thiết kế thân thiện với cả học sinh (in/đọc) và giáo viên (dễ chỉnh sửa trực tiếp bằng
-  Heading 1, Heading 2, bảng, danh sách, hộp code sáng màu).
+- Cỡ chữ lớn dễ đọc (11.5pt văn bản, 10.5pt code/bảng), toàn bộ ký hiệu/icon dùng
+  ký tự chuẩn có mặt 100% trong Arial & Consolas để không bao giờ bị lỗi ô vuông.
 """
 
 import os
@@ -31,6 +31,72 @@ from generate_11_so_tay_lessons import LESSON_PAGES
 
 
 # ==============================================================================
+# CHUẨN HÓA KÝ HIỆU / ICON AN TOÀN 100% CHO WORD (ARIAL & CONSOLAS)
+# ==============================================================================
+SYMBOL_REPLACEMENTS = [
+    ("➔", "→"),
+    ("👉 ", "► "),
+    ("👉", "► "),
+    ("✅ Kết quả:", "► Kết quả:"),
+    ("✅ ", "[ĐÚNG] "),
+    ("❌ ", "[SAI] "),
+    ("✔️ ", "■ "),
+    ("⚠️ ", "[LƯU Ý] "),
+    ("⚠️", "[LƯU Ý]"),
+    ("💡 Mẹo", "► Mẹo"),
+    ("💡 ", "► "),
+    ("💡", "►"),
+    ("⏱️ ", "▲ "),
+    ("🚫 ", "▲ "),
+    ("🛑 ", "■ "),
+    ("⏩ ", "► "),
+    ("⌨️", ""),
+    ("📥", ""),
+    ("⚙️ ", "► "),
+    ("⚙️", ""),
+    ("📒 ", ""),
+    ("📑 ", "■ "),
+    ("📘 ", ""),
+    ("📂 ", ""),
+    ("🎯 ", ""),
+    ("🧠 ", "► "),
+    ("🐍 ", "► "),
+    ("🔠 ", "► "),
+    ("📐 ", "► "),
+    ("📝 ", "► "),
+    ("⭕ ", "► "),
+    ("💻 ", "► "),
+    ("🏷️ ", "► "),
+    ("📦 ", "► "),
+    ("🔄 ", "► "),
+    ("⚡ ", "► "),
+    ("⚖️ ", "► "),
+    ("🔗 ", "► "),
+    ("📍 ", "► "),
+    ("🔪 ", "► "),
+    ("🔍 ", "► "),
+    ("📊 ", "► "),
+    ("🔤 ", "► "),
+    ("🏠 ", "► "),
+    ("🌍 ", "► "),
+    ("🧪 ", "► "),
+    ("🖨️ ", "► "),
+    ("📁 ", "► "),
+    ("\ufe0f", ""),
+]
+
+
+def sanitize_for_word(text):
+    if not text:
+        return text
+    for old, new in SYMBOL_REPLACEMENTS:
+        text = text.replace(old, new)
+    # Loại bỏ các emoji ngoài BMP còn sót lại (nếu có trong tương lai)
+    text = re.sub(r'[\U00010000-\U0010FFFF]', '', text)
+    return text
+
+
+# ==============================================================================
 # XML HELPERS CHO WORD
 # ==============================================================================
 def set_cell_background(cell, fill_hex):
@@ -45,7 +111,7 @@ def set_cell_background(cell, fill_hex):
     tc_pr.append(shd)
 
 
-def set_cell_margins(cell, top=100, bottom=100, left=140, right=140):
+def set_cell_margins(cell, top=110, bottom=110, left=150, right=150):
     tc_pr = cell._tc.get_or_add_tcPr()
     for child in list(tc_pr):
         if child.tag == qn('w:tcMar'):
@@ -135,10 +201,15 @@ def set_table_fixed_widths(table, col_widths_inches):
 
 
 # ==============================================================================
-# BẢNG MÀU & STYLE CHUẨN
+# BẢNG MÀU & CỠ CHỮ CHUẨN DỄ ĐỌC
 # ==============================================================================
 FONT_BODY = "Arial"
 FONT_CODE = "Consolas"
+
+SIZE_BODY = 11.5
+SIZE_CODE = 10.5
+SIZE_TABLE = 10.5
+SIZE_TABLE_CODE = 10.0
 
 C_NAVY = RGBColor(15, 23, 42)         # #0F172A
 C_SLATE = RGBColor(30, 41, 59)        # #1E293B
@@ -156,7 +227,7 @@ INLINE_TAGS = {"strong", "b", "em", "i", "u", "code", "kbd", "span", "sup", "br"
 
 
 def clean_text(text):
-    return re.sub(r'\s+', ' ', text)
+    return sanitize_for_word(re.sub(r'\s+', ' ', text))
 
 
 def pick_color_from_classes(classes, default_color=None):
@@ -196,7 +267,7 @@ class SoTayDocxExporter:
             hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
             hr = hp.add_run("VIETTEACH  •  SỔ TAY TRA CỨU NHANH PYTHON 10 (GDPT 2018)")
             hr.font.name = FONT_BODY
-            hr.font.size = Pt(8)
+            hr.font.size = Pt(9)
             hr.font.color.rgb = C_MUTED
 
             # Footer trang 2 trở đi
@@ -204,51 +275,51 @@ class SoTayDocxExporter:
             fp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
             fr1 = fp.add_run("Tin học 10 - Kết nối tri thức (Bài 16 – 32)   |   Trang ")
             fr1.font.name = FONT_BODY
-            fr1.font.size = Pt(8.5)
+            fr1.font.size = Pt(9)
             fr1.font.color.rgb = C_MUTED
 
             fr_pg = fp.add_run()
             fr_pg.font.name = FONT_BODY
-            fr_pg.font.size = Pt(8.5)
+            fr_pg.font.size = Pt(9)
             fr_pg.font.bold = True
             fr_pg.font.color.rgb = C_TEAL
             add_field(fr_pg, "PAGE")
 
             fr2 = fp.add_run(" / ")
             fr2.font.name = FONT_BODY
-            fr2.font.size = Pt(8.5)
+            fr2.font.size = Pt(9)
             fr2.font.color.rgb = C_MUTED
 
             fr_tot = fp.add_run()
             fr_tot.font.name = FONT_BODY
-            fr_tot.font.size = Pt(8.5)
+            fr_tot.font.size = Pt(9)
             fr_tot.font.bold = True
             fr_tot.font.color.rgb = C_TEAL
             add_field(fr_tot, "NUMPAGES")
 
         normal = self.doc.styles['Normal']
         normal.font.name = FONT_BODY
-        normal.font.size = Pt(10.5)
+        normal.font.size = Pt(SIZE_BODY)
         normal.font.color.rgb = C_SLATE
-        normal.paragraph_format.space_after = Pt(4)
-        normal.paragraph_format.line_spacing = 1.18
+        normal.paragraph_format.space_after = Pt(5)
+        normal.paragraph_format.line_spacing = 1.22
 
         h1 = self.doc.styles['Heading 1']
         h1.font.name = FONT_BODY
-        h1.font.size = Pt(15)
+        h1.font.size = Pt(17)
         h1.font.bold = True
         h1.font.color.rgb = C_NAVY
         h1.paragraph_format.space_before = Pt(4)
-        h1.paragraph_format.space_after = Pt(4)
+        h1.paragraph_format.space_after = Pt(5)
         h1.paragraph_format.keep_with_next = True
 
         h2 = self.doc.styles['Heading 2']
         h2.font.name = FONT_BODY
-        h2.font.size = Pt(12)
+        h2.font.size = Pt(13.5)
         h2.font.bold = True
         h2.font.color.rgb = C_BLUE
-        h2.paragraph_format.space_before = Pt(10)
-        h2.paragraph_format.space_after = Pt(4)
+        h2.paragraph_format.space_before = Pt(12)
+        h2.paragraph_format.space_after = Pt(5)
         h2.paragraph_format.keep_with_next = True
 
     def add_cover_and_toc(self):
@@ -257,7 +328,7 @@ class SoTayDocxExporter:
         cell = tbl.cell(0, 0)
         set_table_fixed_widths(tbl, [CONTENT_WIDTH_IN])
         set_cell_background(cell, "F0FDFA")
-        set_cell_margins(cell, top=180, bottom=180, left=220, right=220)
+        set_cell_margins(cell, top=190, bottom=190, left=220, right=220)
         set_cell_borders(
             cell,
             top={'val': 'single', 'sz': 14, 'color': '0F766E'},
@@ -270,49 +341,49 @@ class SoTayDocxExporter:
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_after = Pt(3)
 
-        r1 = p.add_run("📒 VIETTEACH • TÀI LIỆU HỌC TẬP TIN HỌC 10 (GDPT 2018)\n")
+        r1 = p.add_run("VIETTEACH  •  TÀI LIỆU HỌC TẬP TIN HỌC 10 (GDPT 2018)\n")
         r1.font.name = FONT_BODY
-        r1.font.size = Pt(9.5)
+        r1.font.size = Pt(10.5)
         r1.font.bold = True
         r1.font.color.rgb = C_TEAL
 
         r2 = p.add_run("SỔ TAY TRA CỨU NHANH LẬP TRÌNH PYTHON 10\n")
         r2.font.name = FONT_BODY
-        r2.font.size = Pt(18)
+        r2.font.size = Pt(20)
         r2.font.bold = True
         r2.font.color.rgb = C_NAVY
 
-        r3 = p.add_run("11 Chuyên đề trọng tâm • Bám sát SGK Kết nối tri thức (Bài 16 – 32)")
+        r3 = p.add_run("11 Chuyên đề trọng tâm  •  Bám sát SGK Kết nối tri thức (Bài 16 – 32)")
         r3.font.name = FONT_BODY
-        r3.font.size = Pt(10.5)
+        r3.font.size = Pt(11.5)
         r3.font.bold = True
         r3.font.color.rgb = C_BLUE
 
         p_intro = self.doc.add_paragraph()
-        p_intro.paragraph_format.space_before = Pt(8)
-        p_intro.paragraph_format.space_after = Pt(6)
+        p_intro.paragraph_format.space_before = Pt(9)
+        p_intro.paragraph_format.space_after = Pt(7)
         ri = p_intro.add_run(
             "Tài liệu tổng hợp toàn bộ cú pháp cốt lõi, bảng tra cứu hàm, mô hình thuật toán "
             "và các bẫy lỗi thường gặp khi lập trình Python lớp 10. Học sinh có thể dùng để ôn tập nhanh "
             "trước giờ thực hành và kỳ kiểm tra."
         )
-        ri.font.size = Pt(10)
+        ri.font.size = Pt(11)
         ri.font.italic = True
         ri.font.color.rgb = C_MUTED
 
         p_toc_title = self.doc.add_paragraph()
         p_toc_title.paragraph_format.space_before = Pt(4)
-        p_toc_title.paragraph_format.space_after = Pt(4)
+        p_toc_title.paragraph_format.space_after = Pt(5)
         p_toc_title.paragraph_format.keep_with_next = True
-        rt = p_toc_title.add_run("📑 MỤC LỤC 11 CHUYÊN ĐỀ")
+        rt = p_toc_title.add_run("■ MỤC LỤC 11 CHUYÊN ĐỀ")
         rt.font.name = FONT_BODY
-        rt.font.size = Pt(11.5)
+        rt.font.size = Pt(12.5)
         rt.font.bold = True
         rt.font.color.rgb = C_NAVY
 
         toc_tbl = self.doc.add_table(rows=1, cols=3)
         toc_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-        widths = [0.65, 4.92, 1.20]
+        widths = [0.65, 4.82, 1.30]
 
         hdr_cells = toc_tbl.rows[0].cells
         set_row_header(toc_tbl.rows[0])
@@ -321,7 +392,7 @@ class SoTayDocxExporter:
         for i, h_text in enumerate(headers):
             c = hdr_cells[i]
             set_cell_background(c, "1E293B")
-            set_cell_margins(c, top=75, bottom=75, left=100, right=100)
+            set_cell_margins(c, top=80, bottom=80, left=100, right=100)
             set_cell_borders(
                 c,
                 top={'sz': 6, 'color': '1E293B'},
@@ -335,7 +406,7 @@ class SoTayDocxExporter:
                 cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
             cr = cp.add_run(h_text)
             cr.font.name = FONT_BODY
-            cr.font.size = Pt(9.5)
+            cr.font.size = Pt(10.5)
             cr.font.bold = True
             cr.font.color.rgb = C_WHITE
 
@@ -343,11 +414,11 @@ class SoTayDocxExporter:
             row = toc_tbl.add_row()
             set_row_cant_split(row)
             bg = "FFFFFF" if idx % 2 == 0 else "F8FAFC"
-            vals = [l['id'], f"Chuyên đề {l['id']}: {l['title']}", f"Bài {l['sgk']}"]
+            vals = [l['id'], f"Chuyên đề {l['id']}: {sanitize_for_word(l['title'])}", f"Bài {l['sgk']}"]
             for i, val in enumerate(vals):
                 c = row.cells[i]
                 set_cell_background(c, bg)
-                set_cell_margins(c, top=65, bottom=65, left=100, right=100)
+                set_cell_margins(c, top=70, bottom=70, left=100, right=100)
                 set_cell_borders(
                     c,
                     top={'sz': 4, 'color': 'E2E8F0'},
@@ -362,7 +433,7 @@ class SoTayDocxExporter:
                     cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 cr = cp.add_run(val)
                 cr.font.name = FONT_BODY
-                cr.font.size = Pt(9.5)
+                cr.font.size = Pt(10.5)
                 if i == 0:
                     cr.font.bold = True
                     cr.font.color.rgb = C_BLUE
@@ -387,8 +458,8 @@ class SoTayDocxExporter:
         is_code=False,
         superscript=False,
         color=None,
-        base_size=10.5,
-        code_size=9.5,
+        base_size=SIZE_BODY,
+        code_size=SIZE_CODE,
         highlight_bg=None,
     ):
         if isinstance(node, Comment):
@@ -458,12 +529,12 @@ class SoTayDocxExporter:
                 highlight_bg=new_bg,
             )
 
-    def _flush_inline_buffer(self, container, buf, space_after=3, base_size=10.0, code_size=9.5, keep_with_next=False):
+    def _flush_inline_buffer(self, container, buf, space_after=4, base_size=SIZE_BODY, code_size=SIZE_CODE, keep_with_next=False):
         if not buf:
             return None
         p = container.add_paragraph()
         p.paragraph_format.space_after = Pt(space_after)
-        p.paragraph_format.line_spacing = 1.15
+        p.paragraph_format.line_spacing = 1.2
         if keep_with_next:
             p.paragraph_format.keep_with_next = True
         for node in buf:
@@ -473,10 +544,10 @@ class SoTayDocxExporter:
             return None
         return p
 
-    def _add_paragraph_from_node(self, container, node, space_after=4, base_size=10.5, code_size=9.5, keep_with_next=False):
+    def _add_paragraph_from_node(self, container, node, space_after=4, base_size=SIZE_BODY, code_size=SIZE_CODE, keep_with_next=False):
         p = container.add_paragraph()
         p.paragraph_format.space_after = Pt(space_after)
-        p.paragraph_format.line_spacing = 1.15
+        p.paragraph_format.line_spacing = 1.2
         if keep_with_next:
             p.paragraph_format.keep_with_next = True
         self._append_inline_runs(p, node, base_size=base_size, code_size=code_size)
@@ -518,7 +589,7 @@ class SoTayDocxExporter:
             set_table_fixed_widths(tbl, [CONTENT_WIDTH_IN])
 
         set_cell_background(cell, "F1F5F9")
-        set_cell_margins(cell, top=90, bottom=90, left=150, right=140)
+        set_cell_margins(cell, top=100, bottom=100, left=160, right=140)
         set_cell_borders(
             cell,
             top={'val': 'single', 'sz': 4, 'color': 'CBD5E1'},
@@ -532,24 +603,24 @@ class SoTayDocxExporter:
             p = cell.paragraphs[0] if first else cell.add_paragraph()
             first = False
             p.paragraph_format.space_before = Pt(0)
-            p.paragraph_format.space_after = Pt(1.5)
-            p.paragraph_format.line_spacing = 1.15
+            p.paragraph_format.space_after = Pt(2)
+            p.paragraph_format.line_spacing = 1.18
             if indent:
                 r_ind = p.add_run(indent)
                 r_ind.font.name = FONT_CODE
-                r_ind.font.size = Pt(9.5)
+                r_ind.font.size = Pt(SIZE_CODE)
             self._append_code_line_runs(p, line_node)
 
         sp = container.add_paragraph()
         sp.paragraph_format.space_before = Pt(0)
-        sp.paragraph_format.space_after = Pt(3)
+        sp.paragraph_format.space_after = Pt(4)
         sp.paragraph_format.line_spacing = 1.0
 
     def _append_code_line_runs(self, p, node, color=None, bold=False):
         if isinstance(node, Comment):
             return
         if isinstance(node, NavigableString):
-            txt = str(node).replace("\r", "").replace("\n", "")
+            txt = sanitize_for_word(str(node).replace("\r", "").replace("\n", ""))
             if not txt.strip() and len(p.runs) == 0:
                 return
             txt = re.sub(r'[ \t]{2,}', ' ', txt) if txt.strip() == "" else txt
@@ -557,7 +628,7 @@ class SoTayDocxExporter:
                 return
             r = p.add_run(txt)
             r.font.name = FONT_CODE
-            r.font.size = Pt(9.5)
+            r.font.size = Pt(SIZE_CODE)
             r.font.bold = bold
             r.font.color.rgb = color if color else C_NAVY
             return
@@ -623,7 +694,7 @@ class SoTayDocxExporter:
                 txt_len = len(clean_text(c.get_text()))
                 col_scores[i] = max(col_scores[i], min(txt_len, 45))
         total_score = sum(col_scores)
-        col_widths = [max(0.85, CONTENT_WIDTH_IN * (s / total_score)) for s in col_scores]
+        col_widths = [max(0.9, CONTENT_WIDTH_IN * (s / total_score)) for s in col_scores]
         scale = CONTENT_WIDTH_IN / sum(col_widths)
         col_widths = [w * scale for w in col_widths]
 
@@ -638,7 +709,7 @@ class SoTayDocxExporter:
                 wcell = row.cells[c_idx]
                 wcell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
                 set_cell_background(wcell, bg_row)
-                set_cell_margins(wcell, top=70, bottom=70, left=100, right=100)
+                set_cell_margins(wcell, top=80, bottom=80, left=105, right=105)
                 set_cell_borders(
                     wcell,
                     top={'sz': 4, 'color': '1E293B' if is_hdr else 'CBD5E1'},
@@ -649,22 +720,22 @@ class SoTayDocxExporter:
                 p = wcell.paragraphs[0]
                 p.paragraph_format.space_before = Pt(0)
                 p.paragraph_format.space_after = Pt(0)
-                p.paragraph_format.line_spacing = 1.12
+                p.paragraph_format.line_spacing = 1.15
                 if c_idx < len(cells):
                     self._append_inline_runs(
                         p,
                         cells[c_idx],
                         bold=is_hdr,
                         color=C_WHITE if is_hdr else C_SLATE,
-                        base_size=9.5,
-                        code_size=9.0,
+                        base_size=SIZE_TABLE,
+                        code_size=SIZE_TABLE_CODE,
                     )
 
         set_table_fixed_widths(tbl, col_widths)
 
         sp = self.doc.add_paragraph()
         sp.paragraph_format.space_before = Pt(0)
-        sp.paragraph_format.space_after = Pt(4)
+        sp.paragraph_format.space_after = Pt(5)
         sp.paragraph_format.line_spacing = 1.0
 
     # --------------------------------------------------------------------------
@@ -672,7 +743,7 @@ class SoTayDocxExporter:
     # --------------------------------------------------------------------------
     def _detect_callout_theme(self, tag):
         classes = " ".join(tag.get("class") or [])
-        txt_head = clean_text(tag.get_text())[:80]
+        txt_head = re.sub(r'\s+', ' ', tag.get_text())[:80]
         if "rose" in classes or "⚠️" in txt_head or "❌" in txt_head or "🚫" in txt_head or "🛑" in txt_head:
             return ("FEF2F2", "E11D48")
         if "amber" in classes or "💡" in txt_head or "⏱️" in txt_head or "⚡" in txt_head:
@@ -696,7 +767,6 @@ class SoTayDocxExporter:
         return False
 
     def _has_code_box_inside(self, tag):
-        """Kiểm tra bản thân tag hoặc con cháu của nó có chứa hộp code hay không"""
         if tag.name == "div" and self._is_pure_code_box(tag):
             return True
         for d in tag.find_all("div"):
@@ -708,10 +778,10 @@ class SoTayDocxExporter:
         title_div = div_tag.find("div", recursive=False)
         if title_div:
             p = self.doc.add_paragraph()
-            p.paragraph_format.space_before = Pt(2)
-            p.paragraph_format.space_after = Pt(3)
+            p.paragraph_format.space_before = Pt(3)
+            p.paragraph_format.space_after = Pt(4)
             p.paragraph_format.keep_with_next = True
-            self._append_inline_runs(p, title_div, bold=True, color=C_BLUE, base_size=10.5)
+            self._append_inline_runs(p, title_div, bold=True, color=C_BLUE, base_size=SIZE_BODY)
 
         grid = div_tag.find("div", class_=lambda c: c and "grid" in c)
         if not grid:
@@ -731,7 +801,7 @@ class SoTayDocxExporter:
             bg = bgs[idx % len(bgs)]
             bc = bdrs[idx % len(bdrs)]
             set_cell_background(c, bg)
-            set_cell_margins(c, top=85, bottom=85, left=100, right=100)
+            set_cell_margins(c, top=95, bottom=95, left=110, right=110)
             set_cell_borders(
                 c,
                 top={'sz': 6, 'color': bc},
@@ -742,7 +812,7 @@ class SoTayDocxExporter:
             c.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
             p = c.paragraphs[0]
             p.paragraph_format.space_after = Pt(0)
-            p.paragraph_format.line_spacing = 1.15
+            p.paragraph_format.line_spacing = 1.18
 
             inner_divs = st.find_all("div")
             texts = [d for d in inner_divs if not d.find("div")]
@@ -755,18 +825,18 @@ class SoTayDocxExporter:
                         bold=(t_idx == 0),
                         is_code=(t_idx > 0),
                         color=C_NAVY if t_idx == 0 else C_BLUE,
-                        base_size=9.5,
-                        code_size=9.5,
+                        base_size=SIZE_TABLE,
+                        code_size=SIZE_TABLE_CODE,
                     )
             else:
-                self._append_inline_runs(p, st, base_size=9.5)
+                self._append_inline_runs(p, st, base_size=SIZE_TABLE)
 
         col_w = CONTENT_WIDTH_IN / len(steps)
         set_table_fixed_widths(tbl, [col_w] * len(steps))
 
         sp = self.doc.add_paragraph()
         sp.paragraph_format.space_before = Pt(0)
-        sp.paragraph_format.space_after = Pt(4)
+        sp.paragraph_format.space_after = Pt(5)
         sp.paragraph_format.line_spacing = 1.0
 
     def _render_quiz_card(self, div_tag):
@@ -777,17 +847,19 @@ class SoTayDocxExporter:
             if ch.name == "div" and "justify-between" in classes:
                 spans = ch.find_all("span", recursive=False)
                 p = self.doc.add_paragraph()
-                p.paragraph_format.space_before = Pt(4)
-                p.paragraph_format.space_after = Pt(2)
+                p.paragraph_format.space_before = Pt(5)
+                p.paragraph_format.space_after = Pt(3)
                 p.paragraph_format.keep_with_next = True
                 if spans:
                     r_q = p.add_run(clean_text(spans[0].get_text()))
+                    r_q.font.name = FONT_BODY
                     r_q.font.bold = True
-                    r_q.font.size = Pt(10.5)
+                    r_q.font.size = Pt(SIZE_BODY)
                     r_q.font.color.rgb = C_NAVY
                     if len(spans) > 1:
                         r_b = p.add_run(f"  [{clean_text(spans[1].get_text())}]")
-                        r_b.font.size = Pt(9)
+                        r_b.font.name = FONT_BODY
+                        r_b.font.size = Pt(10)
                         r_b.font.bold = True
                         r_b.font.color.rgb = C_BLUE
                 else:
@@ -806,7 +878,7 @@ class SoTayDocxExporter:
         cell = tbl.rows[0].cells[0]
         set_table_fixed_widths(tbl, [CONTENT_WIDTH_IN])
         set_cell_background(cell, bg_hex)
-        set_cell_margins(cell, top=85, bottom=85, left=140, right=140)
+        set_cell_margins(cell, top=95, bottom=95, left=150, right=150)
         set_cell_borders(
             cell,
             top={'sz': 4, 'color': 'E2E8F0'},
@@ -820,24 +892,24 @@ class SoTayDocxExporter:
 
         sp = self.doc.add_paragraph()
         sp.paragraph_format.space_before = Pt(0)
-        sp.paragraph_format.space_after = Pt(4)
+        sp.paragraph_format.space_after = Pt(5)
         sp.paragraph_format.line_spacing = 1.0
 
     def _render_list(self, container, list_tag, ordered=False):
         items = list_tag.find_all("li", recursive=False)
         for idx, li in enumerate(items, 1):
             p = container.add_paragraph()
-            p.paragraph_format.left_indent = Inches(0.22)
-            p.paragraph_format.first_line_indent = Inches(-0.14)
-            p.paragraph_format.space_after = Pt(2)
-            p.paragraph_format.line_spacing = 1.15
+            p.paragraph_format.left_indent = Inches(0.24)
+            p.paragraph_format.first_line_indent = Inches(-0.16)
+            p.paragraph_format.space_after = Pt(3)
+            p.paragraph_format.line_spacing = 1.2
             prefix = f"{idx}. " if ordered else "•  "
             rp = p.add_run(prefix)
             rp.font.name = FONT_BODY
-            rp.font.size = Pt(10)
+            rp.font.size = Pt(SIZE_BODY)
             rp.font.bold = True
             rp.font.color.rgb = C_BLUE if ordered else C_TEAL
-            self._append_inline_runs(p, li, base_size=10.0, code_size=9.5)
+            self._append_inline_runs(p, li, base_size=SIZE_BODY, code_size=SIZE_CODE)
 
     def _render_children_into_container(self, container, parent_tag, in_callout=False):
         inline_buf = []
@@ -857,13 +929,11 @@ class SoTayDocxExporter:
             classes = ch.get("class") or []
             cls_str = " ".join(classes)
 
-            # Các thẻ inline đi chung 1 đoạn văn bản
             if name in INLINE_TAGS:
                 inline_buf.append(ch)
                 continue
 
-            # Gặp block tag -> flush buffer inline trước
-            self._flush_inline_buffer(container, inline_buf, space_after=3, base_size=10.0, code_size=9.5)
+            self._flush_inline_buffer(container, inline_buf, space_after=4, base_size=SIZE_BODY, code_size=SIZE_CODE)
             inline_buf = []
 
             if name == "table":
@@ -893,7 +963,7 @@ class SoTayDocxExporter:
 
             self._render_block(container, ch, in_callout=in_callout)
 
-        self._flush_inline_buffer(container, inline_buf, space_after=3, base_size=10.0, code_size=9.5)
+        self._flush_inline_buffer(container, inline_buf, space_after=4, base_size=SIZE_BODY, code_size=SIZE_CODE)
 
     def _render_block(self, container, tag, in_callout=False):
         name = tag.name.lower()
@@ -901,7 +971,7 @@ class SoTayDocxExporter:
         cls_str = " ".join(classes)
 
         if name == "p":
-            self._add_paragraph_from_node(container, tag, space_after=3, base_size=10.0, code_size=9.5)
+            self._add_paragraph_from_node(container, tag, space_after=4, base_size=SIZE_BODY, code_size=SIZE_CODE)
             return
 
         if name in ("ul", "ol"):
@@ -910,32 +980,29 @@ class SoTayDocxExporter:
 
         if name in INLINE_TAGS:
             self._add_paragraph_from_node(
-                container, tag, space_after=3, base_size=10.5, code_size=9.5, keep_with_next=(name == "span")
+                container, tag, space_after=4, base_size=SIZE_BODY, code_size=SIZE_CODE, keep_with_next=(name == "span")
             )
             return
 
         if name != "div":
-            self._add_paragraph_from_node(container, tag, space_after=3)
+            self._add_paragraph_from_node(container, tag, space_after=4)
             return
 
-        # Nếu là câu hỏi Mini-Quiz (bên trong grid hoặc trực tiếp)
         if tag.find("details") and container is self.doc:
             self._render_quiz_card(tag)
             return
 
-        # Nếu bản thân div là hộp code thuần túy
         if self._is_pure_code_box(tag):
             self._add_code_box(container, tag)
             return
 
-        # Nếu là sub-card mang màu cảnh báo/mẹo KHÔNG chứa hộp code bên trong -> đóng khung Callout đẹp
         if not in_callout and container is self.doc and "bg-slate-900" not in cls_str and not self._has_code_box_inside(tag):
             is_subcard = any(k in cls_str for k in ("rounded-xl", "rounded-2xl")) and any(
                 k in cls_str for k in ("border", "bg-rose", "bg-amber", "bg-emerald", "bg-blue")
             )
             if is_subcard:
                 bg_hex, border_hex = self._detect_callout_theme(tag)
-                head_txt = clean_text(tag.get_text())[:60]
+                head_txt = re.sub(r'\s+', ' ', tag.get_text())[:60]
                 is_alert_box = (
                     bg_hex in ("FEF2F2", "FFFBEB")
                     or any(em in head_txt for em in ("⚠️", "💡", "⏱️", "❌", "✅", "🚫", "🎯", "⚡"))
@@ -944,32 +1011,31 @@ class SoTayDocxExporter:
                     self._add_callout_container(tag, bg_hex, border_hex)
                     return
 
-        # Header flex (vd: "1. Lệnh split() ... [Tách từ]")
         if "justify-between" in cls_str and tag.find("span"):
             spans = tag.find_all("span", recursive=False)
             p = container.add_paragraph()
-            p.paragraph_format.space_before = Pt(4)
-            p.paragraph_format.space_after = Pt(2)
+            p.paragraph_format.space_before = Pt(5)
+            p.paragraph_format.space_after = Pt(3)
             p.paragraph_format.keep_with_next = True
             for idx, sp_tag in enumerate(spans):
                 if idx == 0:
-                    self._append_inline_runs(p, sp_tag, bold=True, color=C_NAVY, base_size=10.5)
+                    self._append_inline_runs(p, sp_tag, bold=True, color=C_NAVY, base_size=SIZE_BODY)
                 else:
                     r_b = p.add_run(f"  [{clean_text(sp_tag.get_text())}]")
-                    r_b.font.size = Pt(9)
+                    r_b.font.name = FONT_BODY
+                    r_b.font.size = Pt(10)
                     r_b.font.color.rgb = C_MUTED
             return
 
-        # Khối dòng giải thích cú pháp code-font (không có nền hộp code)
         if "code-font" in cls_str and not self._is_pure_code_box(tag):
             child_divs = [c for c in tag.children if isinstance(c, Tag) and c.name == "div"]
             if child_divs:
                 for cd in child_divs:
                     p = container.add_paragraph()
-                    p.paragraph_format.left_indent = Inches(0.15)
-                    p.paragraph_format.space_after = Pt(2)
-                    p.paragraph_format.line_spacing = 1.15
-                    self._append_inline_runs(p, cd, base_size=9.5, code_size=9.5)
+                    p.paragraph_format.left_indent = Inches(0.18)
+                    p.paragraph_format.space_after = Pt(3)
+                    p.paragraph_format.line_spacing = 1.18
+                    self._append_inline_runs(p, cd, base_size=SIZE_TABLE, code_size=SIZE_CODE)
                 return
 
         has_block_children = any(
@@ -977,7 +1043,7 @@ class SoTayDocxExporter:
             for c in tag.children
         )
         if not has_block_children:
-            self._add_paragraph_from_node(container, tag, space_after=3, base_size=10.0, code_size=9.5)
+            self._add_paragraph_from_node(container, tag, space_after=4, base_size=SIZE_BODY, code_size=SIZE_CODE)
             return
 
         self._render_children_into_container(container, tag, in_callout=in_callout)
@@ -991,32 +1057,38 @@ class SoTayDocxExporter:
         for lesson in LESSON_PAGES:
             self.doc.add_page_break()
 
-            h1 = self.doc.add_heading(f"Chuyên đề {lesson['id']}: {lesson['title']}", level=1)
+            h1 = self.doc.add_heading(
+                f"Chuyên đề {lesson['id']}: {sanitize_for_word(lesson['title'])}", level=1
+            )
             set_paragraph_bottom_border(h1, color_hex="0F766E", sz=12)
 
             p_meta = self.doc.add_paragraph()
-            p_meta.paragraph_format.space_before = Pt(2)
-            p_meta.paragraph_format.space_after = Pt(6)
+            p_meta.paragraph_format.space_before = Pt(3)
+            p_meta.paragraph_format.space_after = Pt(7)
             set_paragraph_shading(p_meta, "F8FAFC")
 
-            r_sgk = p_meta.add_run(f"📘 SGK Bài {lesson['sgk']} KNTT   |   📂 Nhóm: {lesson['category']}")
-            r_sgk.font.size = Pt(9.5)
+            r_sgk = p_meta.add_run(
+                f"SGK Bài {lesson['sgk']} KNTT   |   Nhóm: {sanitize_for_word(lesson['category'])}"
+            )
+            r_sgk.font.name = FONT_BODY
+            r_sgk.font.size = Pt(10.5)
             r_sgk.font.bold = True
             r_sgk.font.color.rgb = C_TEAL
 
             if lesson.get("summary"):
-                r_sum = p_meta.add_run(f"\n🎯 Trọng tâm: {lesson['summary']}")
-                r_sum.font.size = Pt(9.5)
+                r_sum = p_meta.add_run(f"\nTrọng tâm: {sanitize_for_word(lesson['summary'])}")
+                r_sum.font.name = FONT_BODY
+                r_sum.font.size = Pt(10.5)
                 r_sum.font.italic = True
                 r_sum.font.color.rgb = C_SLATE
 
             for card in lesson["cards"]:
-                h2_text = f"{card['num']}. {card['title']}"
+                h2_text = f"{card['num']}. {sanitize_for_word(card['title'])}"
                 h2 = self.doc.add_heading(h2_text, level=2)
                 if card.get("badge"):
-                    rb = h2.add_run(f"   [{card['badge']}]")
+                    rb = h2.add_run(f"   [{sanitize_for_word(card['badge'])}]")
                     rb.font.name = FONT_BODY
-                    rb.font.size = Pt(9)
+                    rb.font.size = Pt(10)
                     rb.font.bold = False
                     rb.font.color.rgb = C_MUTED
 
