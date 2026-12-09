@@ -1313,7 +1313,9 @@ LESSON_PAGES = [
 # ==============================================================================
 # TEMPLATE RENDER FUNCTIONS
 # ==============================================================================
-def render_lesson_html(lesson, prev_l, next_l):
+def render_lesson_html(lesson, prev_l, next_l, total_count=None):
+    if total_count is None:
+        total_count = len(LESSON_PAGES)
     cards_html = ""
     for c in lesson["cards"]:
         cards_html += f"""
@@ -1492,7 +1494,7 @@ def render_lesson_html(lesson, prev_l, next_l):
       </div>
       <div class="flex items-center gap-3">
         <span>Sổ tay Python Tinh hoa</span>
-        <span class="bg-slate-800 text-white px-2.5 py-0.5 rounded-md text-xs font-mono">Chuyên đề {lesson['id']} / 11</span>
+        <span class="bg-slate-800 text-white px-2.5 py-0.5 rounded-md text-xs font-mono">Chuyên đề {lesson['id']} / {total_count}</span>
       </div>
     </footer>
 
@@ -1602,9 +1604,12 @@ def render_lesson_html(lesson, prev_l, next_l):
 # ==============================================================================
 # MASTER HUB PORTAL: so-tay-python/index.html (11 Chuyên đề)
 # ==============================================================================
-def render_hub_index():
+def render_hub_index(lessons=None):
+    if lessons is None:
+        lessons = LESSON_PAGES
+    total_lessons = len(lessons)
     cards_html = ""
-    for l in LESSON_PAGES:
+    for l in lessons:
         cards_html += f"""
         <!-- CARD CHUYÊN ĐỀ {l['id']} -->
         <a href="{l['file']}" class="lesson-card group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5 relative" data-id="{l['id']}">
@@ -1682,14 +1687,14 @@ def render_hub_index():
             Sổ Tay Python 10
           </h1>
           <p class="text-xs text-slate-600 font-medium">
-            11 Chuyên đề trọng tâm • Chuẩn GDPT 2018 (SGK Kết nối tri thức)
+            {total_lessons} Chuyên đề trọng tâm • Chuẩn GDPT 2018 (SGK Kết nối tri thức)
           </p>
         </div>
       </div>
 
       <!-- NÚT ĐIỀU HƯỚNG PHỤ -->
       <div class="flex items-center gap-2 self-start sm:self-auto">
-        <a href="../lessons/lop-10/cam-nang-tra-cuu-nhanh-python-chu-de-5-bai-16-32.docx" download class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 hover:text-blue-600 text-xs font-bold rounded-xl border border-slate-200 shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+        <a href="so-tay-python-10.docx" download class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 hover:text-blue-600 text-xs font-bold rounded-xl border border-slate-200 shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
           <i class="ph-bold ph-file-doc text-base text-blue-600"></i> Bản Word (.docx)
         </a>
         <a href="../index.html" class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 hover:text-blue-600 text-xs font-bold rounded-xl border border-slate-200 shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
@@ -1715,7 +1720,7 @@ def render_hub_index():
           <div id="hub-progress-bar" class="h-full bg-emerald-500 w-0 transition-all duration-300"></div>
         </div>
         <span id="hub-progress-text" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-mono">
-          0/11 (0%)
+          0/{total_lessons} (0%)
         </span>
       </div>
     </div>
@@ -1758,8 +1763,8 @@ def render_hub_index():
     function updateHubProgress() {{
       try {{
         const learned = JSON.parse(localStorage.getItem('viet_teach_so_tay_learned') || '[]');
-        const total = 11;
-        const count = learned.filter(id => parseInt(id) >= 1 && parseInt(id) <= 11).length;
+        const total = {total_lessons};
+        const count = learned.filter(id => parseInt(id) >= 1 && parseInt(id) <= total).length;
         const percent = Math.min(100, Math.round((count / total) * 100));
 
         const textEl = document.getElementById('hub-progress-text');
